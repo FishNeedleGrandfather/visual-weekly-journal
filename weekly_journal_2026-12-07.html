@@ -64,7 +64,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-07.html">周志 2026/12/07</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/07</h1>
-<h2>1. 内部零场 / 选点 loss 训练尝试</h2>
+<h2>1. 内部零场 / 选点 loss 训练尝试（失败）</h2>
 <p>本次尝试使用 PEC 内部点的零场条件作为训练目标，目标为内部点的 $E_{\rm total}=E_{\rm inc}+E_{\rm scat}\approx0$。实现入口为 <code>trainV7Etloss.py</code>，单点算子检查入口为 <code>test_innerloss.py</code>。训练数据为 8 个几何、每个几何 19 个方向，共 152 个样本；SLICY 的 19 个方向作为验证观察。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -197,7 +197,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2>3. 三组独立参数 3/3/2 尝试</h2>
+<h2>3. 三组独立参数 3/3/2 尝试（失败）</h2>
 <p>使用 <code>parm_adjust.py</code> 将第一阶段 MG8 第 10 轮 checkpoint 转换为三个相同但相互独立的 MG 与 post-local 参数组；转换前后同一样本的前向输出完全一致。随后使用 <code>trainV7AllAngle4to8_332.py</code> 按 3/3/2 结构训练，参数量为 <strong>18,951,036</strong>。V100 32 GB 上实测训练显存约为 <strong>13,808 MiB</strong>；共享 MG8 约为 <strong>13,642 MiB</strong>。</p>
 <p>独立参数组训练效果不理想，已中止该路线。当前没有同步保存可复核的逐轮 loss 或完整测试数值，因此不在本节补写精确指标。</p></main></div></body>
 </html>
