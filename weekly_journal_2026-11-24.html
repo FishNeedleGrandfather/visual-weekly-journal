@@ -63,7 +63,7 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/24</h1>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-07.html">周志 2026/12/07</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/24</h1>
 <h2>1. 三个简单模型的迁移训练与 SLICY 验证</h2>
 <p>以 V7comb 最佳参数为起点，加入 <code>LayerCircle</code>、<code>LayerCylinder</code>、<code>ThreeAngle</code> 三个简单几何，与五个原有 CAD 族的训练变体组成 8 个训练几何进行迁移训练，如图所示。每个几何均为 1 GHz、$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 的 19 个方向，训练集共 152 个样本。</p>
 <h3>迁移训练中的 8 个几何与 SLICY(Test)</h3>
@@ -142,6 +142,8 @@
 </tr>
 </tbody>
 </table></div>
+<p>SLICY 的五种单站 RCS 结果如下：PO、FEKO 二次反射、V7comb、addTrain 和 MoM。</p>
+<p><img alt="SLICY 单站 RCS：PO、二次反射、V7comb、addTrain 与 MoM" src="assets/weekly_journal/monostatic_slicy_five_methods.png"/></p>
 <h2>2. caseOther 新几何泛化观察</h2>
 <p>在 <code>caseOther</code> 新建九个与 V7comb、addTrain 训练及验证选参均无关的几何，分别以两份最佳参数纯推理。每个目标在 1 GHz、相同极化和 $\eta_0$ 归一化下，采用 $\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向。Satellite2 是原 <code>satellite</code> 目录改名后的同一几何；PlaneF22 是当前约 2.45 m 长的缩比网格。这些是陆续完成的泛化尝试，尚非预先封存的最终测试集。</p>
 <p>下表电流误差是每方向完整复电流相对 L2 误差的平均值；RCS 是相对 MoM 的 19 点 dBsm RMSE，全部由三角元电流积分估算。两项均越低越好。<strong>✘</strong> 表示 V7comb 或 addTrain 至少有一项总体指标高于 PO；其余目标两份模型的两项总体指标均低于 PO。个别方向的退化仍可存在，详见 <code>record.md</code>“序号22”。</p>
