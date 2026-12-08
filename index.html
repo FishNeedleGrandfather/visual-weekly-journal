@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>周志 2026/12/07 | PO → MoM | PO → MoM</title>
+  <title>周志 2026/12/08 | PO → MoM | PO → MoM</title>
   <style>
     :root { color-scheme: light; --ink: #1f2d32; --muted: #5e6e73; --line: #dce4e2; }
     * { box-sizing: border-box; }
@@ -63,7 +63,7 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-07.html">周志 2026/12/07</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/07</h1>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-07.html">周志 2026/12/07</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/08</h1>
 <h2>1. 内部零场 / 选点 loss 训练尝试（失败）</h2>
 <p>本次尝试使用 PEC 内部点的零场条件作为训练目标，目标为内部点的 $E_{\rm total}=E_{\rm inc}+E_{\rm scat}\approx0$。实现入口为 <code>trainV7Etloss.py</code>，单点算子检查入口为 <code>test_innerloss.py</code>。训练数据为 8 个几何、每个几何 19 个方向，共 152 个样本；SLICY 的 19 个方向作为验证观察。</p>
 <div class="table-scroll"><table>
@@ -199,5 +199,68 @@
 </table></div>
 <h2>3. 三组独立参数 3/3/2 尝试（失败）</h2>
 <p>使用 <code>parm_adjust.py</code> 将第一阶段 MG8 第 10 轮 checkpoint 转换为三个相同但相互独立的 MG 与 post-local 参数组；转换前后同一样本的前向输出完全一致。随后使用 <code>trainV7AllAngle4to8_332.py</code> 按 3/3/2 结构训练，参数量为 <strong>18,951,036</strong>。V100 32 GB 上实测训练显存约为 <strong>13,808 MiB</strong>；共享 MG8 约为 <strong>13,642 MiB</strong>。</p>
-<p>独立参数组训练效果不理想，已中止该路线。当前没有同步保存可复核的逐轮 loss 或完整测试数值，因此不在本节补写精确指标。</p></main></div></body>
+<p>独立参数组训练效果不理想，已中止该路线。当前没有同步保存可复核的逐轮 loss 或完整测试数值，因此不在本节补写精确指标。</p>
+<h2>4. MG4 消融对照实验</h2>
+<p>以同一份 addTrain MG4 预训练权重初始化，比较完整 MG4、去除 BiasTransformer、去除 CoupleExchange、去除纯几何编码器四组网络。每组训练 20 个 epoch；每累计 5 个样本执行一次 <code>step + zero_grad</code>。损失为归一化 MoM−PO 修正量的 MSE，不是电流相对 L2 误差。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>划分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练集</td>
+<td>8 个目标；$\theta=30^\circ,40^\circ,50^\circ$，$\phi=0^\circ:10^\circ:180^\circ$；共 456 个样本</td>
+</tr>
+<tr>
+<td>验证集</td>
+<td>8 个目标；$\theta=35^\circ$，$\phi=15^\circ,45^\circ,75^\circ,105^\circ,135^\circ,165^\circ$；共 48 个样本</td>
+</tr>
+<tr>
+<td>SLICY</td>
+<td>19 个样本，仅作评估</td>
+</tr>
+</tbody>
+</table></div>
+<p>四组网络的最佳验证轮次、同轮验证 MSE 和 SLICY MSE 如下。epoch 0 是完整 MG4 使用固定预训练权重的正向评估；epoch 1 起 train 曲线采用训练过程中的轮均损失。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>网络</th>
+<th style="text-align: right;">最佳 epoch</th>
+<th style="text-align: right;">最佳 val MSE</th>
+<th style="text-align: right;">同轮 SLICY MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整 MG4</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">0.01410638</td>
+<td style="text-align: right;">0.04575989</td>
+</tr>
+<tr>
+<td>去 BiasTransformer</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.01765357</td>
+<td style="text-align: right;">0.05856043</td>
+</tr>
+<tr>
+<td>去 CoupleExchange</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.02144864</td>
+<td style="text-align: right;">0.08857807</td>
+</tr>
+<tr>
+<td>去纯几何编码器</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0.02125529</td>
+<td style="text-align: right;">0.04439528</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整 MG4 的 epoch 0 train / val / SLICY MSE 分别为 <strong>0.03769652 / 0.03694317 / 0.04899303</strong>。完整网络的验证 MSE 最低；去 CoupleExchange 的 SLICY MSE 退化最明显。去纯几何编码器的 SLICY MSE 约低 3%，但验证 MSE 约高 51%，不能据此说明其具有普遍更好的泛化能力。</p>
+<p><img alt="MG4 消融实验训练、验证与 SLICY MSE" src="assets/weekly_journal/MG4_ablation_bias_couple_loss_theta30_40_50.png"/></p></main></div></body>
 </html>
