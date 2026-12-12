@@ -243,5 +243,154 @@
 <p>同一 V7comb checkpoint 也用于新的 <code>case_single</code> 数据。该数据为 1 GHz、12,120 个三角元，固定 $\theta=45^\circ$，$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向；它没有参与 V7comb 的训练或验证，误差口径与飞机测试相同。</p>
 <p><code>case_single</code> 上的 PO 平均相对 error 为 <strong>69.30%</strong>，V7comb 预测降至 <strong>25.03%</strong>，降低 <strong>44.26 个百分点</strong>（相对降低约 <strong>63.88%</strong>）。单站 RCS RMSE 也由 PO 的 <strong>24.26 dB</strong> 降至预测的 <strong>1.48 dB</strong>，降低 <strong>22.78 dB</strong>（约 <strong>93.89%</strong>）。完整复电流与单站 RCS 两项指标均显著改善，因此这次 single 泛化结果比较成功。</p>
 <p><img alt="Case single 单站 RCS：PO、MoM 与 V7comb 预测" src="assets/weekly_journal/monostatic_single_comb.png"/></p>
-<p>上述飞机与 single 图中的 PO、MoM 和预测曲线均由三角元复电流进行远场积分估算，不是 FEKO 原生远场文件；因此这里只在相同积分口径下比较三条曲线。</p></main></div></body>
+<p>上述飞机与 single 图中的 PO、MoM 和预测曲线均由三角元复电流进行远场积分估算，不是 FEKO 原生远场文件；因此这里只在相同积分口径下比较三条曲线。</p>
+<h2>6. 原训练记录完整明细（序号 17–20）</h2>
+<p>以下内容为原 <code>record.md</code> 中属于 2026/11/17 阶段的完整训练明细，逐项迁入周志。</p>
+<h3>全角度数据集训练</h3>
+<p>序号17-19使用 <code>trainV7AllAngle.py</code>、<code>MG_num=4</code> 和 <code>dataset_case1to5_allangle_eta.pt</code>；序号17、19从先前的 V7 参数初始化，序号18随机初始化。五个 case 各有171个训练角度和24个验证角度，总计855个训练样本、120个验证样本；计划每5个样本更新一次。与上面的18角度数据集不同，本节 MSE 不宜直接作为同一验证集上的改进量比较。红叉表示训练循环存在梯度未按批次清零的问题，结果不用于判断模型能力。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">序号</th>
+<th>初始化</th>
+<th style="text-align: right;">计划Epoch</th>
+<th style="text-align: right;">已完成Epoch</th>
+<th style="text-align: right;">最佳Epoch</th>
+<th style="text-align: right;">train PO baseline</th>
+<th style="text-align: right;">最佳轮train loss</th>
+<th style="text-align: right;">val PO baseline</th>
+<th style="text-align: right;">最佳val loss</th>
+<th style="text-align: right;">末轮train/val loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">17 <span style="color:#d1242f;font-weight:bold">✘</span></td>
+<td>加载 V7 参数</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">301</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">0.1953250</td>
+<td style="text-align: right;">0.1953198</td>
+<td style="text-align: right;">0.1903792</td>
+<td style="text-align: right;">0.1903693</td>
+<td style="text-align: right;">0.1953179 / 0.1903699</td>
+</tr>
+<tr>
+<td style="text-align: right;">18 <span style="color:#d1242f;font-weight:bold">✘</span></td>
+<td>随机初始化</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">0.1953250</td>
+<td style="text-align: right;">0.1953201</td>
+<td style="text-align: right;">0.1903792</td>
+<td style="text-align: right;">0.1903682</td>
+<td style="text-align: right;">0.1953198 / 0.1903695</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>加载 V7 参数；修正梯度清零</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">464</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">0.1953249</td>
+<td style="text-align: right;">0.001554014</td>
+<td style="text-align: right;">0.1903792</td>
+<td style="text-align: right;">0.01475297</td>
+<td style="text-align: right;">0.001094989 / 0.01486498</td>
+</tr>
+</tbody>
+</table></div>
+<p>序号17第2轮 train loss 曾升至 <code>1.066473e+06</code>；序号18首轮 train loss 达 <code>2.154771e+05</code>。两次训练均在每个 epoch 开头清零梯度，但每5个样本执行 <code>optimizer.step()</code> 后没有清零，后续批次重复累积了旧梯度，因此此前贴近 PO 基线的结果无效。序号19修正后，最佳验证 loss 在第204轮达到 <code>0.01475297</code>，比验证集 PO 基线 <code>0.1903792</code> 低约92.25%；第204轮之后到日志截止的第464轮没有再刷新最佳值，训练 loss 继续下降而验证 loss 基本持平。表中最佳轮 train loss 是当轮训练日志值，末轮 loss 不是最佳 checkpoint 的复算值；本实验尚未计算电流相对误差。</p>
+<h3>多变体 V7 comb（序号20）</h3>
+<p><code>trainV7A.py</code> 从全角度 V7 checkpoint 初始化，在 <code>datasetXVXA.pt</code> 的 3420 个样本训练；<code>datasetVVVA.pt</code> 与 <code>datasetVVCA.pt</code> 各 270 个样本合并为 540 个验证样本，并用于选择最佳参数。最佳文件为 <code>checkpoints/case1_1ghz_bestV7_eta_comb.pt</code>，第 100 轮，训练修正量 MSE <strong>0.004052070</strong>，验证修正量 MSE <strong>0.038437246</strong>。<code>loss_historyV7_eta_comb.npy</code> 包含 100 轮的训练/验证 loss，最低验证 loss 出现在第 100 轮。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">序号</th>
+<th>脚本</th>
+<th style="text-align: right;">MG_num</th>
+<th>初始化</th>
+<th>训练集</th>
+<th>验证集</th>
+<th style="text-align: right;">Epoch</th>
+<th style="text-align: right;">最佳Epoch</th>
+<th style="text-align: right;">最佳轮train loss</th>
+<th style="text-align: right;">最佳val loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">20</td>
+<td><code>trainV7A.py</code></td>
+<td style="text-align: right;">4</td>
+<td>全角度 V7 checkpoint</td>
+<td>XVXA，3420 个样本</td>
+<td>VVVA + VVCA，540 个样本</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.004052070</td>
+<td style="text-align: right;">0.038437246</td>
+</tr>
+</tbody>
+</table></div>
+<p>使用该 checkpoint、<code>MG_num=4</code>，在上述 540 个验证样本上纯推理复算。每个样本按完整六维复电流计算 $\|J_{\rm pred}-J_{\rm MoM}\|_F/\|J_{\rm MoM}\|_F$，先求样本误差，再取平均；PO 基线同口径。归一化修正量 MSE 是 $\operatorname{mean}[(\Delta_{\rm pred}-Y)^2]$。结果如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align: right;">样本数</th>
+<th style="text-align: right;">PO 相对误差</th>
+<th style="text-align: right;">预测相对误差</th>
+<th style="text-align: right;">修正量 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VVVA（验证几何、V 角度）</td>
+<td style="text-align: right;">270</td>
+<td style="text-align: right;">72.04%</td>
+<td style="text-align: right;">30.18%</td>
+<td style="text-align: right;">0.038463847</td>
+</tr>
+<tr>
+<td>VVCA（验证几何、C 角度）</td>
+<td style="text-align: right;">270</td>
+<td style="text-align: right;">71.86%</td>
+<td style="text-align: right;">30.20%</td>
+<td style="text-align: right;">0.038410645</td>
+</tr>
+<tr>
+<td>合并验证集</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;"><strong>71.95%</strong></td>
+<td style="text-align: right;"><strong>30.19%</strong></td>
+<td style="text-align: right;"><strong>0.038437246</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>两组各有五个 case、每 case 54 个样本，因此合并样本平均与五个 case 等权平均相同。<code>VVCA</code> 已进入训练时的验证选择，不能视为独立测试集。当前没有复算 3420 个训练样本的电流相对误差；训练 loss 是 checkpoint 保存的训练日志值。复算的详细分 case 结果见 <code>checkpoints/v7comb_error.json</code>。</p>
+<p>同一 V7comb checkpoint 在独立的 SLICY 几何上纯推理：$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向，每方向 74,762 个三角元。逐方向复电流相对误差平均：PO <strong>65.03%</strong>、预测 <strong>53.12%</strong>；归一化修正量 MSE <strong>0.09888287</strong>。这是新几何的泛化观察；页面电流颜色为 $\|\operatorname{Re}J\|_2$，RCS 是三角元电流远场积分估算，不是 FEKO 原生远场。</p>
+<p>同一组 19 个方向另外使用 FEKO 二次反射 PO 直接导出了原生远场。以电流积分得到的 MoM 单站 RCS 为参照，dBsm RMSE 分别为：单次 PO <strong>17.21 dB</strong>、V7comb 预测 <strong>3.82 dB</strong>、FEKO 二次反射 <strong>3.66 dB</strong>；二次反射比预测再低 <strong>0.16 dB</strong>。需要注意，PO、MoM 和预测曲线来自三角元复电流远场积分，二次反射曲线来自 FEKO 原生远场，计算口径不同，因此该比较主要用于观察趋势。</p>
+<p><strong>完整对比：PO、MoM、V7comb 预测与 FEKO 二次反射。</strong></p>
+<p><img alt="SLICY 单站 RCS 完整对比" src="assets/weekly_journal/monostatic_slicy_comb.png"/></p>
+<p><strong>重点对比：去除 PO 后比较 MoM、V7comb 预测与 FEKO 二次反射。</strong></p>
+<p><img alt="SLICY 单站 RCS 去除 PO 后的对比" src="assets/weekly_journal/monostatic_slicy_comb_no_po.png"/></p>
+<h3>原训练记录中的序号 17、19、20 Loss 曲线条目</h3>
+<h4>序号17</h4>
+<p>
+<img alt="序号17全角度V7训练和验证loss曲线；前两轮异常值未纳入坐标范围" src="assets/loss_curves/experiment_17_average.png" width="90%"/>
+</p>
+<p>曲线由工作站日志的已完成轮次绘制；逐轮数据保存在 <code>record_assets/loss_curves/experiment_17_history.csv</code>。第2轮训练 loss 异常升至 <code>1.066473e+06</code>，未纳入图中纵轴范围。</p>
+<h4>序号19</h4>
+<p>
+<img alt="序号19全角度V7训练和验证loss曲线；右图放大第100轮后的验证loss" src="assets/loss_curves/experiment_19_average.png" width="90%"/>
+</p>
+<p>曲线取自工作站日志第1-464轮；逐轮数据保存在 <code>record_assets/loss_curves/experiment_19_history.csv</code>。最佳验证 loss 出现在第204轮。</p>
+<h4>序号20</h4>
+<p>
+<img alt="序号20多变体V7 comb训练和验证loss曲线；最佳验证loss在第100轮" src="assets/loss_curves/experiment_20_average.png" width="90%"/>
+</p>
+<p>曲线取自 <code>checkpoints/loss_historyV7_eta_comb.npy</code> 的100轮训练记录；训练集为 XVXA，验证集为 VVVA 与 VVCA 的合并数据。第100轮训练修正量 MSE 为 <code>0.004052070</code>，验证修正量 MSE 为 <code>0.038437246</code>，也是最低验证 loss。</p></main></div></body>
 </html>
