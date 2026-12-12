@@ -198,8 +198,336 @@
 </tbody>
 </table></div>
 <p>逐方向复算见 <code>checkpoints/v8a_slicy_error_epoch66.json</code>。该权重的 SLICY 修正量 MSE 为 0.02986096887。</p>
-<h2>4. Step 新几何测试</h2>
-<p>另用 caseOtherSplit 训练中按验证集选出的第 17 轮权重 <code>checkpoints/V8_addTrain_caseOtherSplit_best.pt</code>，测试新建的组合 PEC 几何 Step。Step 仅用于此次测试。</p>
+<h2>4. V8A 第 66 轮扩展评估</h2>
+<p>在 θ = 45°、φ = 0° 到 180°（间隔 10°）下，对三个 addTrain 几何分别测试 19 个方向。这三个几何均在 V8A 的训练与验证之外。表中误差为各方向完整复电流相对 L2 误差的均值。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>几何</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">V8A（66 轮）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LayerCircle</td>
+<td style="text-align: right;">70.98%</td>
+<td style="text-align: right;">43.12%</td>
+</tr>
+<tr>
+<td>LayerCylinder</td>
+<td style="text-align: right;">62.70%</td>
+<td style="text-align: right;">44.35%</td>
+</tr>
+<tr>
+<td>ThreeAngle</td>
+<td style="text-align: right;">73.86%</td>
+<td style="text-align: right;">48.14%</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>CVXA</code> 的 θ = 45° 子集覆盖五个原有 CAD 族的 25 个留出变体，共 475 个入射样本。这里测试同族新变体，角度取自训练角度组。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>CAD 族</th>
+<th style="text-align: right;">样本数</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">V8A 电流误差</th>
+<th style="text-align: right;">相对 PO 降幅</th>
+<th style="text-align: right;">修正量 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>case1</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">74.18%</td>
+<td style="text-align: right;">20.01%</td>
+<td style="text-align: right;">73.02%</td>
+<td style="text-align: right;">0.01501105</td>
+</tr>
+<tr>
+<td>case2</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">73.61%</td>
+<td style="text-align: right;">23.56%</td>
+<td style="text-align: right;">67.99%</td>
+<td style="text-align: right;">0.01907817</td>
+</tr>
+<tr>
+<td>case3</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">73.27%</td>
+<td style="text-align: right;">18.43%</td>
+<td style="text-align: right;">74.85%</td>
+<td style="text-align: right;">0.01287265</td>
+</tr>
+<tr>
+<td>case4</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">77.64%</td>
+<td style="text-align: right;">35.12%</td>
+<td style="text-align: right;">54.77%</td>
+<td style="text-align: right;">0.04829471</td>
+</tr>
+<tr>
+<td>case5</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">71.37%</td>
+<td style="text-align: right;">20.13%</td>
+<td style="text-align: right;">71.80%</td>
+<td style="text-align: right;">0.01504088</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;">475</td>
+<td style="text-align: right;">74.01%</td>
+<td style="text-align: right;">23.45%</td>
+<td style="text-align: right;">68.32%</td>
+<td style="text-align: right;">0.02205949</td>
+</tr>
+</tbody>
+</table></div>
+<p>此外，<code>caseOther</code> 的九个独立几何平均电流误差从 PO 的 62.22% 降至 42.53%，降幅 31.64%。计入 Satellite4 的三个派生几何后，12 个几何的均值为 PO 62.47%、V8A 43.84%。各几何的 V8A 结果见第 6 节对照表。</p>
+<p>复算文件位于 <code>checkpoints/</code>，分别为 <code>v8a_addtrain_*_error_epoch66.json</code>、<code>v8a_CVXA_theta45_error_epoch66.json</code> 和 <code>v8a_caseOther_summary_epoch66.json</code>。</p>
+<h2>5. 用 addTrain 八个几何续训 20 轮</h2>
+<p><code>trainV8addTrain.py</code> 从 V8A 第 66 轮开始，用八个 addTrain 几何的 152 个样本续训。数据只设训练集，另用 SLICY 监测，按预定规则保存第 20 轮权重 <code>checkpoints/case1_1ghz_V8_eta_addTrain_epoch20.pt</code>。训练通过激活重算降低显存占用。</p>
+<p><img alt="addTrain 续训的 train 和 SLICY 修正量 MSE" src="assets/loss_curves/v8_addtrain_e20_loss.png"/></p>
+<p>第 20 轮的训练 MSE 为 <strong>0.00786828</strong>，SLICY MSE 为 <strong>0.02674524</strong>。SLICY 电流误差由 29.14% 降至 27.55%，九个独立 caseOther 几何的均值由 42.53% 降至 40.26%。其中 Satellite2 的误差增加 1.21 个百分点，旋转后的 Satellite4 增加 0.57 个百分点。</p>
+<h2>6. 加入 caseOther 后继续训练</h2>
+<p><code>trainV8OtherSplit.py</code> 载入上一节的第 20 轮权重，再训练 20 轮。各几何均取相同的 19 个方向。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>几何</th>
+<th style="text-align: right;">样本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练</td>
+<td>原 addTrain 八个几何，加 Satellite2、Satellite3、Rocket、SatelliteSphere</td>
+<td style="text-align: right;">228</td>
+</tr>
+<tr>
+<td>验证与选权重</td>
+<td>Satellite4、CombFlare、SatelliteCylinder、PlaneF22</td>
+<td style="text-align: right;">76</td>
+</tr>
+<tr>
+<td>仅监测</td>
+<td>SLICY</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>仅评估</td>
+<td>TrihedralAngle、Satellite4 的 −60° / u1 / u2 派生几何</td>
+<td style="text-align: right;">76</td>
+</tr>
+</tbody>
+</table></div>
+<p>验证 MSE 在第 17 轮最低，权重保存为 <code>checkpoints/V8_addTrain_caseOtherSplit_best.pt</code>。第 0 轮为续训前的固定权重评估，当时仅计算验证集和 SLICY。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">训练 MSE</th>
+<th style="text-align: right;">验证 MSE</th>
+<th style="text-align: right;">SLICY MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.07189449</td>
+<td style="text-align: right;">0.02674524</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.00572468</td>
+<td style="text-align: right;"><strong>0.06052963</strong></td>
+<td style="text-align: right;">0.02380147</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.00592081</td>
+<td style="text-align: right;">0.06114103</td>
+<td style="text-align: right;">0.02501118</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="caseOtherSplit 续训的 train、val 和 SLICY 修正量 MSE，标出最佳第 17 轮" src="assets/loss_curves/v8_caseother_split_loss.png"/></p>
+<h3>三个 checkpoint 的电流误差对照</h3>
+<p>用途一列对应本轮 caseOtherSplit 的数据划分。每一行的电流误差按 19 个方向等权平均，汇总行再按几何等权平均。Satellite4 的三个派生几何与验证集中的原版同源。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>几何</th>
+<th>本轮用途</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">V8A（66 轮）</th>
+<th style="text-align: right;">addTrain（20 轮）</th>
+<th style="text-align: right;">caseOtherSplit（17 轮）</th>
+<th style="text-align: right;">第 17 轮相对 PO 降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SLICY</td>
+<td>监测</td>
+<td style="text-align: right;">65.03%</td>
+<td style="text-align: right;">29.14%</td>
+<td style="text-align: right;">27.55%</td>
+<td style="text-align: right;">25.98%</td>
+<td style="text-align: right;">60.05%</td>
+</tr>
+<tr>
+<td>Satellite2</td>
+<td>训练</td>
+<td style="text-align: right;">57.14%</td>
+<td style="text-align: right;">38.96%</td>
+<td style="text-align: right;">40.16%</td>
+<td style="text-align: right;">14.06%</td>
+<td style="text-align: right;">75.40%</td>
+</tr>
+<tr>
+<td>Satellite3</td>
+<td>训练</td>
+<td style="text-align: right;">65.98%</td>
+<td style="text-align: right;">47.09%</td>
+<td style="text-align: right;">43.67%</td>
+<td style="text-align: right;">15.50%</td>
+<td style="text-align: right;">76.50%</td>
+</tr>
+<tr>
+<td>Rocket</td>
+<td>训练</td>
+<td style="text-align: right;">60.06%</td>
+<td style="text-align: right;">41.83%</td>
+<td style="text-align: right;">40.87%</td>
+<td style="text-align: right;">15.71%</td>
+<td style="text-align: right;">73.85%</td>
+</tr>
+<tr>
+<td>SatelliteSphere</td>
+<td>训练</td>
+<td style="text-align: right;">52.66%</td>
+<td style="text-align: right;">43.06%</td>
+<td style="text-align: right;">42.04%</td>
+<td style="text-align: right;">15.41%</td>
+<td style="text-align: right;">70.74%</td>
+</tr>
+<tr>
+<td>Satellite4</td>
+<td>验证</td>
+<td style="text-align: right;">62.71%</td>
+<td style="text-align: right;">42.46%</td>
+<td style="text-align: right;">38.11%</td>
+<td style="text-align: right;">30.41%</td>
+<td style="text-align: right;">51.50%</td>
+</tr>
+<tr>
+<td>CombFlare</td>
+<td>验证</td>
+<td style="text-align: right;">65.78%</td>
+<td style="text-align: right;">37.20%</td>
+<td style="text-align: right;">35.65%</td>
+<td style="text-align: right;">30.32%</td>
+<td style="text-align: right;">53.91%</td>
+</tr>
+<tr>
+<td>SatelliteCylinder</td>
+<td>验证</td>
+<td style="text-align: right;">55.36%</td>
+<td style="text-align: right;">39.47%</td>
+<td style="text-align: right;">39.01%</td>
+<td style="text-align: right;">34.44%</td>
+<td style="text-align: right;">37.78%</td>
+</tr>
+<tr>
+<td>PlaneF22</td>
+<td>验证</td>
+<td style="text-align: right;">68.99%</td>
+<td style="text-align: right;">57.38%</td>
+<td style="text-align: right;">56.50%</td>
+<td style="text-align: right;">55.70%</td>
+<td style="text-align: right;">19.26%</td>
+</tr>
+<tr>
+<td>TrihedralAngle</td>
+<td>仅评估</td>
+<td style="text-align: right;">71.27%</td>
+<td style="text-align: right;">35.32%</td>
+<td style="text-align: right;">26.33%</td>
+<td style="text-align: right;">23.64%</td>
+<td style="text-align: right;">66.83%</td>
+</tr>
+<tr>
+<td>Satellite4_-60</td>
+<td>仅评估</td>
+<td style="text-align: right;">64.23%</td>
+<td style="text-align: right;">57.41%</td>
+<td style="text-align: right;">57.97%</td>
+<td style="text-align: right;">54.69%</td>
+<td style="text-align: right;">14.86%</td>
+</tr>
+<tr>
+<td>Satellite4_u1</td>
+<td>仅评估</td>
+<td style="text-align: right;">62.73%</td>
+<td style="text-align: right;">42.90%</td>
+<td style="text-align: right;">38.21%</td>
+<td style="text-align: right;">30.00%</td>
+<td style="text-align: right;">52.18%</td>
+</tr>
+<tr>
+<td>Satellite4_u2</td>
+<td>仅评估</td>
+<td style="text-align: right;">62.72%</td>
+<td style="text-align: right;">43.05%</td>
+<td style="text-align: right;">38.46%</td>
+<td style="text-align: right;">29.70%</td>
+<td style="text-align: right;">52.64%</td>
+</tr>
+<tr>
+<td>四个新增训练几何均值</td>
+<td>训练</td>
+<td style="text-align: right;">58.96%</td>
+<td style="text-align: right;">42.73%</td>
+<td style="text-align: right;">41.69%</td>
+<td style="text-align: right;">15.17%</td>
+<td style="text-align: right;">74.27%</td>
+</tr>
+<tr>
+<td>四个验证几何均值</td>
+<td>验证</td>
+<td style="text-align: right;">63.21%</td>
+<td style="text-align: right;">44.13%</td>
+<td style="text-align: right;">42.32%</td>
+<td style="text-align: right;">37.72%</td>
+<td style="text-align: right;">40.33%</td>
+</tr>
+<tr>
+<td>caseOther 12 个几何均值</td>
+<td>混合用途</td>
+<td style="text-align: right;">62.47%</td>
+<td style="text-align: right;">43.84%</td>
+<td style="text-align: right;">41.42%</td>
+<td style="text-align: right;">29.13%</td>
+<td style="text-align: right;">53.37%</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个新增训练几何的平均误差由 <strong>41.69% 降至 15.17%</strong>。四个验证几何由 <strong>42.32% 降至 37.72%</strong>，其中 Satellite4 和 CombFlare 相对 PO 降幅均超过 50%。缩比 PlaneF22 的误差仍为 55.70%，训练集中缺少近似的板状几何可能是原因之一。</p>
+<p>Satellite4 原版与两组平移的误差均约为 30%。旋转 −60° 后，固定全局入射方向对应不同的局部照射，误差为 54.69%。</p>
+<p>逐轮曲线和对照数据位于 <code>checkpoints/</code> 的 <code>loss_historyV8_eta_addTrain_e20.npy</code>、<code>loss_historyV8_addTrain_caseOtherSplit.npy</code>、<code>v8_addTrain_e20_vs_v8a_epoch66.json</code> 和 <code>v8_otherSplit_error_comparison.json</code>。</p>
+<h3>DDGT-Net 论文对照</h3>
+<p>DDGT-Net 用 Green 特征构造区域间注意力偏置。论文的偏置消融采用常规随机样本划分，整几何泛化另设零样本测试，留出三个目标的全部样本。<a href="https://doi.org/10.1109/TAP.2026.3755052">论文表 II 和表 VI</a></p>
+<h2>7. Step 新几何测试</h2>
+<p>用上一节按验证 MSE 选出的第 17 轮权重，测试独立新建的组合 PEC 几何 Step。Step 仅用于此次测试。</p>
 <p>由 <code>step.cfx</code> 导出 CFM/NAS，网格有 12,936 个三角面元和 24 个标签。在 1 GHz、固定极化下，取与上一节相同的 19 个方向。MoM 与 PO 的面元覆盖、顺序校验通过后，生成 <code>caseOther/step/dataset_step.pt</code>。</p>
 <div class="table-scroll"><table>
 <thead>
