@@ -166,5 +166,40 @@
 </tr>
 </tbody>
 </table></div>
-<p>第 66 轮最终结果来自按 val 最低选出的 <code>checkpoints/case1_1ghz_bestV8_eta_comb.pt</code>，对应 <code>v8a_slicy_error_epoch66.json</code>：平均电流相对 L2 error 为 <strong>29.1377409327%</strong>，相对 PO 降低 <strong>55.1935915775%</strong>，SLICY 修正量 MSE 为 <strong>0.02986096887</strong>。SLICY 是训练外的新几何，但 $\theta=45^\circ$ 的这些角度与 A 训练角重合，因此这里不是新角度泛化测试。</p></main></div></body>
+<p>第 66 轮最终结果来自按 val 最低选出的 <code>checkpoints/case1_1ghz_bestV8_eta_comb.pt</code>，对应 <code>v8a_slicy_error_epoch66.json</code>：平均电流相对 L2 error 为 <strong>29.1377409327%</strong>，相对 PO 降低 <strong>55.1935915775%</strong>，SLICY 修正量 MSE 为 <strong>0.02986096887</strong>。SLICY 是训练外的新几何，但 $\theta=45^\circ$ 的这些角度与 A 训练角重合，因此这里不是新角度泛化测试。</p>
+<h2>4. Step 新几何泛化验证</h2>
+<p>在 <code>caseOther/step</code> 中新构建了一个此前未参与训练的随意组合 PEC 几何 Step。沿用现有 FEKO 1 GHz、固定极化、$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向的仿真与数据集流程。由 <code>step.cfx</code> 导出 1 GHz CFM/NAS，网格包含 <strong>12,936 个三角面元</strong>和 <strong>24 个 labels</strong>；MoM/PO 数据通过覆盖率和顺序校验，数据集为 <code>caseOther/step/dataset_step.pt</code>。</p>
+<p>Step 未参与训练，也未参与 checkpoint 选取。使用训练/验证阶段选定的 <code>checkpoints/V8_addTrain_caseOtherSplit_best.pt</code>（最佳 epoch 17）进行纯推理测试，结果如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">V8 addTrain checkpoint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19 方向平均电流相对 error</td>
+<td style="text-align: right;">69.0977%</td>
+<td style="text-align: right;"><strong>30.3423%</strong></td>
+</tr>
+<tr>
+<td>相对 PO 改善</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>56.0879%</strong></td>
+</tr>
+<tr>
+<td>修正量 MSE</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.0373319</td>
+</tr>
+<tr>
+<td>电流 error 优于 PO 的方向数</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>19 / 19</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Step 的逐方向结果保存在 <code>checkpoints/v8_otherSplit_best_e17_step_error.json</code>。这是在一个新构建集合体上的泛化验证；当前只有一个新几何，且测试方向均为 $\theta=45^\circ$ 的相邻方位，因此这里只记录该结果，不据此声称对任意新几何具有普遍有效性。</p></main></div></body>
 </html>
