@@ -43,7 +43,21 @@
     .journal-sidebar nav { display: grid; gap: 5px; }
     .journal-sidebar a { display: block; padding: 10px; border-radius: 5px; color: var(--ink); font-size: 14px; text-decoration: none; }
     .journal-sidebar a:hover, .journal-sidebar a:focus-visible { background: #e7f1ed; color: #19745e; outline: none; }
-    .journal-layout main { width: 100%; min-width: 0; }
+    .journal-layout main { width: 100%; min-width: 0; max-width: 1140px; }
+    .journal-layout main p { max-width: 80ch; overflow-wrap: anywhere; }
+    .journal-layout main p:has(> img:only-child) { max-width: 960px; margin: 14px auto 20px; }
+    .journal-layout main p > img:only-child { display: block; margin: auto; }
+    .journal-layout th, .journal-layout td { white-space: normal; }
+    .journal-layout td[style*="right"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .journal-layout td code { overflow-wrap: anywhere; }
+    .journal-layout details { margin: 10px 0; border: 1px solid var(--line); border-radius: 5px; padding: 0 14px; }
+    .journal-layout summary { cursor: pointer; color: #215e50; padding: 9px 0; font-weight: 600; }
+    .journal-layout details[open] { padding-bottom: 8px; }
+    .journal-layout .plot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin: 16px 0 22px; }
+    .plot-grid figure { margin: 0; }
+    .plot-grid img { width: 100%; display: block; }
+    .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
+    .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
     .journal-layout h1 { scroll-margin-top: 24px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
@@ -65,7 +79,7 @@
 </head>
 <body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/15</h1>
 <h2>1. V8 相对 V7A 的网络改动</h2>
-<p>本周将 V7A 结构调整为 V8，仍预测 $\eta_0$ 归一化的 MoM−PO 电流修正量，末尾进行切向投影；训练损失为修正量 MSE，PO baseline 是零修正 MSE，不是电流相对误差。</p>
+<p>V8 沿用 V7A 的预测目标，即经 $\eta_0$ 归一化的 MoM−PO 电流修正量，输出时投影到表面切向。训练损失为修正量 MSE，PO 基线对应预测修正量为零时的 MSE。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -80,7 +94,7 @@
 </tr>
 <tr>
 <td>Green 注意力偏置</td>
-<td><code>BiasTransformerBlock_cache</code> 使用 <code>torch.cdist</code> 生成全量 Green，偏置覆盖 G1/G2 全面元对；注意力本身在 V7 已是全量</td>
+<td><code>BiasTransformerBlock_cache</code> 使用 <code>torch.cdist</code> 生成全量 Green，偏置覆盖 G1/G2 各层的全部节点对；注意力本身在 V7 已是全量</td>
 </tr>
 <tr>
 <td>MG 后处理</td>
@@ -92,100 +106,117 @@
 </tr>
 </tbody>
 </table></div>
-<h2>2. V8 三阶段训练与 loss</h2>
-<p>三阶段保存的 loss 历史统一包含 train、val 和 SLICY 三条曲线。由于三个阶段的训练/验证划分不同，val 数值只在各自阶段内记录，不直接作为跨阶段验证集比较。</p>
+<h2>2. 从固定几何到多变体的三阶段训练</h2>
+<p>先在五个固定 case 的 18 个角度上训练，再扩展至全角度子集，最后从全角度权重迁移到多变体数据。每个阶段独立按最低验证 MSE 保存权重，同一份 SLICY 数据贯穿三阶段评估。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>阶段</th>
 <th>训练入口与数据</th>
-<th>训练/验证规模</th>
-<th>训练状态</th>
-<th>最佳 checkpoint 与同轮 train / val / SLICY MSE</th>
+<th>训练 / 验证样本</th>
+<th>训练轮数</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1</td>
-<td><code>trainV8.py</code>；<code>dataset_case1to5_1ghz_eta.pt</code>，5 个固定 case、18 个角度</td>
-<td>—</td>
-<td>1000 轮</td>
-<td><code>case1_1ghz_bestV8_eta.pt</code>，epoch 580；0.0151455857 / 0.0454367840 / 0.1004167223</td>
+<td>固定几何</td>
+<td><code>trainV8.py</code>，<code>dataset_case1to5_1ghz_eta.pt</code></td>
+<td>75 / 15（五个 case）</td>
+<td>1000</td>
 </tr>
 <tr>
-<td>2</td>
-<td><code>trainV8AllAngle.py</code>；5 case 全角度</td>
-<td>855 train + 120 val（实际保留 195 个角度）</td>
-<td>第 199 轮手动停止</td>
-<td><code>case1_1ghz_bestV8_eta_allangle.pt</code>，epoch 172；0.0014671913 / 0.0130960681 / 0.0532233717</td>
+<td>全角度</td>
+<td><code>trainV8AllAngle.py</code>，每个 case 取 195 个方向</td>
+<td>855 / 120</td>
+<td>199（手动停止）</td>
 </tr>
 <tr>
-<td>3</td>
-<td><code>trainV8A.py</code>；<code>datasetXVXA.pt</code>、<code>VVVA+VVCA</code></td>
-<td>3420 train + 540 val；SLICY 19 个样本仅观察</td>
-<td>100 轮完成</td>
-<td><code>case1_1ghz_bestV8_eta_comb.pt</code>，epoch 66；0.0030508636 / 0.0275826037 / 0.0298609702</td>
+<td>多变体</td>
+<td><code>trainV8A.py</code>，XVXA 训练，VVVA + VVCA 验证</td>
+<td>3420 / 540</td>
+<td>100</td>
 </tr>
 </tbody>
 </table></div>
-<p>第三阶段第 100 轮的 train / val / SLICY MSE 为 <strong>0.002059864 / 0.02789341 / 0.03122541</strong>；后期 train 继续下降，但 val 不再改善。第三阶段 SLICY 历史最低值为第 44 轮的 <strong>0.0285418656</strong>，未用于选权重，且该轮没有单独 checkpoint。</p>
-<p><img alt="V8 三阶段训练 loss：数据集划分、最佳验证轮次与 SLICY 观察" src="assets/loss_curves/v8_three_stage_loss.png"/></p>
-<h2>3. SLICY 评估</h2>
-<p>SLICY 使用 $\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 的 19 个样本，是训练外的新几何；角度与 A 训练角重合，但 V8A 训练循环只对 <code>XVXA</code> 反传，SLICY 在 <code>eval/no_grad</code> 下计算。SLICY loss 是归一化修正量 MSE，不等同于电流相对 L2 error。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>阶段/指标</th>
-<th style="text-align: right;">数值</th>
+<th>最佳权重（<code>checkpoints/</code>）</th>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">train MSE</th>
+<th style="text-align: right;">val MSE</th>
+<th style="text-align: right;">SLICY MSE</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Stage 1 SLICY 修正量 MSE（epoch 580）</td>
+<td><code>case1_1ghz_bestV8_eta.pt</code></td>
+<td style="text-align: right;">580</td>
+<td style="text-align: right;">0.0151455857</td>
+<td style="text-align: right;">0.0454367840</td>
 <td style="text-align: right;">0.1004167223</td>
 </tr>
 <tr>
-<td>Stage 2 SLICY 修正量 MSE（epoch 172）</td>
+<td><code>case1_1ghz_bestV8_eta_allangle.pt</code></td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">0.0014671913</td>
+<td style="text-align: right;">0.0130960681</td>
 <td style="text-align: right;">0.0532233717</td>
 </tr>
 <tr>
-<td>Stage 3 SLICY 修正量 MSE（epoch 66）</td>
+<td><code>case1_1ghz_bestV8_eta_comb.pt</code></td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">0.0030508636</td>
+<td style="text-align: right;">0.0275826037</td>
 <td style="text-align: right;">0.0298609702</td>
 </tr>
+</tbody>
+</table></div>
+<p><img alt="V8 三阶段训练 loss：数据集划分、最佳验证轮次与 SLICY 观察" src="assets/loss_curves/v8_three_stage_loss.png"/></p>
+<p>多变体阶段的验证 MSE 在第 66 轮最低。到第 100 轮，train / val / SLICY MSE 为 0.002059864 / 0.02789341 / 0.03122541。单看 SLICY，曲线最低点为第 44 轮的 0.0285418656。</p>
+<h2>3. SLICY 新几何评估</h2>
+<p>使用上节第 66 轮的多变体权重评估 SLICY。训练时仅 XVXA 样本参与反传，SLICY 在 <code>eval/no_grad</code> 下评估。SLICY 是训练外几何，θ = 45°、φ 从 0° 到 180°（间隔 10°）的 19 个入射方向与 A 训练角重合。</p>
+<div class="table-scroll"><table>
+<thead>
 <tr>
-<td>PO 平均电流相对 L2 error</td>
+<th>方法</th>
+<th style="text-align: right;">19 方向平均电流相对 L2 误差</th>
+<th style="text-align: right;">相对 PO 降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PO</td>
 <td style="text-align: right;">65.0303%</td>
+<td style="text-align: right;">—</td>
 </tr>
 <tr>
-<td>V8A 第 66 轮最终 checkpoint 平均电流相对 L2 error</td>
+<td>V8A（第 66 轮）</td>
 <td style="text-align: right;"><strong>29.1377%</strong></td>
-</tr>
-<tr>
-<td>第 66 轮最终结果相对 PO 降低</td>
 <td style="text-align: right;"><strong>55.1936%</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>第 66 轮最终结果来自按 val 最低选出的 <code>checkpoints/case1_1ghz_bestV8_eta_comb.pt</code>，对应 <code>v8a_slicy_error_epoch66.json</code>：平均电流相对 L2 error 为 <strong>29.1377409327%</strong>，相对 PO 降低 <strong>55.1935915775%</strong>，SLICY 修正量 MSE 为 <strong>0.02986096887</strong>。SLICY 是训练外的新几何，但 $\theta=45^\circ$ 的这些角度与 A 训练角重合，因此这里不是新角度泛化测试。</p>
-<h2>4. Step 新几何泛化验证</h2>
-<p>在 <code>caseOther/step</code> 中新构建了一个此前未参与训练的随意组合 PEC 几何 Step。沿用现有 FEKO 1 GHz、固定极化、$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向的仿真与数据集流程。由 <code>step.cfx</code> 导出 1 GHz CFM/NAS，网格包含 <strong>12,936 个三角面元</strong>和 <strong>24 个 labels</strong>；MoM/PO 数据通过覆盖率和顺序校验，数据集为 <code>caseOther/step/dataset_step.pt</code>。</p>
-<p>Step 未参与训练，也未参与 checkpoint 选取。使用训练/验证阶段选定的 <code>checkpoints/V8_addTrain_caseOtherSplit_best.pt</code>（最佳 epoch 17）进行纯推理测试，结果如下：</p>
+<p>逐方向复算见 <code>checkpoints/v8a_slicy_error_epoch66.json</code>。该权重的 SLICY 修正量 MSE 为 0.02986096887。</p>
+<h2>4. Step 新几何测试</h2>
+<p>另用 caseOtherSplit 训练中按验证集选出的第 17 轮权重 <code>checkpoints/V8_addTrain_caseOtherSplit_best.pt</code>，测试新建的组合 PEC 几何 Step。Step 仅用于此次测试。</p>
+<p>由 <code>step.cfx</code> 导出 CFM/NAS，网格有 12,936 个三角面元和 24 个标签。在 1 GHz、固定极化下，取与上一节相同的 19 个方向。MoM 与 PO 的面元覆盖、顺序校验通过后，生成 <code>caseOther/step/dataset_step.pt</code>。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>指标</th>
 <th style="text-align: right;">PO</th>
-<th style="text-align: right;">V8 addTrain checkpoint</th>
+<th style="text-align: right;">V8 caseOtherSplit（第 17 轮）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>19 方向平均电流相对 error</td>
+<td>19 方向平均电流相对 L2 误差</td>
 <td style="text-align: right;">69.0977%</td>
 <td style="text-align: right;"><strong>30.3423%</strong></td>
 </tr>
 <tr>
-<td>相对 PO 改善</td>
+<td>平均电流误差相对 PO 降幅</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;"><strong>56.0879%</strong></td>
 </tr>
@@ -195,11 +226,11 @@
 <td style="text-align: right;">0.0373319</td>
 </tr>
 <tr>
-<td>电流 error 优于 PO 的方向数</td>
+<td>电流误差低于 PO 的方向数</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;"><strong>19 / 19</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Step 的逐方向结果保存在 <code>checkpoints/v8_otherSplit_best_e17_step_error.json</code>。这是在一个新构建集合体上的泛化验证；当前只有一个新几何，且测试方向均为 $\theta=45^\circ$ 的相邻方位，因此这里只记录该结果，不据此声称对任意新几何具有普遍有效性。</p></main></div></body>
+<p>逐方向结果见 <code>checkpoints/v8_otherSplit_best_e17_step_error.json</code>。</p></main></div></body>
 </html>

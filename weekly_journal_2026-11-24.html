@@ -43,7 +43,21 @@
     .journal-sidebar nav { display: grid; gap: 5px; }
     .journal-sidebar a { display: block; padding: 10px; border-radius: 5px; color: var(--ink); font-size: 14px; text-decoration: none; }
     .journal-sidebar a:hover, .journal-sidebar a:focus-visible { background: #e7f1ed; color: #19745e; outline: none; }
-    .journal-layout main { width: 100%; min-width: 0; }
+    .journal-layout main { width: 100%; min-width: 0; max-width: 1140px; }
+    .journal-layout main p { max-width: 80ch; overflow-wrap: anywhere; }
+    .journal-layout main p:has(> img:only-child) { max-width: 960px; margin: 14px auto 20px; }
+    .journal-layout main p > img:only-child { display: block; margin: auto; }
+    .journal-layout th, .journal-layout td { white-space: normal; }
+    .journal-layout td[style*="right"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .journal-layout td code { overflow-wrap: anywhere; }
+    .journal-layout details { margin: 10px 0; border: 1px solid var(--line); border-radius: 5px; padding: 0 14px; }
+    .journal-layout summary { cursor: pointer; color: #215e50; padding: 9px 0; font-weight: 600; }
+    .journal-layout details[open] { padding-bottom: 8px; }
+    .journal-layout .plot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin: 16px 0 22px; }
+    .plot-grid figure { margin: 0; }
+    .plot-grid img { width: 100%; display: block; }
+    .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
+    .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
     .journal-layout h1 { scroll-margin-top: 24px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
@@ -64,9 +78,8 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/24</h1>
-<h2>1. 三个简单模型的迁移训练与 SLICY 验证</h2>
-<p>以 V7comb 最佳参数为起点，加入 <code>LayerCircle</code>、<code>LayerCylinder</code>、<code>ThreeAngle</code> 三个简单几何，与五个原有 CAD 族的训练变体组成 8 个训练几何进行迁移训练，如图所示。每个几何均为 1 GHz、$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 的 19 个方向，训练集共 152 个样本。</p>
-<h3>迁移训练中的 8 个几何与 SLICY(Test)</h3>
+<h2>1. 三个简单几何的迁移训练与 SLICY 验证（序号 21）</h2>
+<p>从 V7comb 权重出发，在五个原有 CAD 族中各取一个训练变体，再加入 LayerCircle、LayerCylinder 和 ThreeAngle。图中前八个几何用于训练，右下角的 SLICY 用于验证和选参。各几何均为 1 GHz，取 θ = 45°、φ = 0° 到 180° 的 19 个方向。</p>
 <div class="table-scroll"><table class="model-gallery">
 <thead>
 <tr>
@@ -115,7 +128,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>同一批 SLICY 数据有 74,762 个三角元。完整复电流相对误差先按方向计算，再对 19 个方向等权平均。单站 RCS RMSE 在 19 个 dBsm 点上以 MoM 为参照计算。</p>
+<p>用最佳权重在 SLICY 的 74,762 个三角元上复算。复电流相对 L2 误差逐方向等权平均。单站 RCS 的 RMSE 以同一组 19 点的 MoM 曲线为参考。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -142,285 +155,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>SLICY 的五种单站 RCS 结果如下：PO、FEKO 二次反射、V7comb、addTrain 和 MoM。</p>
 <p><img alt="SLICY 单站 RCS：PO、二次反射、V7comb、addTrain 与 MoM" src="assets/weekly_journal/monostatic_slicy_five_methods.png"/></p>
-<h2>2. caseOther 新几何泛化观察</h2>
-<p>在 <code>caseOther</code> 新建九个与 V7comb、addTrain 训练及验证选参均无关的几何，分别以两份最佳参数纯推理。每个目标在 1 GHz、相同极化和 $\eta_0$ 归一化下，采用 $\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向。Satellite2 是原 <code>satellite</code> 目录改名后的同一几何；PlaneF22 是当前约 2.45 m 长的缩比网格。这些是陆续完成的泛化尝试，尚非预先封存的最终测试集。</p>
-<p>下表电流误差是每方向完整复电流相对 L2 误差的平均值；RCS 是相对 MoM 的 19 点 dBsm RMSE，全部由三角元电流积分估算。两项均越低越好。<strong>✘</strong> 表示 V7comb 或 addTrain 至少有一项总体指标高于 PO；其余目标两份模型的两项总体指标均低于 PO。个别方向的退化仍可存在，详见 <code>record.md</code>“序号22”。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th style="text-align: right;">序号</th>
-<th>目标</th>
-<th style="text-align: right;">PO 电流误差</th>
-<th style="text-align: right;">V7comb 电流误差</th>
-<th style="text-align: right;">addTrain 电流误差</th>
-<th style="text-align: right;">PO RCS RMSE</th>
-<th style="text-align: right;">V7comb RCS RMSE</th>
-<th style="text-align: right;">addTrain RCS RMSE</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">1</td>
-<td>CombFlare</td>
-<td style="text-align: right;">65.78%</td>
-<td style="text-align: right;">47.80%</td>
-<td style="text-align: right;">42.22%</td>
-<td style="text-align: right;">12.98 dB</td>
-<td style="text-align: right;">2.77 dB</td>
-<td style="text-align: right;">3.30 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td>Satellite2</td>
-<td style="text-align: right;">57.14%</td>
-<td style="text-align: right;">51.99%</td>
-<td style="text-align: right;">47.12%</td>
-<td style="text-align: right;">11.61 dB</td>
-<td style="text-align: right;">8.16 dB</td>
-<td style="text-align: right;">6.81 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">3</td>
-<td>Satellite3</td>
-<td style="text-align: right;">65.98%</td>
-<td style="text-align: right;">56.61%</td>
-<td style="text-align: right;">48.83%</td>
-<td style="text-align: right;">17.07 dB</td>
-<td style="text-align: right;">4.49 dB</td>
-<td style="text-align: right;">3.54 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">4</td>
-<td>Satellite4</td>
-<td style="text-align: right;">62.71%</td>
-<td style="text-align: right;">54.09%</td>
-<td style="text-align: right;">43.25%</td>
-<td style="text-align: right;">24.47 dB</td>
-<td style="text-align: right;">5.91 dB</td>
-<td style="text-align: right;">2.71 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">5 ✘</td>
-<td>SatelliteCylinder</td>
-<td style="text-align: right;">55.36%</td>
-<td style="text-align: right;">56.11%</td>
-<td style="text-align: right;">44.25%</td>
-<td style="text-align: right;">11.72 dB</td>
-<td style="text-align: right;">6.14 dB</td>
-<td style="text-align: right;">4.41 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">6 ✘</td>
-<td>SatelliteSphere</td>
-<td style="text-align: right;">52.66%</td>
-<td style="text-align: right;">57.28%</td>
-<td style="text-align: right;">49.31%</td>
-<td style="text-align: right;">2.42 dB</td>
-<td style="text-align: right;">4.75 dB</td>
-<td style="text-align: right;">3.41 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">7</td>
-<td>PlaneF22</td>
-<td style="text-align: right;">68.99%</td>
-<td style="text-align: right;">63.60%</td>
-<td style="text-align: right;">61.88%</td>
-<td style="text-align: right;">8.30 dB</td>
-<td style="text-align: right;">5.36 dB</td>
-<td style="text-align: right;">6.89 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">8</td>
-<td>TrihedralAngle</td>
-<td style="text-align: right;">71.27%</td>
-<td style="text-align: right;">40.14%</td>
-<td style="text-align: right;">36.05%</td>
-<td style="text-align: right;">26.04 dB</td>
-<td style="text-align: right;">7.53 dB</td>
-<td style="text-align: right;">7.84 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">9</td>
-<td>Rocket</td>
-<td style="text-align: right;">60.06%</td>
-<td style="text-align: right;">54.21%</td>
-<td style="text-align: right;">49.71%</td>
-<td style="text-align: right;">8.81 dB</td>
-<td style="text-align: right;">6.81 dB</td>
-<td style="text-align: right;">4.98 dB</td>
-</tr>
-</tbody>
-</table></div>
-<p>训练记录中的逐方向补充结果汇总如下。这里的“addTrain 优于 V7comb”只比较完整复电流相对误差；RCS 仍按整条 19 点曲线的 RMSE 单独计算。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>目标</th>
-<th style="text-align: right;">addTrain 电流误差低于 V7comb 的方向数</th>
-<th>逐方向记录中的补充信息</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CombFlare</td>
-<td style="text-align: right;">19 / 19</td>
-<td>V7comb 与 addTrain 的平均电流误差均低于 PO；addTrain 的 RCS RMSE 高于 V7comb</td>
-</tr>
-<tr>
-<td>Satellite2</td>
-<td style="text-align: right;">19 / 19</td>
-<td>两个模型的平均电流与 RCS RMSE 均低于 PO</td>
-</tr>
-<tr>
-<td>Satellite3</td>
-<td style="text-align: right;">19 / 19</td>
-<td>两个模型的平均电流与 RCS RMSE 均低于 PO</td>
-</tr>
-<tr>
-<td>Satellite4</td>
-<td style="text-align: right;">19 / 19</td>
-<td>两个模型的平均电流与 RCS RMSE 均低于 PO</td>
-</tr>
-<tr>
-<td>SatelliteCylinder</td>
-<td style="text-align: right;">19 / 19</td>
-<td>V7comb 的平均电流误差比 PO 高 0.76 个百分点；addTrain 两项总体指标均低于 PO</td>
-</tr>
-<tr>
-<td>SatelliteSphere</td>
-<td style="text-align: right;">19 / 19</td>
-<td>V7comb 的电流误差 19 / 19 个方向高于 PO，RCS 也高于 PO；addTrain 电流改善但 RCS 仍高于 PO</td>
-</tr>
-<tr>
-<td>PlaneF22</td>
-<td style="text-align: right;">19 / 19</td>
-<td>两个模型的平均电流与 RCS RMSE 均低于 PO；addTrain 的 RCS RMSE 高于 V7comb</td>
-</tr>
-<tr>
-<td>TrihedralAngle</td>
-<td style="text-align: right;">17 / 19</td>
-<td>addTrain 在 $φ=140^\circ,150^\circ$ 略高于 V7comb；两模型总体指标均低于 PO</td>
-</tr>
-<tr>
-<td>Rocket</td>
-<td style="text-align: right;">19 / 19</td>
-<td>V7comb 在 $φ=0^\circ,10^\circ,20^\circ$ 的电流误差高于 PO，但 19 方向均值仍低于 PO</td>
-</tr>
-</tbody>
-</table></div>
-<p>每个目标的逐方向原始数值、修正量 MSE 和评估输出仍保存在各自的 <code>summary.json</code>；本页保留总体表和上述方向级摘要，避免把九组 19 行表格重复堆在周志中。</p>
-<h3>模型截图（序号对应上表）</h3>
-<div class="table-scroll"><table class="model-gallery">
-<thead>
-<tr>
-<th></th>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="序号 1" src="assets/caseOther_figures/CombFlare.png"/><br/><strong>序号 1</strong></td>
-<td><img alt="序号 2" src="assets/caseOther_figures/Satellite2.png"/><br/><strong>序号 2</strong></td>
-<td><img alt="序号 3" src="assets/caseOther_figures/Satellite3.png"/><br/><strong>序号 3</strong></td>
-</tr>
-<tr>
-<td><img alt="序号 4" src="assets/caseOther_figures/Satellite4.png"/><br/><strong>序号 4</strong></td>
-<td><img alt="序号 5" src="assets/caseOther_figures/SatelliteCylinder.png"/><br/><strong>序号 5</strong></td>
-<td><img alt="序号 6" src="assets/caseOther_figures/SatelliteSphere.png"/><br/><strong>序号 6</strong></td>
-</tr>
-<tr>
-<td><img alt="序号 7" src="assets/caseOther_figures/PlaneF22.png"/><br/><strong>序号 7</strong></td>
-<td><img alt="序号 8" src="assets/caseOther_figures/TrihedralAngle.png"/><br/><strong>序号 8</strong></td>
-<td><img alt="序号 9" src="assets/caseOther_figures/Rocket.png"/><br/><strong>序号 9</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p>可能是因为 V7comb 对原来的数据集过拟合，导致对其他模型的预测不太好；经过三个简单几何模型的迁移训练后，电流误差普遍有所改善。</p>
-<h2>3. Satellite4 的旋转与平移泛化</h2>
-<p>在 Satellite4 原模型的基础上，另外测试了一个旋转模型和两个平移模型：原版 Satellite4、旋转 $-60^\circ$ 的 Satellite4_-60、平移模型 Satellite4_u1 和 Satellite4_u2。四个模型均使用 $\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 的 19 个方向，分别使用 V7comb 和 addTrain 参数进行预测。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th style="text-align: right;">序号</th>
-<th>模型</th>
-<th style="text-align: right;">PO 电流误差</th>
-<th style="text-align: right;">V7comb 电流误差</th>
-<th style="text-align: right;">addTrain 电流误差</th>
-<th style="text-align: right;">PO RCS RMSE</th>
-<th style="text-align: right;">V7comb RCS RMSE</th>
-<th style="text-align: right;">addTrain RCS RMSE</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">1</td>
-<td>Satellite4</td>
-<td style="text-align: right;">62.71%</td>
-<td style="text-align: right;">54.09%</td>
-<td style="text-align: right;">43.25%</td>
-<td style="text-align: right;">24.47 dB</td>
-<td style="text-align: right;">5.91 dB</td>
-<td style="text-align: right;">2.71 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">2</td>
-<td>Satellite4_-60</td>
-<td style="text-align: right;">64.23%</td>
-<td style="text-align: right;">68.72%</td>
-<td style="text-align: right;">65.07%</td>
-<td style="text-align: right;">17.208 dB</td>
-<td style="text-align: right;">7.966 dB</td>
-<td style="text-align: right;">5.257 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">3</td>
-<td>Satellite4_u1</td>
-<td style="text-align: right;">62.73%</td>
-<td style="text-align: right;">60.43%</td>
-<td style="text-align: right;">49.11%</td>
-<td style="text-align: right;">24.471 dB</td>
-<td style="text-align: right;">5.628 dB</td>
-<td style="text-align: right;">4.532 dB</td>
-</tr>
-<tr>
-<td style="text-align: right;">4</td>
-<td>Satellite4_u2</td>
-<td style="text-align: right;">62.72%</td>
-<td style="text-align: right;">69.13%</td>
-<td style="text-align: right;">58.10%</td>
-<td style="text-align: right;">24.467 dB</td>
-<td style="text-align: right;">8.168 dB</td>
-<td style="text-align: right;">5.775 dB</td>
-</tr>
-</tbody>
-</table></div>
-<h3>模型截图（序号对应上表）</h3>
-<div class="table-scroll"><table class="model-gallery">
-<thead>
-<tr>
-<th></th>
-<th></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img alt="序号 1" src="assets/caseOther_figures/Satellite4.png"/><br/><strong>序号 1</strong></td>
-<td><img alt="序号 2" src="assets/caseOther_figures/Satellite4_-60.png"/><br/><strong>序号 2</strong></td>
-</tr>
-<tr>
-<td><img alt="序号 3" src="assets/caseOther_figures/Satellite4_u1.png"/><br/><strong>序号 3</strong></td>
-<td><img alt="序号 4" src="assets/caseOther_figures/Satellite4_u2.png"/><br/><strong>序号 4</strong></td>
-</tr>
-</tbody>
-</table></div>
-<h2>4. 原训练记录完整明细（序号 21–22）</h2>
-<p>以下内容为原 <code>record.md</code> 中属于 2026/11/24 阶段的完整训练明细，逐项迁入周志。</p>
-<h3>SLICY addTrain 验证（序号21）</h3>
-<p><code>trainV7addTrain.py</code> 以五个旧 CAD 族各一个训练变体和 <code>LayerCircle</code>、<code>LayerCylinder</code>、<code>ThreeAngle</code> 三个新几何组成的 <code>case_addTrain/dataset_transfer_8geom_theta45.pt</code>（8 几何 × 19 方向，共 152 样本）进行迁移训练；<code>caseSLICY/dataset_SLICY.pt</code> 的 19 个方向用于验证并选择最佳参数。最佳 checkpoint 为 <code>checkpoints/case1_1ghz_bestV7_eta_addTrain.pt</code>（第 18 轮）；其保存的 train / val 归一化修正量 MSE 为 <code>0.009177404 / 0.048993025</code>。本地用该权重及 <code>MG_num=4</code> 重新推理得到的 SLICY 逐方向平均修正量 MSE 为 <code>0.048993023</code>，与 checkpoint 验证 loss 的差异是浮点精度所致。</p>
-<p>下表使用同一份 SLICY 数据：$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$。每个方向的误差为完整六维复电流的 $\|J-J_{\rm MoM}\|_F/\|J_{\rm MoM}\|_F\times100\%$，PO 列以 $J=J_{\rm PO}$ 计算；V7comb 和 addTrain 列分别使用两份最佳权重。每行先算相对误差，末行再对 19 行等权平均。降低量为 V7comb 减 addTrain 的<strong>百分点</strong>，越大表示改善越多。</p>
+<p>图中 PO、MoM 与两组网络曲线来自三角元电流积分，二次反射取自 FEKO 原生远场。</p>
+<details>
+<summary>SLICY · 19 个方向的电流误差与训练文件</summary>
+<p>降低量为 V7comb 误差减去 addTrain 误差，单位为百分点。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -574,10 +313,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>PO 列在两次评估中逐方向相同；改变 checkpoint 不改变 PO 基线。addTrain 在 19 个方向的复电流误差均低于 V7comb；逐点结果和计算来源见 <code>visualization/slicy_comb/summary.json</code> 与 <code>visualization/slicy_addTrain_validation/summary.json</code>。同口径单站 RCS dBsm RMSE（相对 MoM）为 PO <strong>17.21 dB</strong>、V7comb 预测 <strong>3.82 dB</strong>、addTrain 预测 <strong>4.02 dB</strong>；电流误差改善并未使该 RCS 指标同步改善。两者的 PO/MoM/预测 RCS 都是三角元电流远场积分估算。</p>
-<h3>caseOther 未见几何泛化（序号22）</h3>
-<p><code>caseOther</code> 目前包含 9 个独立目标：CombFlare、Satellite2、Satellite3、Satellite4、SatelliteCylinder、SatelliteSphere、PlaneF22、TrihedralAngle、Rocket。各目标均为 1 GHz、同一固定极化、统一 $\eta_0$ 归一化，使用 $\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 的 19 个 MoM/PO 配对方向。它们未参与 V7comb 或 addTrain 的训练与验证选模；以下是新几何泛化观察，不是先验封存的最终测试。Satellite2 是原 <code>caseOther/satellite</code> 目录改名后的同一几何；PlaneF22 使用当前约 2.45 m 长的缩比网格，不能解释为实际尺寸 F-22。各目标网格、方向、电流归一化与 checkpoint 信息以各自数据集、归档文件和评估 <code>summary.json</code> 为准。</p>
-<p>两份模型分别为 <code>checkpoints/case1_1ghz_bestV7_eta_comb.pt</code>（V7comb，第 100 轮，<code>trainV7A.py</code>）和 <code>checkpoints/case1_1ghz_bestV7_eta_addTrain.pt</code>（addTrain，第 18 轮，<code>trainV7addTrain.py</code>），均用 <code>MG_num=4</code> 纯推理。评估入口为 <code>caseSLICY/export_slicy_visualization.py</code>；本节没有重新训练，也没有新的训练 loss 曲线。每个方向的<strong>完整复电流相对误差</strong>为 $\|J-J_{\rm MoM}\|_F/\|J_{\rm MoM}\|_F\times100\%$，下表电流指标是 19 个方向的等权平均；RCS 列是同 19 个方向的 dBsm 差值 RMSE，以 MoM 曲线为参照。RCS 全部由三角元复电流积分估算，<strong>不是 FEKO 原生远场</strong>。两份评估的 PO/MoM 基线已逐点核对一致。下表数值越低越好，RCS 单位为 dB。</p>
+<p><code>trainV7addTrain.py</code> 使用 <code>case_addTrain/dataset_transfer_8geom_theta45.pt</code> 训练、<code>caseSLICY/dataset_SLICY.pt</code> 验证。第 18 轮权重为 <code>checkpoints/case1_1ghz_bestV7_eta_addTrain.pt</code>。固定权重以 <code>MG_num=4</code> 复算，修正量 MSE 为 <code>0.048993023</code>。</p>
+<p>逐点结果见 <code>visualization/slicy_comb/summary.json</code> 和 <code>visualization/slicy_addTrain_validation/summary.json</code>。</p>
+</details>
+<h2>2. 九个新几何的泛化测试（序号 22）</h2>
+<p>测试使用独立于训练和选参的九个几何。数据采用 1 GHz、固定极化和统一的 $\eta_0$ 归一化，沿用上节的 19 个方向。<code>caseSLICY/export_slicy_visualization.py</code> 分别载入 V7comb 第 100 轮与 addTrain 第 18 轮权重，以 <code>MG_num=4</code> 在同一批 MoM/PO 配对数据上推理。</p>
+<p>电流列为完整复电流相对 MoM 的平均 L2 误差，RCS 列为电流积分曲线相对 MoM 的 RMSE（dB）。<strong>✘</strong> 表示至少一个模型有一项指标高于 PO。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -638,7 +379,7 @@
 <td style="text-align: right;">2.71</td>
 </tr>
 <tr>
-<td style="text-align: right;">5</td>
+<td style="text-align: right;">5 ✘</td>
 <td>SatelliteCylinder</td>
 <td style="text-align: right;">51,390</td>
 <td style="text-align: right;">55.36%</td>
@@ -649,7 +390,7 @@
 <td style="text-align: right;">4.41</td>
 </tr>
 <tr>
-<td style="text-align: right;">6</td>
+<td style="text-align: right;">6 ✘</td>
 <td>SatelliteSphere</td>
 <td style="text-align: right;">89,502</td>
 <td style="text-align: right;">52.66%</td>
@@ -694,7 +435,7 @@
 </tr>
 </tbody>
 </table></div>
-<h4>模型截图（序号对应上表）</h4>
+<p>九个几何按表中序号排列。</p>
 <div class="table-scroll"><table class="model-gallery">
 <thead>
 <tr>
@@ -721,10 +462,13 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>分类口径：</strong>“较好结果”指两份模型在这组方向的平均电流误差和 RCS RMSE 均低于 PO；“较坏结果”指至少一份模型的总体指标高于 PO。分类只描述此批 19 方向的观察，不代表对所有入射方向或目标尺寸的保证。部分“较好”目标仍有个别方向退化，下文保留这些负例。</p>
-<h4>较好结果</h4>
-<h4>CombFlare 未见几何泛化对比</h4>
-<p><code>caseOther/CombFlare/dataset_CombFlare.pt</code> 是 1 GHz、统一 $\eta_0$ 归一化的配对 PO/MoM 数据：25,022 个三角元，$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向。CombFlare 没有进入 V7comb 或 addTrain 的训练与验证选模，数据集在两份 checkpoint 之后完成；这里是同一未见几何上的纯推理对照。V7comb 使用 <code>checkpoints/case1_1ghz_bestV7_eta_comb.pt</code>（第 100 轮），addTrain 使用 <code>checkpoints/case1_1ghz_bestV7_eta_addTrain.pt</code>（第 18 轮），均为 <code>MG_num=4</code>。下表沿用上面的完整复电流相对 L2 定义；末行先逐方向计算、再对 19 个方向等权平均。降低量是 V7comb 减 addTrain，单位为<strong>百分点</strong>。</p>
+<p>加入三个简单几何迁移训练后，九个目标的平均电流误差均有所改善。V7comb 可能对原训练集过拟合。</p>
+<h3>各几何的 19 方向结果</h3>
+<p>每张表的末列为 V7comb 与 addTrain 的电流误差之差（百分点）。表后列出本地数据集和两次评估结果，结果所在目录也包含可视化页面。</p>
+<p><strong>较好结果 · 两份模型的平均电流误差和 RCS RMSE 均低于 PO</strong></p>
+<details>
+<summary>1 · CombFlare</summary>
+<p>19 个方向的电流误差均下降。按未舍入值计算，addTrain 的 RCS RMSE 比 V7comb 高 0.525 dB。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -878,10 +622,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的复电流相对误差在 CombFlare 的 <strong>19/19</strong> 个方向均低于 V7comb，平均降低 <strong>5.58 个百分点</strong>；结合 SLICY 验证集上平均降低 <strong>15.77 个百分点</strong>，这两个几何的电流指标都支持 addTrain 的改善。一个<strong>可能的解释</strong>是 V7comb 更贴合原有训练几何分布，面对新结构时出现过度适配；在原 checkpoint 上加入 <code>LayerCircle</code>、<code>LayerCylinder</code>、<code>ThreeAngle</code> 三种新几何后，仅用最佳第 18 轮的短程继续训练，就改善了 CombFlare 这一未见几何的复电流预测。不过，这不是过拟合机制的直接证明：新增几何改变了训练分布，且 SLICY 被用于 addTrain 选模，不能将收益单独归因于训练轮数少或原权重过拟合；仍需更多预先封存的新几何验证泛化结论。</p>
-<p>同一 19 方向、同一三角元复电流远场积分口径下，以 MoM 为参照的单站 RCS dBsm RMSE 为 PO <strong>12.98 dB</strong>、V7comb <strong>2.77 dB</strong>、addTrain <strong>3.30 dB</strong>。因此 addTrain 虽然在完整复电流误差上更好，RCS RMSE 在此几何上反而比 V7comb 高约 <strong>0.525 dB</strong>（由未四舍五入值相减）；综合“更好”应限定为以复电流误差为主的评价。逐点来源分别为 <code>visualization/combflare_v7comb_generalization/summary.json</code> 与 <code>visualization/combflare_addTrain_generalization/summary.json</code>；两次评估的 PO/MoM 基线逐点一致。</p>
-<h4>Satellite2</h4>
-<p>数据集：<code>caseOther/Satellite2/dataset_satellite.pt</code>，41,756 个三角元。这是原 <code>satellite</code> 目录改名后的目标，评估输出仍沿用 <code>satellite</code> 文件名前缀。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>数据集 <code>caseOther/CombFlare/dataset_CombFlare.pt</code>。评估结果为 <code>visualization/combflare_v7comb_generalization/summary.json</code> 和 <code>visualization/combflare_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>2 · Satellite2</summary>
+<p>原 <code>satellite</code> 目录更名为 Satellite2，评估仍沿用原文件名前缀。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1035,9 +780,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 的 19 方向均值：V7comb <strong>0.085245</strong>、addTrain <strong>0.070440</strong>；它与物理电流相对误差不是同一指标。同口径单站 RCS RMSE：PO <strong>11.61 dB</strong>、V7comb <strong>8.16 dB</strong>、addTrain <strong>6.81 dB</strong>。addTrain 的 RCS 单点绝对误差在 12/19 个方向低于 V7comb；整体 RMSE 需按平方差汇总，不能由方向胜出数决定。逐点数据与本地页面分别见 <code>visualization/satellite_v7comb_generalization/summary.json</code>、<code>visualization/satellite_addTrain_generalization/summary.json</code> 及各目录的 <code>index.html</code>。</p>
-<h4>Satellite3</h4>
-<p>数据集：<code>caseOther/Satellite3/dataset_Satellite3.pt</code>，36,764 个三角元。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.085245</strong> / <strong>0.070440</strong>。addTrain 在 19/19 个方向的电流误差较低，在 12/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/Satellite2/dataset_satellite.pt</code>。评估结果为 <code>visualization/satellite_v7comb_generalization/summary.json</code> 和 <code>visualization/satellite_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>3 · Satellite3</summary>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1191,9 +938,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 的 19 方向均值：V7comb <strong>0.118843</strong>、addTrain <strong>0.087953</strong>；它与物理电流相对误差不是同一指标。同口径单站 RCS RMSE：PO <strong>17.07 dB</strong>、V7comb <strong>4.49 dB</strong>、addTrain <strong>3.54 dB</strong>。addTrain 的 RCS 单点绝对误差在 10/19 个方向低于 V7comb；整体 RMSE 需按平方差汇总，不能由方向胜出数决定。逐点数据与本地页面分别见 <code>visualization/satellite3_v7comb_generalization/summary.json</code>、<code>visualization/satellite3_addTrain_generalization/summary.json</code> 及各目录的 <code>index.html</code>。</p>
-<h4>Satellite4</h4>
-<p>数据集：<code>caseOther/Satellite4/dataset_Satellite4.pt</code>，48,576 个三角元。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.118843</strong> / <strong>0.087953</strong>。addTrain 在 19/19 个方向的电流误差较低，在 10/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/Satellite3/dataset_Satellite3.pt</code>。评估结果为 <code>visualization/satellite3_v7comb_generalization/summary.json</code> 和 <code>visualization/satellite3_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>4 · Satellite4</summary>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1347,9 +1096,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 的 19 方向均值：V7comb <strong>0.106240</strong>、addTrain <strong>0.068396</strong>；它与物理电流相对误差不是同一指标。同口径单站 RCS RMSE：PO <strong>24.47 dB</strong>、V7comb <strong>5.91 dB</strong>、addTrain <strong>2.71 dB</strong>。addTrain 的 RCS 单点绝对误差在 15/19 个方向低于 V7comb；整体 RMSE 需按平方差汇总，不能由方向胜出数决定。逐点数据与本地页面分别见 <code>visualization/satellite4_v7comb_generalization/summary.json</code>、<code>visualization/satellite4_addTrain_generalization/summary.json</code> 及各目录的 <code>index.html</code>。</p>
-<h4>PlaneF22</h4>
-<p>数据集：<code>caseOther/PlaneF22/dataset_F22.pt</code>，11,870 个三角元。当前网格约 2.45 m 长，是缩比 F22，不代表实际尺寸飞机。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.106240</strong> / <strong>0.068396</strong>。addTrain 在 19/19 个方向的电流误差较低，在 15/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/Satellite4/dataset_Satellite4.pt</code>。评估结果为 <code>visualization/satellite4_v7comb_generalization/summary.json</code> 和 <code>visualization/satellite4_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>7 · PlaneF22</summary>
+<p>使用长约 2.45 m 的缩比网格。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1503,9 +1255,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 的 19 方向均值：V7comb <strong>0.180036</strong>、addTrain <strong>0.170241</strong>；它与物理电流相对误差不是同一指标。同口径单站 RCS RMSE：PO <strong>8.30 dB</strong>、V7comb <strong>5.36 dB</strong>、addTrain <strong>6.89 dB</strong>。addTrain 的 RCS 单点绝对误差在 7/19 个方向低于 V7comb；整体 RMSE 需按平方差汇总，不能由方向胜出数决定。逐点数据与本地页面分别见 <code>visualization/f22_scaled_v7comb_generalization/summary.json</code>、<code>visualization/f22_scaled_addTrain_generalization/summary.json</code> 及各目录的 <code>index.html</code>。</p>
-<h4>TrihedralAngle</h4>
-<p>数据集：<code>caseOther/TrihedralAngle/dataset_TrihedralAngle.pt</code>，19,356 个三角元。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.180036</strong> / <strong>0.170241</strong>。addTrain 在 19/19 个方向的电流误差较低，在 7/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/PlaneF22/dataset_F22.pt</code>。评估结果为 <code>visualization/f22_scaled_v7comb_generalization/summary.json</code> 和 <code>visualization/f22_scaled_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>8 · TrihedralAngle</summary>
+<p>φ = 140°、150° 时，addTrain 的电流误差略高于 V7comb。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1659,9 +1414,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的电流误差在 <strong>17/19</strong> 个方向低于 V7comb。归一化修正量 MSE 的 19 方向均值：V7comb <strong>0.066089</strong>、addTrain <strong>0.051978</strong>；它与物理电流相对误差不是同一指标。同口径单站 RCS RMSE：PO <strong>26.04 dB</strong>、V7comb <strong>7.53 dB</strong>、addTrain <strong>7.84 dB</strong>。addTrain 的 RCS 单点绝对误差在 12/19 个方向低于 V7comb；整体 RMSE 需按平方差汇总，不能由方向胜出数决定。逐点数据与本地页面分别见 <code>visualization/trihedralangle_v7comb_generalization/summary.json</code>、<code>visualization/trihedralangle_addTrain_generalization/summary.json</code> 及各目录的 <code>index.html</code>。</p>
-<h4>Rocket</h4>
-<p>数据集：<code>caseOther/Rocket/dataset_Rocket.pt</code>，40,506 个三角元。V7comb 在 φ=0°、10°、20° 的电流误差高于 PO，虽然 19 方向均值仍低于 PO。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.066089</strong> / <strong>0.051978</strong>。addTrain 在 17/19 个方向的电流误差较低，在 12/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/TrihedralAngle/dataset_TrihedralAngle.pt</code>。评估结果为 <code>visualization/trihedralangle_v7comb_generalization/summary.json</code> 和 <code>visualization/trihedralangle_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>9 · Rocket</summary>
+<p>V7comb 在 φ = 0°、10°、20° 的电流误差高于 PO。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1815,10 +1573,13 @@
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 的 19 方向均值：V7comb <strong>0.080119</strong>、addTrain <strong>0.067692</strong>；它与物理电流相对误差不是同一指标。同口径单站 RCS RMSE：PO <strong>8.81 dB</strong>、V7comb <strong>6.81 dB</strong>、addTrain <strong>4.98 dB</strong>。addTrain 的 RCS 单点绝对误差在 13/19 个方向低于 V7comb；整体 RMSE 需按平方差汇总，不能由方向胜出数决定。逐点数据与本地页面分别见 <code>visualization/rocket_v7comb_generalization/summary.json</code>、<code>visualization/rocket_addTrain_generalization/summary.json</code> 及各目录的 <code>index.html</code>。</p>
-<h4>较坏结果</h4>
-<h4>SatelliteCylinder</h4>
-<p>数据集：<code>caseOther/SatelliteCylinder/dataset_SatelliteCylinder.pt</code>，51,390 个三角元。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.080119</strong> / <strong>0.067692</strong>。addTrain 在 19/19 个方向的电流误差较低，在 13/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/Rocket/dataset_Rocket.pt</code>。评估结果为 <code>visualization/rocket_v7comb_generalization/summary.json</code> 和 <code>visualization/rocket_addTrain_generalization/summary.json</code>。</p>
+</details>
+<p><strong>较坏结果 · 至少一项指标高于 PO</strong></p>
+<details>
+<summary>5 · SatelliteCylinder</summary>
+<p>数据来自修复长方体与圆柱重叠后的网格 <code>SatelliteCylinder.cfm</code>，面标签属于 Union1。V7comb 在 φ = 30° 至 180° 的 16 个方向上电流误差高于 PO，平均高 0.76 个百分点。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1972,9 +1733,12 @@
 </tr>
 </tbody>
 </table></div>
-<p>原始几何曾有 Cuboid/Cylinder 重叠警告；用户修复后重新生成的 <code>SatelliteCylinder.cfm</code> 不再有该警告，面标签属于 Union1，数据集及本次评估均使用修复后的网格。V7comb 平均电流误差比 PO <strong>高 0.76 个百分点</strong>，并在 φ=30°～180° 的 <strong>16/19</strong> 个方向高于 PO；但它的 RCS RMSE 仍低于 PO。addTrain 同时改善了这两项总体指标。 addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 均值：V7comb <strong>0.111009</strong>、addTrain <strong>0.069080</strong>。单站 RCS RMSE：PO <strong>11.72 dB</strong>、V7comb <strong>6.14 dB</strong>、addTrain <strong>4.41 dB</strong>。RCS 单点绝对误差中 addTrain 比 V7comb 低 14/19 个方向；RMSE 按所有方向的平方差计算。逐点数据及本地页面见 <code>visualization/satellitecylinder_v7comb_generalization/summary.json</code>、<code>visualization/satellitecylinder_addTrain_generalization/summary.json</code> 和各目录的 <code>index.html</code>。</p>
-<h4>SatelliteSphere</h4>
-<p>数据集：<code>caseOther/SatelliteSphere/dataset_SatelliteSphere.pt</code>，89,502 个三角元。下表每行是完整复电流相对 MoM 的误差；降低量为 V7comb 减 addTrain，单位为百分点。</p>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.111009</strong> / <strong>0.069080</strong>。addTrain 在 19/19 个方向的电流误差较低，在 14/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/SatelliteCylinder/dataset_SatelliteCylinder.pt</code>。评估结果为 <code>visualization/satellitecylinder_v7comb_generalization/summary.json</code> 和 <code>visualization/satellitecylinder_addTrain_generalization/summary.json</code>。</p>
+</details>
+<details>
+<summary>6 · SatelliteSphere</summary>
+<p>V7comb 在全部方向的电流误差均高于 PO，平均高 4.62 个百分点。addTrain 的 RCS RMSE 为 3.41 dB，PO 为 2.42 dB。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -2128,5 +1892,84 @@
 </tr>
 </tbody>
 </table></div>
-<p>V7comb 的平均电流误差比 PO <strong>高 4.62 个百分点</strong>，19/19 个方向都高于 PO；其 RCS RMSE 也高于 PO。addTrain 在 19/19 个方向降低电流误差，但 RCS RMSE <strong>3.41 dB</strong> 仍高于 PO 的 <strong>2.42 dB</strong>。目标结构中可供耦合修正的部分较少是一种可能解释，尚未通过结构量化或消融验证，不能作为确定原因。 addTrain 的电流误差在 <strong>19/19</strong> 个方向低于 V7comb。归一化修正量 MSE 均值：V7comb <strong>0.094490</strong>、addTrain <strong>0.070036</strong>。单站 RCS RMSE：PO <strong>2.42 dB</strong>、V7comb <strong>4.75 dB</strong>、addTrain <strong>3.41 dB</strong>。RCS 单点绝对误差中 addTrain 比 V7comb 低 11/19 个方向；RMSE 按所有方向的平方差计算。逐点数据及本地页面见 <code>visualization/satellitesphere_v7comb_generalization/summary.json</code>、<code>visualization/satellitesphere_addTrain_generalization/summary.json</code> 和各目录的 <code>index.html</code>。</p></main></div></body>
+<p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.094490</strong> / <strong>0.070036</strong>。addTrain 在 19/19 个方向的电流误差较低，在 11/19 个方向的 RCS 绝对误差较低。</p>
+<p>数据集 <code>caseOther/SatelliteSphere/dataset_SatelliteSphere.pt</code>。评估结果为 <code>visualization/satellitesphere_v7comb_generalization/summary.json</code> 和 <code>visualization/satellitesphere_addTrain_generalization/summary.json</code>。</p>
+</details>
+<h2>3. Satellite4 的旋转与平移测试</h2>
+<p>对原版、旋转 −60° 和两种平移（u1、u2）分别复算相同的 19 个方向。表中每一行均以该几何自身的 MoM 为参考。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">序号</th>
+<th>模型</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">V7comb 电流误差</th>
+<th style="text-align: right;">addTrain 电流误差</th>
+<th style="text-align: right;">PO RCS RMSE</th>
+<th style="text-align: right;">V7comb RCS RMSE</th>
+<th style="text-align: right;">addTrain RCS RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Satellite4</td>
+<td style="text-align: right;">62.71%</td>
+<td style="text-align: right;">54.09%</td>
+<td style="text-align: right;">43.25%</td>
+<td style="text-align: right;">24.47 dB</td>
+<td style="text-align: right;">5.91 dB</td>
+<td style="text-align: right;">2.71 dB</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Satellite4_-60</td>
+<td style="text-align: right;">64.23%</td>
+<td style="text-align: right;">68.72%</td>
+<td style="text-align: right;">65.07%</td>
+<td style="text-align: right;">17.208 dB</td>
+<td style="text-align: right;">7.966 dB</td>
+<td style="text-align: right;">5.257 dB</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Satellite4_u1</td>
+<td style="text-align: right;">62.73%</td>
+<td style="text-align: right;">60.43%</td>
+<td style="text-align: right;">49.11%</td>
+<td style="text-align: right;">24.471 dB</td>
+<td style="text-align: right;">5.628 dB</td>
+<td style="text-align: right;">4.532 dB</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Satellite4_u2</td>
+<td style="text-align: right;">62.72%</td>
+<td style="text-align: right;">69.13%</td>
+<td style="text-align: right;">58.10%</td>
+<td style="text-align: right;">24.467 dB</td>
+<td style="text-align: right;">8.168 dB</td>
+<td style="text-align: right;">5.775 dB</td>
+</tr>
+</tbody>
+</table></div>
+<p>图中序号对应本表的四种几何。</p>
+<div class="table-scroll"><table class="model-gallery">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="序号 1" src="assets/caseOther_figures/Satellite4.png"/><br/><strong>序号 1</strong></td>
+<td><img alt="序号 2" src="assets/caseOther_figures/Satellite4_-60.png"/><br/><strong>序号 2</strong></td>
+</tr>
+<tr>
+<td><img alt="序号 3" src="assets/caseOther_figures/Satellite4_u1.png"/><br/><strong>序号 3</strong></td>
+<td><img alt="序号 4" src="assets/caseOther_figures/Satellite4_u2.png"/><br/><strong>序号 4</strong></td>
+</tr>
+</tbody>
+</table></div></main></div></body>
 </html>

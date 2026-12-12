@@ -43,7 +43,21 @@
     .journal-sidebar nav { display: grid; gap: 5px; }
     .journal-sidebar a { display: block; padding: 10px; border-radius: 5px; color: var(--ink); font-size: 14px; text-decoration: none; }
     .journal-sidebar a:hover, .journal-sidebar a:focus-visible { background: #e7f1ed; color: #19745e; outline: none; }
-    .journal-layout main { width: 100%; min-width: 0; }
+    .journal-layout main { width: 100%; min-width: 0; max-width: 1140px; }
+    .journal-layout main p { max-width: 80ch; overflow-wrap: anywhere; }
+    .journal-layout main p:has(> img:only-child) { max-width: 960px; margin: 14px auto 20px; }
+    .journal-layout main p > img:only-child { display: block; margin: auto; }
+    .journal-layout th, .journal-layout td { white-space: normal; }
+    .journal-layout td[style*="right"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .journal-layout td code { overflow-wrap: anywhere; }
+    .journal-layout details { margin: 10px 0; border: 1px solid var(--line); border-radius: 5px; padding: 0 14px; }
+    .journal-layout summary { cursor: pointer; color: #215e50; padding: 9px 0; font-weight: 600; }
+    .journal-layout details[open] { padding-bottom: 8px; }
+    .journal-layout .plot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin: 16px 0 22px; }
+    .plot-grid figure { margin: 0; }
+    .plot-grid img { width: 100%; display: block; }
+    .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
+    .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
     .journal-layout h1 { scroll-margin-top: 24px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
@@ -65,7 +79,7 @@
 </head>
 <body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/08</h1>
 <h2>1. 内部零场 / 选点 loss 训练尝试（失败）</h2>
-<p>本次尝试使用 PEC 内部点的零场条件作为训练目标，目标为内部点的 $E_{\rm total}=E_{\rm inc}+E_{\rm scat}\approx0$。实现入口为 <code>trainV7Etloss.py</code>，单点算子检查入口为 <code>test_innerloss.py</code>。训练数据为 8 个几何、每个几何 19 个方向，共 152 个样本；SLICY 的 19 个方向作为验证观察。</p>
+<p>尝试用 PEC 内部总电场 $E_{\rm total}=E_{\rm inc}+E_{\rm scat}\approx0$ 约束预测电流。<code>trainV7Etloss.py</code> 在 8 个几何的 152 个样本上训练，用 SLICY 的 19 个方向观察验证指标。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -76,7 +90,7 @@
 <tbody>
 <tr>
 <td>每轮内部点</td>
-<td>8 个几何各生成 32 个内部点</td>
+<td>8 个几何各随机生成 32 个内部点</td>
 </tr>
 <tr>
 <td>点的位置约束</td>
@@ -84,7 +98,7 @@
 </tr>
 <tr>
 <td>面元积分</td>
-<td>常电流；重心权重 3/4，三顶点各 1/12</td>
+<td>面元内电流取常数。重心权重 3/4，三顶点各 1/12</td>
 </tr>
 <tr>
 <td>散射场计算</td>
@@ -92,7 +106,7 @@
 </tr>
 <tr>
 <td>反传目标</td>
-<td><code>innerloss = mean\|E_total\|²</code></td>
+<td>内部点总电场模平方的均值 $\mathrm{mean}(|E_{\rm total}|^2)$</td>
 </tr>
 <tr>
 <td>电流修正量 MSE</td>
@@ -100,9 +114,9 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>test_innerloss.py</code> 另外用 <code>case1_08</code> 的 $\theta=45^\circ,\phi=0^\circ$ 单个内部点代入真实 MoM/PO 电流进行算子检查，该检查是局部检查，不代表完整方法验证。随机内部点方案的 innerloss 与电流 train/val 指标出现波动和退化，训练路线随后停止。本地没有保存完整的 <code>loss_historyV7_eta_innerloss.npy</code>、innerloss checkpoint 或完整日志，因此本节不补写最佳轮次和精确数值。</p>
+<p><code>test_innerloss.py</code> 用 <code>case1_08</code> 在 θ = 45°、φ = 0° 的 MoM 和 PO 电流检查了一个内部点的场计算。训练中，随机换点后零场损失波动，训练和验证的电流指标退化，遂停止该实验。</p>
 <h2>2. 共享参数 MG8 全角度训练</h2>
-<p>使用 <code>trainV7AllAngle4to8.py</code>，从 addTrain 参数开始训练 8 个几何。8 次调用共享同一个 MGTransformer 和 post-local 参数，模型参数量为 <strong>6,847,960</strong>。数据划分如下：</p>
+<p>从 addTrain 权重开始，<code>trainV7AllAngle4to8.py</code> 将 MG 调用从 4 次增至 8 次。八次调用共享 MGTransformer 和后处理参数，共 <strong>6,847,960</strong> 个参数。训练与验证数据来自 <code>simulation_smallbatch/datasets/dataset_case1to5_addTrain3_trainval_eta.pt</code>。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -133,7 +147,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>训练数据集为 <code>simulation_smallbatch/datasets/dataset_case1to5_addTrain3_trainval_eta.pt</code>。前 10 轮完整 loss 如下，第 10 轮为验证集最佳轮次；SLICY 曲线作为额外观察记录。</p>
+<p>前 10 轮中，第 10 轮的验证 MSE 最低，权重保存在 <code>checkpoints/case1_1ghz_bestV7_eta_all_8.pt</code>。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -159,8 +173,9 @@
 </tbody>
 </table></div>
 <p><img alt="MG8 前 10 轮训练与验证 loss" src="assets/weekly_journal/mg8_first10_loss.png"/></p>
-<p>对应权重为 <code>checkpoints/case1_1ghz_bestV7_eta_all_8.pt</code>。之后继续训练 10 轮，训练和验证没有继续带来理想改进，按收敛状态结束；续训阶段的完整数值没有同步保存到当前记录。</p>
-<p>在同一份 SLICY 数据集上进行对照：$\theta=45^\circ$，$\phi=0^\circ:10^\circ:180^\circ$，共 19 个方向、74,762 个三角元。电流误差为完整六维复电流相对 L2 误差逐方向计算后等权平均；RCS RMSE 为相对 MoM 的 dBsm 误差。PO、V7comb、addTrain 和 MG8 的 RCS 均由三角元电流积分估算，不是 FEKO 原生远场。</p>
+<p>续训 10 轮后，训练和验证指标趋于平稳，结束实验。</p>
+<h3>SLICY 上的电流与单站 RCS</h3>
+<p>用第 10 轮权重评估 SLICY（74,762 个三角元），固定 θ = 45°，φ 从 0° 到 180°，间隔 10°。电流误差按 19 个方向的完整复电流相对 L2 等权平均。各方法的 RCS 均由三角元电流积分得到，以 MoM 为参考计算 dBsm 曲线 RMSE。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -198,10 +213,31 @@
 </tbody>
 </table></div>
 <h2>3. 三组独立参数 3/3/2 尝试（失败）</h2>
-<p>使用 <code>parm_adjust.py</code> 将第一阶段 MG8 第 10 轮 checkpoint 转换为三个相同但相互独立的 MG 与 post-local 参数组；转换前后同一样本的前向输出完全一致。随后使用 <code>trainV7AllAngle4to8_332.py</code> 按 3/3/2 结构训练，参数量为 <strong>18,951,036</strong>。V100 32 GB 上实测训练显存约为 <strong>13,808 MiB</strong>；共享 MG8 约为 <strong>13,642 MiB</strong>。</p>
-<p>独立参数组训练效果不理想，已中止该路线。当前没有同步保存可复核的逐轮 loss 或完整测试数值，因此不在本节补写精确指标。</p>
-<h2>4. MG4 消融对照实验</h2>
-<p>以同一份 addTrain MG4 预训练权重初始化，比较完整 MG4、去除 BiasTransformer、去除 CoupleExchange、去除纯几何编码器四组网络。每组训练 20 个 epoch；每累计 5 个样本执行一次 <code>step + zero_grad</code>。损失为归一化 MoM−PO 修正量的 MSE，不是电流相对 L2 误差。</p>
+<p><code>parm_adjust.py</code> 将第 10 轮的共享 MG8 权重复制为三组独立的 MG 与后处理参数。同一样本在转换前后的前向输出一致。<code>trainV7AllAngle4to8_332.py</code> 依次调用三组参数 3、3、2 次。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align: right;">参数量</th>
+<th style="text-align: right;">V100 32 GB 训练显存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共享 MG8</td>
+<td style="text-align: right;">6,847,960</td>
+<td style="text-align: right;">13,642 MiB</td>
+</tr>
+<tr>
+<td>独立参数 3/3/2</td>
+<td style="text-align: right;">18,951,036</td>
+<td style="text-align: right;">13,808 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>独立参数组的续训效果不理想，实验中止。</p>
+<h2>4. 重新训练的 MG4 消融对照</h2>
+<p>从同一份 addTrain MG4 权重出发，分别训练完整网络和三个删减版本。每组训练 20 轮，每累计 5 个样本更新一次并清零梯度。损失为归一化 MoM−PO 电流修正量的 MSE。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -224,7 +260,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>四组网络的最佳验证轮次、同轮验证 MSE 和 SLICY MSE 如下。epoch 0 是完整 MG4 使用固定预训练权重的正向评估；epoch 1 起 train 曲线采用训练过程中的轮均损失。</p>
+<p>各组按最低验证 MSE 选轮，SLICY 一列取同轮权重。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -261,6 +297,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>完整 MG4 的 epoch 0 train / val / SLICY MSE 分别为 <strong>0.03769652 / 0.03694317 / 0.04899303</strong>。完整网络的验证 MSE 最低；去 CoupleExchange 的 SLICY MSE 退化最明显。去纯几何编码器的 SLICY MSE 约低 3%，但验证 MSE 约高 51%，不能据此说明其具有普遍更好的泛化能力。</p>
-<p><img alt="MG4 消融实验训练、验证与 SLICY MSE" src="assets/weekly_journal/MG4_ablation_bias_couple_loss_theta30_40_50.png"/></p></main></div></body>
+<p>完整 MG4 的验证 MSE 最低。去除 CoupleExchange 后，SLICY MSE 升至 0.08857807。去除纯几何编码器后，SLICY MSE 约低 3%，验证 MSE 约高 51%。</p>
+<p><img alt="MG4 消融实验训练、验证与 SLICY MSE" src="assets/weekly_journal/MG4_ablation_bias_couple_loss_theta30_40_50.png"/></p>
+<p>图中第 0 轮是固定权重的前向评估，完整 MG4 的 train / val / SLICY MSE 为 0.03769652 / 0.03694317 / 0.04899303。从第 1 轮起，train 曲线为当轮训练过程中的平均损失。</p></main></div></body>
 </html>
