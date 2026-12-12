@@ -253,6 +253,64 @@
 </tr>
 </tbody>
 </table></div>
+<p>训练记录中的逐方向补充结果汇总如下。这里的“addTrain 优于 V7comb”只比较完整复电流相对误差；RCS 仍按整条 19 点曲线的 RMSE 单独计算。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th style="text-align: right;">addTrain 电流误差低于 V7comb 的方向数</th>
+<th>逐方向记录中的补充信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CombFlare</td>
+<td style="text-align: right;">19 / 19</td>
+<td>V7comb 与 addTrain 的平均电流误差均低于 PO；addTrain 的 RCS RMSE 高于 V7comb</td>
+</tr>
+<tr>
+<td>Satellite2</td>
+<td style="text-align: right;">19 / 19</td>
+<td>两个模型的平均电流与 RCS RMSE 均低于 PO</td>
+</tr>
+<tr>
+<td>Satellite3</td>
+<td style="text-align: right;">19 / 19</td>
+<td>两个模型的平均电流与 RCS RMSE 均低于 PO</td>
+</tr>
+<tr>
+<td>Satellite4</td>
+<td style="text-align: right;">19 / 19</td>
+<td>两个模型的平均电流与 RCS RMSE 均低于 PO</td>
+</tr>
+<tr>
+<td>SatelliteCylinder</td>
+<td style="text-align: right;">19 / 19</td>
+<td>V7comb 的平均电流误差比 PO 高 0.76 个百分点；addTrain 两项总体指标均低于 PO</td>
+</tr>
+<tr>
+<td>SatelliteSphere</td>
+<td style="text-align: right;">19 / 19</td>
+<td>V7comb 的电流误差 19 / 19 个方向高于 PO，RCS 也高于 PO；addTrain 电流改善但 RCS 仍高于 PO</td>
+</tr>
+<tr>
+<td>PlaneF22</td>
+<td style="text-align: right;">19 / 19</td>
+<td>两个模型的平均电流与 RCS RMSE 均低于 PO；addTrain 的 RCS RMSE 高于 V7comb</td>
+</tr>
+<tr>
+<td>TrihedralAngle</td>
+<td style="text-align: right;">17 / 19</td>
+<td>addTrain 在 $φ=140^\circ,150^\circ$ 略高于 V7comb；两模型总体指标均低于 PO</td>
+</tr>
+<tr>
+<td>Rocket</td>
+<td style="text-align: right;">19 / 19</td>
+<td>V7comb 在 $φ=0^\circ,10^\circ,20^\circ$ 的电流误差高于 PO，但 19 方向均值仍低于 PO</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个目标的逐方向原始数值、修正量 MSE 和评估输出仍保存在各自的 <code>summary.json</code>；本页保留总体表和上述方向级摘要，避免把九组 19 行表格重复堆在周志中。</p>
 <h3>模型截图（序号对应上表）</h3>
 <div class="table-scroll"><table class="model-gallery">
 <thead>

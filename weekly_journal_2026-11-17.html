@@ -96,26 +96,46 @@
 </tr>
 </tbody>
 </table></div>
+<p>序号 17–19 的训练记录如下。序号 17、18 的训练循环在每次 <code>optimizer.step()</code> 后没有清零梯度，因而结果不用于判断模型能力；序号 19 修正了这一问题。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th style="text-align: right;">最佳 epoch</th>
-<th style="text-align: right;">当轮 train MSE</th>
-<th style="text-align: right;">最佳 val MSE</th>
-<th style="text-align: right;">末轮 train / val MSE</th>
-<th>复电流相对 error</th>
+<th style="text-align: right;">序号</th>
+<th>初始化</th>
+<th style="text-align: right;">已完成 / 最佳 epoch</th>
+<th style="text-align: right;">最佳 train loss</th>
+<th style="text-align: right;">最佳 val loss</th>
+<th style="text-align: right;">末轮 train / val loss</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">204</td>
+<td style="text-align: right;">17 ✘</td>
+<td>加载 V7 参数</td>
+<td style="text-align: right;">301 / 173</td>
+<td style="text-align: right;">0.1953198</td>
+<td style="text-align: right;">0.1903693</td>
+<td style="text-align: right;">0.1953179 / 0.1903699</td>
+</tr>
+<tr>
+<td style="text-align: right;">18 ✘</td>
+<td>随机初始化</td>
+<td style="text-align: right;">31 / 19</td>
+<td style="text-align: right;">0.1953201</td>
+<td style="text-align: right;">0.1903682</td>
+<td style="text-align: right;">0.1953198 / 0.1903695</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td>加载 V7 参数；修正梯度清零</td>
+<td style="text-align: right;">464 / 204</td>
 <td style="text-align: right;">0.001554014</td>
 <td style="text-align: right;"><strong>0.01475297</strong></td>
-<td style="text-align: right;">0.001094989 / 0.01486498（第 464 轮）</td>
-<td>record 尚未给出该训练/验证集的复算值</td>
+<td style="text-align: right;">0.001094989 / 0.01486498</td>
 </tr>
 </tbody>
 </table></div>
+<p>序号 17 第 2 轮 train loss 曾升至 <code>1.066473e+06</code>，序号 18 首轮达到 <code>2.154771e+05</code>。序号 19 的最佳验证 loss 比验证集 PO baseline <code>0.1903792</code> 低约 92.25%；第 204 轮之后至第 464 轮没有刷新最佳值。本批训练记录尚未计算训练/验证样本的复电流相对 error，因此不由 MSE 推算该指标。</p>
 <p><img alt="全角度 V7 训练与验证 loss 曲线" src="assets/loss_curves/experiment_19_average.png"/></p>
 <p>数据与数值沿用 <code>record.md</code> 的“全角度数据集训练”和“序号19”记录。未用 MSE 推算电流相对 error。</p>
 <h2>2. 多变体训练</h2>
@@ -205,7 +225,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>最佳 checkpoint 在第 100 轮，训练 MSE 为 <strong>0.004052070</strong>，最佳验证 MSE 为 <strong>0.038437246</strong>。<code>VVCA</code> 已用于选参，不能作为独立最终测试集；训练集的复电流相对 error 尚未复算。两次训练的数据分布不同，不能把 loss 当作同一验证集直接比较。</p>
+<p>最佳 checkpoint 在第 100 轮，训练 MSE 为 <strong>0.004052070</strong>，最佳验证 MSE 为 <strong>0.038437246</strong>。<code>VVCA</code> 已用于选参，不能作为独立最终测试集；训练集的复电流相对 error 尚未复算。两次训练的数据分布不同，不能把 loss 当作同一验证集直接比较。训练曲线取自 100 轮历史记录 <code>loss_historyV7_eta_comb.npy</code>。</p>
 <p><img alt="多变体 V7comb 训练与验证 loss 曲线" src="assets/weekly_journal/v7comb_loss.png"/></p>
 <h2>3. SLICY 泛化尝试</h2>
 <p>另对未纳入上述五族变体训练的 SLICY 几何进行了纯推理测试。SLICY 数据集是 1 GHz、74,762 个三角元、$\theta=45^\circ$、$\phi=0^\circ:10^\circ:180^\circ$ 共 19 个方向，使用相同的 $\eta_0$ 归一化。页面中的电流着色采用三个笛卡尔实部分量的范数 $\|\operatorname{Re}J\|_2$；电流相对误差则使用完整六维复电流。该测试与五族变体的角度/几何划分不同，应单列为新几何泛化观察。</p>

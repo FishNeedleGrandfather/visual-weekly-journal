@@ -64,6 +64,95 @@
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/10</h1>
+<h2>0. 网络版本与早期训练对照</h2>
+<p>本周先沿着 <code>train.py</code> 到 V7 逐步比较主干结构和训练方式，训练记录中的序号 1–8 对应这一阶段。版本变化为：V2 将主要残差块改为 Pre-Norm；V3/V4 让多次 MG 调用使用独立参数；V5/V6 回到共享参数，其中 V6 对全部 case 累计梯度后统一更新；V7 在 V6 主干入口加入入射源支路和几何支路，并使用 <code>MG_num=4</code>。序号与结果如下，表内 loss 是归一化修正量 MSE。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">序号</th>
+<th>脚本</th>
+<th>训练对象</th>
+<th style="text-align: right;">MG_num</th>
+<th style="text-align: right;">最佳/训练轮次</th>
+<th style="text-align: right;">平均 train / val loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>train.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">— / 0.34（case1）；— / 0.43（case2）</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>trainV2.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.2556597 / 0.3124883（case1）；0.2644765 / 0.3346760（case2）</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>trainV3.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.3473585 / 0.3977745；0.2788116 / 0.3514389</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>train.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.3161856 / 0.3687931；0.4054257 / 0.4521745</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>trainV2.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.1185857 / 0.2083498；0.1794636 / 0.2775576</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>trainV4.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.1014225 / 0.1943720；0.1743607 / 0.2596381</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>trainV5.py</code></td>
+<td>两个 Case</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">0.06171694 / 0.1601393；0.07219689 / 0.1813488</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>trainV6.py</code></td>
+<td>三个 Case</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">462 / 3000</td>
+<td style="text-align: right;">0.04408503 / 0.1212588</td>
+</tr>
+</tbody>
+</table></div>
+<p>序号 7 的三个 Case 平均 loss 曲线以及序号 8 的平均曲线如下；五个 Case 的序号 9、10、11、12 曲线放在本节第 5 项之后，与对应的统一归一化结果一起记录。</p>
+<p>
+<img alt="序号7 Case 1 loss曲线" src="assets/loss_curves/experiment_7_case1.png" width="32%"/>
+<img alt="序号7 Case 2 loss曲线" src="assets/loss_curves/experiment_7_case2.png" width="32%"/>
+<img alt="序号7平均loss曲线" src="assets/loss_curves/experiment_7_average.png" width="32%"/>
+</p>
+<p>
+<img alt="序号8三个case平均loss曲线" src="assets/loss_curves/experiment_8_average.png" width="65%"/>
+</p>
 <h2>1. 统一电流归一化</h2>
 <p>过去每个样本用自身 PO 电流的平均幅值确定缩放系数。记三角元的 PO、MoM 复电流为 $J_{\mathrm{PO}}$、$J_{\mathrm{MoM}}$，将实部和虚部按三个笛卡尔分量展开为 6 维向量，则旧方案为</p>
 <div class="math-block">$$
@@ -193,6 +282,15 @@ $$</div>
 </tbody>
 </table></div>
 <p>序号 12 的五个 case 均有改善：平均验证相对误差从序号 11 的 <strong>40.38% 降至 29.00%</strong>，较旧归一化 V6 的 39.94% 也低 10.94 个百分点。这个结果表明 <strong>V7 整体方案</strong>有效。</p>
+<h3>序号 9–12 训练曲线</h3>
+<p>
+<img alt="序号9五个case平均loss曲线" src="assets/loss_curves/experiment_9_average.png" width="48%"/>
+<img alt="序号10五个case平均loss曲线" src="assets/loss_curves/experiment_10_average.png" width="48%"/>
+</p>
+<p>
+<img alt="序号11五个case eta固定归一化平均loss曲线" src="assets/loss_curves/experiment_11_average.png" width="48%"/>
+<img alt="序号12五个case eta固定归一化平均loss曲线" src="assets/loss_curves/experiment_12_average.png" width="48%"/>
+</p>
 <h2>6. 单站 RCS 指标</h2>
 <p>新增 $\theta=45^\circ$、$\phi=0^\circ,10^\circ,\ldots,170^\circ$ 的单站 RCS 曲线，以 MoM 为参照检查预测远场。Case 1 的 18 角度 dBsm RMSE：单次 PO <strong>19.08 dB</strong>，V7 预测 <strong>0.28 dB</strong>。完全未参与训练的 <code>case_single</code> 上，单次 PO 为 <strong>24.82 dB</strong>，V7 预测为 <strong>4.34 dB</strong>；FEKO 二、三次反射 PO 分别约为 <strong>4.18 dB</strong>、<strong>4.05 dB</strong>。因此新几何上的 V7 预测明显优于单次 PO，但与多次反射 PO 大体接近、略逊于后者。</p>
 <p><strong>Case 1：单次 PO、MoM 与 V7 预测。</strong></p>
@@ -269,6 +367,7 @@ $$</div>
 </tbody>
 </table></div>
 <p>两组消融（入射/几何支路、MG 内的两条交流支路）表明 <strong>当前已训练权重依赖这些通路</strong>。这不是从头训练的架构比较：关闭通路后若继续训练，loss 或 error 能否降回去，仍需另做实验。</p>
+<p>序号 13–16 的结果文件分别记录在 <code>checkpoints/ablation_study/</code> 下；它们均是在序号 12 的已训练权重上关闭指定支路后的前向评测，没有重新训练。</p>
 <h2>8. 扩充角度仿真</h2>
 <p>开始以五个 case 和 <code>case_single</code> 扩充入射角：$\theta=10^\circ:5^\circ:90^\circ$、$\phi=0^\circ:5^\circ:180^\circ$，每个几何共 <strong>629</strong> 组方向，分别求解配对的 MoM 与 PO 电流。当前仍在工作站仿真阶段；尚未将未完成的输出构建为新 dataset，角度及几何划分将在原始数据齐备后另行确定。</p></main></div></body>
 </html>
