@@ -497,30 +497,10 @@ $$</div>
 </table></div>
 <p>V7 在五个 case 上的验证电流误差均低于两组 V6，平均为 <strong>29.00%</strong>。旧归一化 V6 为 39.94%，固定归一化 V6 为 40.38%。</p>
 <details>
-<summary>电流恢复、训练日志与权重文件</summary>
+<summary>电流恢复与训练 MSE</summary>
 <p>按 <code>J_pred = (X[:, 7:13] + delta) * scale</code> 和 <code>J_MoM = (X[:, 7:13] + Y) * scale</code> 恢复物理电流。计算范数时各面元等权。序号 9、11、12 分别取第 494、412、705 轮权重。</p>
 <p>日志中的训练 MSE 在当轮更新前累计。序号 11 的日志值 / 固定权重复算值为 <code>0.02944848 / 0.02929179</code>，序号 12 为 <code>0.00669073 / 0.00605494</code>。序号 12 的验证日志值为 <code>0.03263610</code>，与复算结果相差约 <code>1.7e-9</code>。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>序号</th>
-<th>权重（<code>checkpoints/</code>）</th>
-<th>1000 轮损失历史（同目录）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>11</td>
-<td><code>case1_1ghz_bestV6_4_eta.pt</code></td>
-<td><code>loss_historyV6_4_eta.npy</code></td>
-</tr>
-<tr>
-<td>12</td>
-<td><code>case1_1ghz_bestV7_4_eta.pt</code></td>
-<td><code>loss_historyV7_4_eta.npy</code></td>
-</tr>
-</tbody>
-</table></div>
+<p>序号 11 和 12 的最佳权重分别为 <code>case1_1ghz_bestV6_4_eta.pt</code> 和 <code>case1_1ghz_bestV7_4_eta.pt</code>。</p>
 </details>
 <h2>4. 固定 V7 权重的通路消融（序号 13–16）</h2>
 <p><code>ablation_study.py</code> 固定序号 12 的权重和角度划分，每次关闭一条通路做前向评估。序号 15、16 保留入射与几何支路，仅在每次 MG 调用的 G1/G2 关闭指定模块。下表为复电流相对误差（训练 / 验证，%）。</p>
@@ -601,34 +581,8 @@ $$</div>
 </tbody>
 </table></div>
 <details>
-<summary>消融配置与评估文件</summary>
-<p>G1/G2 的两条交流支路读取同一层输入。关闭 BiasTransformer 时保留原始特征和 CoupleExchange 的输出。以下文件位于 <code>checkpoints/ablation_study/</code>。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>序号</th>
-<th>文件</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>13</td>
-<td><code>source1_geo0_MG4_eta_error.json</code></td>
-</tr>
-<tr>
-<td>14</td>
-<td><code>source0_geo1_MG4_eta_error.json</code></td>
-</tr>
-<tr>
-<td>15</td>
-<td><code>bias0_cplx1_MG4_eta_error.json</code></td>
-</tr>
-<tr>
-<td>16</td>
-<td><code>bias1_cplx0_MG4_eta_error.json</code></td>
-</tr>
-</tbody>
-</table></div>
+<summary>消融配置</summary>
+<p>G1/G2 的两条交流支路读取同一层输入。关闭 BiasTransformer 时保留原始特征和 CoupleExchange 的输出。</p>
 </details>
 <h2>5. 单站 RCS 与全角度数据准备</h2>
 <p>在 θ = 45°、φ = 0° 至 170°（间隔 10°）的 18 个方向，以 MoM 为参考计算单站 RCS 的 dBsm 曲线 RMSE。PO、MoM 与 V7 曲线由面元复电流积分得到，多次反射曲线取自 FEKO 原生远场。</p>

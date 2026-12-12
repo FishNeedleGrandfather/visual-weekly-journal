@@ -156,7 +156,7 @@
 <summary>异常训练曲线与逐轮日志</summary>
 <p>序号 17 第 2 轮训练 MSE 达到 <code>1.066473e+06</code>，超出下图纵轴范围。序号 18 第 1 轮为 <code>2.154771e+05</code>。两次运行随后回到 PO 基线附近。</p>
 <p><img alt="序号 17 的训练与验证 MSE" src="assets/loss_curves/experiment_17_average.png"/></p>
-<p>工作站逐轮记录为 <code>record_assets/loss_curves/experiment_17_history.csv</code> 和 <code>record_assets/loss_curves/experiment_19_history.csv</code>。表中 train MSE 取自当轮日志。本组实验记录了 MSE，电流相对误差尚未复算。</p>
+<p>表中训练 MSE 为当轮训练过程的均值。</p>
 </details>
 <h2>2. 多变体 V7comb 训练（序号 20）</h2>
 <p>五个 CAD 族各有 20 个变体，每个变体仿真 93 个方向。文件名中的首个 X/V/C 表示几何组，末个 X/V/C 表示角度组。</p>
@@ -214,7 +214,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><code>trainV7A.py</code> 从全角度最佳权重开始，沿用 <code>MG_num=4</code>。第 100 轮验证 MSE 最低，为 <strong>0.038437246</strong>，当轮训练 MSE 为 <strong>0.004052070</strong>。权重为 <code>checkpoints/case1_1ghz_bestV7_eta_comb.pt</code>，曲线取自 <code>checkpoints/loss_historyV7_eta_comb.npy</code>。</p>
+<p><code>trainV7A.py</code> 从全角度最佳权重开始，沿用 <code>MG_num=4</code>。第 100 轮验证 MSE 最低，为 <strong>0.038437246</strong>，当轮训练 MSE 为 <strong>0.004052070</strong>。权重为 <code>checkpoints/case1_1ghz_bestV7_eta_comb.pt</code>。</p>
 <p><img alt="多变体 V7comb 训练与验证 loss 曲线" src="assets/weekly_journal/v7comb_loss.png"/></p>
 <p>用最佳权重复算验证集，先按样本计算相对 MoM 的完整复电流 L2 误差，再取平均。每组中五个 CAD 族各占 54 个样本。</p>
 <div class="table-scroll"><table>
@@ -251,7 +251,103 @@
 </tr>
 </tbody>
 </table></div>
-<p>分 case 结果见 <code>checkpoints/v7comb_error.json</code>。训练集记录了修正量 MSE，电流相对误差尚未复算。</p>
+<details>
+<summary>各 CAD 族的验证结果</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>验证组</th>
+<th>CAD 族</th>
+<th style="text-align: right;">样本数</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">V7comb 电流误差</th>
+<th style="text-align: right;">修正量 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VVVA</td>
+<td>case1</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">72.57%</td>
+<td style="text-align: right;">22.92%</td>
+<td style="text-align: right;">0.01800214</td>
+</tr>
+<tr>
+<td>VVVA</td>
+<td>case2</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">74.32%</td>
+<td style="text-align: right;">33.50%</td>
+<td style="text-align: right;">0.04107867</td>
+</tr>
+<tr>
+<td>VVVA</td>
+<td>case3</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">72.35%</td>
+<td style="text-align: right;">21.87%</td>
+<td style="text-align: right;">0.01838497</td>
+</tr>
+<tr>
+<td>VVVA</td>
+<td>case4</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">79.86%</td>
+<td style="text-align: right;">48.01%</td>
+<td style="text-align: right;">0.09123677</td>
+</tr>
+<tr>
+<td>VVVA</td>
+<td>case5</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">61.12%</td>
+<td style="text-align: right;">24.62%</td>
+<td style="text-align: right;">0.02361668</td>
+</tr>
+<tr>
+<td>VVCA</td>
+<td>case1</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">73.34%</td>
+<td style="text-align: right;">23.08%</td>
+<td style="text-align: right;">0.02071890</td>
+</tr>
+<tr>
+<td>VVCA</td>
+<td>case2</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">72.82%</td>
+<td style="text-align: right;">33.69%</td>
+<td style="text-align: right;">0.04044321</td>
+</tr>
+<tr>
+<td>VVCA</td>
+<td>case3</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">72.04%</td>
+<td style="text-align: right;">22.21%</td>
+<td style="text-align: right;">0.01768269</td>
+</tr>
+<tr>
+<td>VVCA</td>
+<td>case4</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">79.85%</td>
+<td style="text-align: right;">47.64%</td>
+<td style="text-align: right;">0.09009091</td>
+</tr>
+<tr>
+<td>VVCA</td>
+<td>case5</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">61.24%</td>
+<td style="text-align: right;">24.36%</td>
+<td style="text-align: right;">0.02311752</td>
+</tr>
+</tbody>
+</table></div>
+</details>
 <h2>3. SLICY 泛化测试</h2>
 <p>将同一份 V7comb 权重用于 SLICY、飞机和 <code>case_single</code> 三个训练外几何。三者均在 1 GHz、相同极化下取 θ = 45°、φ = 0° 至 180°（间隔 10°）的 19 个方向。可视化按三个电流实部分量的范数着色，电流误差按完整复电流计算。</p>
 <p>SLICY 有 74,762 个三角元。19 个方向的平均电流误差由 PO 的 <strong>65.03%</strong> 降至 <strong>53.12%</strong>，修正量 MSE 为 <strong>0.09888287</strong>。单站 RCS 以 MoM 电流积分曲线为参考，单次 PO、V7comb 和 FEKO 二次反射的 RMSE 分别为 17.21、3.82 和 3.66 dB。</p>
