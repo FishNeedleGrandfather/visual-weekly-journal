@@ -883,6 +883,7 @@
 </table></div>
 </details>
 <h2>5. Steve 新几何独立测试</h2>
+<figure style="max-width:420px;margin:1.2em auto;text-align:center"><img alt="Steve 手持剑和盾牌的 CADFEKO 三维模型" src="assets/weekly_journal/sphere_inc/steve_model.png" style="display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;background:#f6f6f6;margin:0"/><figcaption>Steve 三维模型（CADFEKO）</figcaption></figure>
 <p>用手持盾牌和剑的 Steve 几何测试复杂组合体。初始网格有重叠警告，布尔并集后，三角元从 118146 减到 100234，重复面从 6316 减到 0，非流形边从 9954 减到 0。最终 50119 个节点，G1 为 6683，G2 为 446。1 GHz，沿用相同极化，θ 取 45° 和 135°，φ 从 0° 到 330°、步长 30°。首个方向的 FEKO 报告确认使用 7 层 MLFMM。24 组 MoM 和 PO 从 12 月 17 日 23:13 到 18 日 00:07 用时约 54 分钟，未计入上面的 2772 个样本。</p>
 <p>本节采用第二阶段（学习率 1e-5）第 3 轮权重。</p>
 <div class="table-scroll"><table>
