@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周志 2026/12/22 | PO → MoM | PO → MoM</title>
+  <style>
+    :root { color-scheme: light; --ink: #1f2d32; --muted: #5e6e73; --line: #dce4e2; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #fff; color: var(--ink); }
+    body { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 15px; line-height: 1.72; letter-spacing: 0; }
+    main { max-width: 1400px; margin: 0 auto; padding: 30px 26px 70px; }
+    h1, h2, h3 { line-height: 1.3; }
+    h1 { margin: 0 0 22px; font-size: 27px; }
+    h2 { margin: 38px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 20px; }
+    h3 { margin: 25px 0 12px; font-size: 16px; }
+    p { margin: 11px 0; }
+    a { color: #2768ad; }
+    code { padding: 1px 4px; border-radius: 3px; background: #eef4f5; font-family: Consolas, monospace; font-size: .92em; }
+    pre { overflow-x: auto; padding: 14px; border: 1px solid var(--line); background: #f7faf9; }
+    pre code { padding: 0; background: transparent; }
+    .table-scroll { width: 100%; overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--line); border-radius: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid #e5ece9; border-right: 1px solid #e5ece9; text-align: left; white-space: nowrap; }
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+    th { background: #f0f5f3; font-weight: 650; }
+    tbody tr:hover { background: #f7faf9; }
+    img { max-width: 100%; height: auto; }
+    table.model-gallery { table-layout: fixed; }
+    table.model-gallery thead { display: none; }
+    table.model-gallery td { width: 33.333%; padding: 8px; text-align: center; white-space: normal; vertical-align: bottom; }
+    table.model-gallery img { display: block; width: 100%; max-height: 240px; margin: 0 auto 6px; object-fit: contain; }
+    .math-block { overflow-x: auto; padding: 6px 0; }
+    .home-link { display: inline-flex; align-items: center; margin-bottom: 18px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #19745e; font-size: 13px; font-weight: 650; text-decoration: none; }
+    .home-link:hover, .home-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
+    @media (max-width: 680px) { main { padding: 22px 14px 50px; } h1 { font-size: 23px; } h2 { font-size: 18px; } }
+
+    html { scroll-behavior: smooth; }
+    .journal-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); max-width: 1680px; margin: 0 auto; }
+    .journal-sidebar { position: sticky; top: 0; align-self: start; height: 100vh; padding: 30px 16px; border-right: 1px solid var(--line); background: #f7faf9; }
+    .journal-sidebar-title { margin: 0 0 14px; padding: 0 10px; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .journal-sidebar nav { display: grid; gap: 5px; }
+    .journal-sidebar a { display: block; padding: 10px; border-radius: 5px; color: var(--ink); font-size: 14px; text-decoration: none; }
+    .journal-sidebar a:hover, .journal-sidebar a:focus-visible { background: #e7f1ed; color: #19745e; outline: none; }
+    .journal-layout main { width: 100%; min-width: 0; max-width: 1140px; }
+    .journal-layout main p { max-width: 80ch; overflow-wrap: anywhere; }
+    .journal-layout main p:has(> img:only-child) { max-width: 960px; margin: 14px auto 20px; }
+    .journal-layout main p > img:only-child { display: block; margin: auto; }
+    .journal-layout th, .journal-layout td { white-space: normal; }
+    .journal-layout td[style*="right"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .journal-layout td code { overflow-wrap: anywhere; }
+    .journal-layout details { margin: 10px 0; border: 1px solid var(--line); border-radius: 5px; padding: 0 14px; }
+    .journal-layout summary { cursor: pointer; color: #215e50; padding: 9px 0; font-weight: 600; }
+    .journal-layout details[open] { padding-bottom: 8px; }
+    .journal-layout .plot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 16px; margin: 16px 0 22px; }
+    .plot-grid figure { margin: 0; }
+    .plot-grid img { width: 100%; display: block; }
+    .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
+    .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
+    .journal-layout h1 { scroll-margin-top: 24px; }
+    .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
+    .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
+    .directory-link:hover, .directory-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
+    .week-directory { display: grid; gap: 10px; max-width: 720px; }
+    .week-directory a { display: block; padding: 15px 18px; border: 1px solid var(--line); border-radius: 6px; background: #f7faf9; color: var(--ink); font-size: 16px; text-decoration: none; }
+    .week-directory a:hover, .week-directory a:focus-visible { border-color: #9fc5b9; background: #e7f1ed; color: #19745e; outline: none; }
+    @media (max-width: 760px) {
+      .journal-layout { display: block; }
+      .journal-sidebar { position: sticky; z-index: 2; height: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .journal-sidebar-title { display: none; }
+      .journal-sidebar nav { display: flex; gap: 6px; overflow-x: auto; }
+      .journal-sidebar a { white-space: nowrap; padding: 6px 10px; }
+      .journal-layout h1 { scroll-margin-top: 68px; }
+    }
+  </style>
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/22</h1>
+<p><strong>Sphere_inc 全空间入射与新几何测试</strong></p>
+<p>这次要回答的问题是，模型在 θ=45° 上表现良好，换成来自其他方向、特别是下半球的入射波，预测还能否保持精度？在未参与训练的 SLICY 上，全空间 24 个方向的平均电流误差从续训前的 41.05% 降至 23.59%。但在新加入的 Steve 上，24 个方向的平均误差仍有 50.55%。两个实验分别检验角度覆盖和复杂新几何，使用的权重也不同。</p>
+<h2>1. 全空间数据构建</h2>
+<p>固定频率 1 GHz，沿用原有平面波极化与 1 V/m 入射幅度。θ 从 +Z 起算，φ 从 +X 向 +Y 起算，传播方向指向球心。赤道附近加密，经向两极逐步减少方位采样，避免在极点重复取样。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>θ（度）</th>
+<th style="text-align: right;">φ 步长（度）</th>
+<th style="text-align: right;">每个 θ 的方向数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0、180</td>
+<td style="text-align: right;">只取 φ=0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>15、165</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>30、150</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>45、135</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>60、120</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td>75、90、105</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">24</td>
+</tr>
+</tbody>
+</table></div>
+<p>除极点外，φ 从 0° 起，不重复取 360°。每个训练目标 186 个方向。验证和观察目标共用另 24 个方向，上下半球各 12 个，均与本轮训练方向不重合。先取 12 个近似斐波那契球面方向，再按最远点思路补 12 个，24 个方向的最小球面夹角约 35.21°。</p>
+<iframe loading="lazy" src="assets/weekly_journal/sphere_inc/incidence.html" style="width:100%;height:740px;border:0" title="全空间入射方向分布"></iframe>
+<p><a href="assets/weekly_journal/sphere_inc/incidence.html">单独打开入射球图</a>，可旋转球面、切换方向组，点击箭头查看角度。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>几何目标</th>
+<th style="text-align: right;">样本数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练</td>
+<td>case1_08、case2_10、case3_09、case4_07、case5_05、LayerCircle、LayerCylinder、ThreeAngle、Satellite2、Satellite3、Rocket、Rocket1、Rocket2、TrihedralAngle</td>
+<td style="text-align: right;">14 × 186 = 2604</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>CombFlare、Satellite4、SatelliteCylinder、Step、Pentagon</td>
+<td style="text-align: right;">5 × 24 = 120</td>
+</tr>
+<tr>
+<td>独立观察</td>
+<td>PlaneF22、SLICY 各自计算</td>
+<td style="text-align: right;">2 × 24 = 48</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>21 个目标</td>
+<td style="text-align: right;">2772</td>
+</tr>
+</tbody>
+</table></div>
+<p>SatelliteSphere 因计算时间过长暂停，已完成的 33 个方向单独保存，未纳入本轮。它参与过此前的 OtherSplit 训练。五个验证几何都未参与过梯度更新，其中前三个曾用于 OtherSplit 验证。F22 在上一阶段也参与过选参，本轮仅观察。SLICY 始终不参与梯度更新和最佳权重选择。Rocket1 与 Rocket2 存在旋转关系，目标数不等于完全独立的几何族数。</p>
+<h2>2. FEKO 仿真与数据核验</h2>
+<p>本地按目标顺序计算。复用仿真网格 CFM，导出对应 NAS 并核验面元数量和顺序。每个方向分别计算 PO 和 MLFMM 加速的 MoM 电流，MoM 使用 4 个 MPI 进程。检查电流文件的面元编号、行数和覆盖范围，逐角度保存样本，校验后按几何归档。训练和验证样本分别合并，F22 和 SLICY 按目标单独评估。</p>
+<p>LayerCylinder 中途因 Windows 文件占用导致日志清理失败，已完成的样本保留，修复后从断点继续。为减少计算量，验证和观察改为两批各 12 个方向，合并后对 7 个目标逐样本核对输入和标签，最终每个目标保留一份 24 方向数据集。12 月 17 日 02:38 完成合并。</p>
+<h2>3. V8SpIn 续训</h2>
+<p>保持 V8 原网络，MG 共享权重调用 4 次。输入为 PO 电流等特征，输出为经切向投影的 η₀ 归一化 MoM−PO 修正量。以修正量 MSE 训练，Adam 每 4 个样本累计更新一次，更新后清零梯度，单轮 651 次更新。沿用激活检查点和注意力偏置分块。每个阶段第 0 轮只评估，按 Val MSE 最低保存最佳模型。F22 和 SLICY 单独记录。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align: right;">Train MSE</th>
+<th style="text-align: right;">Val MSE</th>
+<th style="text-align: right;">F22 MSE</th>
+<th style="text-align: right;">SLICY MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OtherSplit 第 17 轮初始化</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.071948</td>
+<td style="text-align: right;">0.164857</td>
+<td style="text-align: right;">0.046480</td>
+</tr>
+<tr>
+<td>1e-3 第 1 轮</td>
+<td style="text-align: right;">0.032883</td>
+<td style="text-align: right;">0.035673</td>
+<td style="text-align: right;">0.134095</td>
+<td style="text-align: right;">0.020123</td>
+</tr>
+<tr>
+<td>1e-3 第 7 轮最佳</td>
+<td style="text-align: right;">0.012183</td>
+<td style="text-align: right;">0.030682</td>
+<td style="text-align: right;">0.129832</td>
+<td style="text-align: right;">0.016060</td>
+</tr>
+<tr>
+<td>1e-5 第 3 轮</td>
+<td style="text-align: right;">0.009345</td>
+<td style="text-align: right;">0.029369</td>
+<td style="text-align: right;">0.128688</td>
+<td style="text-align: right;">0.014776</td>
+</tr>
+<tr>
+<td>1e-5 第 10 轮最佳</td>
+<td style="text-align: right;">0.008470</td>
+<td style="text-align: right;">0.029249</td>
+<td style="text-align: right;">0.128709</td>
+<td style="text-align: right;">0.014642</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一阶段从 OtherSplit 第 17 轮出发。第二阶段加载第一阶段第 7 轮参数并重新初始化 Adam。单张 A100 80 GB 实测约 32 分钟一轮，训练吞吐约 1.39 样本/秒，PyTorch 峰值分配约 7.61 GiB。第二阶段第 5 到第 10 轮 Train 下降约 5.55%，Val 只下降约 0.17%，继续训练对验证集的收益已经很小。第一阶段训练 8 轮，第二阶段记录至第 10 轮。<strong>SLICY 的逐方向测试采用第一阶段第 7 轮，Steve 采用第二阶段第 3 轮。第二阶段第 10 轮的验证 MSE 最低，仅列训练日志指标。</strong></p>
+<p><img alt="两阶段 MSE" src="assets/weekly_journal/sphere_inc/training.png"/></p>
+<details>
+<summary>第二阶段逐轮 MSE 与耗时</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">训练</th>
+<th style="text-align: right;">验证</th>
+<th style="text-align: right;">F22</th>
+<th style="text-align: right;">SLICY</th>
+<th style="text-align: right;">用时（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.03068241</td>
+<td style="text-align: right;">0.12983233</td>
+<td style="text-align: right;">0.01605978</td>
+<td style="text-align: right;">52.1</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.01045647</td>
+<td style="text-align: right;">0.02957478</td>
+<td style="text-align: right;">0.12880424</td>
+<td style="text-align: right;">0.01496631</td>
+<td style="text-align: right;">1922.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.00967106</td>
+<td style="text-align: right;">0.02943310</td>
+<td style="text-align: right;">0.12871100</td>
+<td style="text-align: right;">0.01483665</td>
+<td style="text-align: right;">1923.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.00934525</td>
+<td style="text-align: right;">0.02936890</td>
+<td style="text-align: right;">0.12868802</td>
+<td style="text-align: right;">0.01477594</td>
+<td style="text-align: right;">1940.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.00912957</td>
+<td style="text-align: right;">0.02932546</td>
+<td style="text-align: right;">0.12868218</td>
+<td style="text-align: right;">0.01473843</td>
+<td style="text-align: right;">1922.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.00896736</td>
+<td style="text-align: right;">0.02929941</td>
+<td style="text-align: right;">0.12867261</td>
+<td style="text-align: right;">0.01471291</td>
+<td style="text-align: right;">1918.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.00883654</td>
+<td style="text-align: right;">0.02928110</td>
+<td style="text-align: right;">0.12867493</td>
+<td style="text-align: right;">0.01469310</td>
+<td style="text-align: right;">1927.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.00872631</td>
+<td style="text-align: right;">0.02926897</td>
+<td style="text-align: right;">0.12867675</td>
+<td style="text-align: right;">0.01467738</td>
+<td style="text-align: right;">1919.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.00863080</td>
+<td style="text-align: right;">0.02926022</td>
+<td style="text-align: right;">0.12867961</td>
+<td style="text-align: right;">0.01466383</td>
+<td style="text-align: right;">1920.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.00854617</td>
+<td style="text-align: right;">0.02925376</td>
+<td style="text-align: right;">0.12868330</td>
+<td style="text-align: right;">0.01465257</td>
+<td style="text-align: right;">1916.9</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.00846999</td>
+<td style="text-align: right;">0.02924933</td>
+<td style="text-align: right;">0.12870867</td>
+<td style="text-align: right;">0.01464222</td>
+<td style="text-align: right;">1919.2</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2>4. SLICY 同方向配对测试</h2>
+<p>按每个方向分别计算 100% × ‖J估计 − JMoM‖₂ / ‖JMoM‖₂，包含全部三角元复电流分量，再对方向取算术平均。相对 PO 改善为 1 − 平均预测误差 / 平均 PO 误差。逐方向达标数则逐个方向与其 PO 误差的一半比较。训练 MSE 与电流误差是两种指标。</p>
+<p>对比 OtherSplit 第 17 轮与 1e-3 第 7 轮。原 19 个方向固定 θ=45°，φ=0° 到 180°，步长 10°。全空间 24 个方向使用上面的观察角度表。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>SLICY 方向</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">续训前</th>
+<th style="text-align: right;">V8SpIn</th>
+<th style="text-align: right;">相对续训前降幅</th>
+<th style="text-align: right;">相对 PO 改善至少 50% 的方向数（前 → 后）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 19 个方向</td>
+<td style="text-align: right;">65.03%</td>
+<td style="text-align: right;">25.98%</td>
+<td style="text-align: right;">24.83%</td>
+<td style="text-align: right;">4.41%</td>
+<td style="text-align: right;">19 → 19</td>
+</tr>
+<tr>
+<td>全空间 24 个方向</td>
+<td style="text-align: right;">56.63%</td>
+<td style="text-align: right;">41.05%</td>
+<td style="text-align: right;">23.59%</td>
+<td style="text-align: right;">42.53%</td>
+<td style="text-align: right;">3 → 24</td>
+</tr>
+<tr>
+<td>其中上半球 12 个</td>
+<td style="text-align: right;">67.37%</td>
+<td style="text-align: right;">41.55%</td>
+<td style="text-align: right;">27.38%</td>
+<td style="text-align: right;">34.11%</td>
+<td style="text-align: right;">3 → 12</td>
+</tr>
+<tr>
+<td>其中下半球 12 个</td>
+<td style="text-align: right;">45.89%</td>
+<td style="text-align: right;">40.55%</td>
+<td style="text-align: right;">19.81%</td>
+<td style="text-align: right;">51.15%</td>
+<td style="text-align: right;">0 → 12</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="SLICY 逐方向误差" src="assets/weekly_journal/sphere_inc/slicy.png"/></p>
+<p>43 个方向的误差全部低于续训前。全空间相对 PO 平均改善 58.34%，最小逐方向改善 51.82%。其中 θ=86°、φ=335° 的电流误差从 62.30% 降到 30.64%。全空间复算的修正量 MSE 从 0.04647965 降到 0.01605979，与训练时的观察记录一致。新方向上的收益远大于原 θ=45° 方向，尤其在下半球。本轮同时增加了训练方向、几何种类和样本量。</p>
+<details>
+<summary>原 19 个方向 · 电流误差与修正量 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">θ</th>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">续训前</th>
+<th style="text-align: right;">续训后</th>
+<th style="text-align: right;">相对续训前降幅</th>
+<th style="text-align: right;">相对 PO 降幅</th>
+<th style="text-align: right;">续训前 MSE</th>
+<th style="text-align: right;">续训后 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">63.73%</td>
+<td style="text-align: right;">26.76%</td>
+<td style="text-align: right;">24.96%</td>
+<td style="text-align: right;">6.75%</td>
+<td style="text-align: right;">60.84%</td>
+<td style="text-align: right;">0.02270433</td>
+<td style="text-align: right;">0.01974187</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">63.76%</td>
+<td style="text-align: right;">26.02%</td>
+<td style="text-align: right;">25.05%</td>
+<td style="text-align: right;">3.74%</td>
+<td style="text-align: right;">60.71%</td>
+<td style="text-align: right;">0.02192043</td>
+<td style="text-align: right;">0.02031241</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">64.33%</td>
+<td style="text-align: right;">26.28%</td>
+<td style="text-align: right;">25.70%</td>
+<td style="text-align: right;">2.24%</td>
+<td style="text-align: right;">60.05%</td>
+<td style="text-align: right;">0.02297409</td>
+<td style="text-align: right;">0.02195618</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">65.19%</td>
+<td style="text-align: right;">25.94%</td>
+<td style="text-align: right;">25.41%</td>
+<td style="text-align: right;">2.05%</td>
+<td style="text-align: right;">61.02%</td>
+<td style="text-align: right;">0.02321230</td>
+<td style="text-align: right;">0.02227097</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">66.19%</td>
+<td style="text-align: right;">26.18%</td>
+<td style="text-align: right;">25.42%</td>
+<td style="text-align: right;">2.92%</td>
+<td style="text-align: right;">61.60%</td>
+<td style="text-align: right;">0.02435780</td>
+<td style="text-align: right;">0.02295650</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">65.77%</td>
+<td style="text-align: right;">25.91%</td>
+<td style="text-align: right;">24.63%</td>
+<td style="text-align: right;">4.94%</td>
+<td style="text-align: right;">62.55%</td>
+<td style="text-align: right;">0.02443043</td>
+<td style="text-align: right;">0.02207703</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">65.41%</td>
+<td style="text-align: right;">24.36%</td>
+<td style="text-align: right;">23.44%</td>
+<td style="text-align: right;">3.79%</td>
+<td style="text-align: right;">64.17%</td>
+<td style="text-align: right;">0.02228631</td>
+<td style="text-align: right;">0.02062747</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">65.10%</td>
+<td style="text-align: right;">24.36%</td>
+<td style="text-align: right;">23.26%</td>
+<td style="text-align: right;">4.50%</td>
+<td style="text-align: right;">64.26%</td>
+<td style="text-align: right;">0.02265393</td>
+<td style="text-align: right;">0.02066194</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">65.55%</td>
+<td style="text-align: right;">26.68%</td>
+<td style="text-align: right;">25.49%</td>
+<td style="text-align: right;">4.48%</td>
+<td style="text-align: right;">61.12%</td>
+<td style="text-align: right;">0.02772494</td>
+<td style="text-align: right;">0.02529747</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">67.01%</td>
+<td style="text-align: right;">30.30%</td>
+<td style="text-align: right;">28.47%</td>
+<td style="text-align: right;">6.04%</td>
+<td style="text-align: right;">57.52%</td>
+<td style="text-align: right;">0.03632681</td>
+<td style="text-align: right;">0.03206832</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">65.73%</td>
+<td style="text-align: right;">26.76%</td>
+<td style="text-align: right;">25.09%</td>
+<td style="text-align: right;">6.22%</td>
+<td style="text-align: right;">61.83%</td>
+<td style="text-align: right;">0.02777687</td>
+<td style="text-align: right;">0.02442970</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">64.68%</td>
+<td style="text-align: right;">23.55%</td>
+<td style="text-align: right;">21.49%</td>
+<td style="text-align: right;">8.73%</td>
+<td style="text-align: right;">66.77%</td>
+<td style="text-align: right;">0.02102727</td>
+<td style="text-align: right;">0.01751574</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">65.32%</td>
+<td style="text-align: right;">24.85%</td>
+<td style="text-align: right;">23.55%</td>
+<td style="text-align: right;">5.24%</td>
+<td style="text-align: right;">63.95%</td>
+<td style="text-align: right;">0.02287011</td>
+<td style="text-align: right;">0.02053592</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">65.90%</td>
+<td style="text-align: right;">25.31%</td>
+<td style="text-align: right;">23.92%</td>
+<td style="text-align: right;">5.50%</td>
+<td style="text-align: right;">63.70%</td>
+<td style="text-align: right;">0.02296529</td>
+<td style="text-align: right;">0.02051026</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">65.60%</td>
+<td style="text-align: right;">25.61%</td>
+<td style="text-align: right;">24.89%</td>
+<td style="text-align: right;">2.83%</td>
+<td style="text-align: right;">62.06%</td>
+<td style="text-align: right;">0.02269539</td>
+<td style="text-align: right;">0.02143093</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">65.01%</td>
+<td style="text-align: right;">26.56%</td>
+<td style="text-align: right;">26.14%</td>
+<td style="text-align: right;">1.57%</td>
+<td style="text-align: right;">59.78%</td>
+<td style="text-align: right;">0.02350060</td>
+<td style="text-align: right;">0.02276851</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">63.99%</td>
+<td style="text-align: right;">25.36%</td>
+<td style="text-align: right;">24.64%</td>
+<td style="text-align: right;">2.86%</td>
+<td style="text-align: right;">61.50%</td>
+<td style="text-align: right;">0.02039186</td>
+<td style="text-align: right;">0.01924262</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">63.51%</td>
+<td style="text-align: right;">26.49%</td>
+<td style="text-align: right;">25.37%</td>
+<td style="text-align: right;">4.22%</td>
+<td style="text-align: right;">60.05%</td>
+<td style="text-align: right;">0.02170372</td>
+<td style="text-align: right;">0.01991185</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">63.80%</td>
+<td style="text-align: right;">26.30%</td>
+<td style="text-align: right;">24.89%</td>
+<td style="text-align: right;">5.35%</td>
+<td style="text-align: right;">60.99%</td>
+<td style="text-align: right;">0.02070533</td>
+<td style="text-align: right;">0.01855047</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>全空间 24 个方向 · 电流误差与修正量 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">θ</th>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">续训前</th>
+<th style="text-align: right;">续训后</th>
+<th style="text-align: right;">相对续训前降幅</th>
+<th style="text-align: right;">相对 PO 降幅</th>
+<th style="text-align: right;">续训前 MSE</th>
+<th style="text-align: right;">续训后 MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">24°</td>
+<td style="text-align: right;">7°</td>
+<td style="text-align: right;">64.04%</td>
+<td style="text-align: right;">31.45%</td>
+<td style="text-align: right;">22.80%</td>
+<td style="text-align: right;">27.49%</td>
+<td style="text-align: right;">64.40%</td>
+<td style="text-align: right;">0.03116109</td>
+<td style="text-align: right;">0.01638201</td>
+</tr>
+<tr>
+<td style="text-align: right;">41°</td>
+<td style="text-align: right;">145°</td>
+<td style="text-align: right;">65.32%</td>
+<td style="text-align: right;">26.77%</td>
+<td style="text-align: right;">26.00%</td>
+<td style="text-align: right;">2.88%</td>
+<td style="text-align: right;">60.20%</td>
+<td style="text-align: right;">0.02406927</td>
+<td style="text-align: right;">0.02270101</td>
+</tr>
+<tr>
+<td style="text-align: right;">54°</td>
+<td style="text-align: right;">282°</td>
+<td style="text-align: right;">62.09%</td>
+<td style="text-align: right;">48.78%</td>
+<td style="text-align: right;">25.91%</td>
+<td style="text-align: right;">46.87%</td>
+<td style="text-align: right;">58.26%</td>
+<td style="text-align: right;">0.07369588</td>
+<td style="text-align: right;">0.02080091</td>
+</tr>
+<tr>
+<td style="text-align: right;">66°</td>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">67.98%</td>
+<td style="text-align: right;">36.00%</td>
+<td style="text-align: right;">27.04%</td>
+<td style="text-align: right;">24.90%</td>
+<td style="text-align: right;">60.23%</td>
+<td style="text-align: right;">0.04593264</td>
+<td style="text-align: right;">0.02590937</td>
+</tr>
+<tr>
+<td style="text-align: right;">76°</td>
+<td style="text-align: right;">197°</td>
+<td style="text-align: right;">68.76%</td>
+<td style="text-align: right;">47.15%</td>
+<td style="text-align: right;">29.20%</td>
+<td style="text-align: right;">38.09%</td>
+<td style="text-align: right;">57.54%</td>
+<td style="text-align: right;">0.04782059</td>
+<td style="text-align: right;">0.01833149</td>
+</tr>
+<tr>
+<td style="text-align: right;">86°</td>
+<td style="text-align: right;">335°</td>
+<td style="text-align: right;">72.95%</td>
+<td style="text-align: right;">62.30%</td>
+<td style="text-align: right;">30.64%</td>
+<td style="text-align: right;">50.82%</td>
+<td style="text-align: right;">58.00%</td>
+<td style="text-align: right;">0.07113898</td>
+<td style="text-align: right;">0.01720864</td>
+</tr>
+<tr>
+<td style="text-align: right;">94°</td>
+<td style="text-align: right;">112°</td>
+<td style="text-align: right;">67.55%</td>
+<td style="text-align: right;">51.65%</td>
+<td style="text-align: right;">28.89%</td>
+<td style="text-align: right;">44.06%</td>
+<td style="text-align: right;">57.23%</td>
+<td style="text-align: right;">0.06349015</td>
+<td style="text-align: right;">0.01986985</td>
+</tr>
+<tr>
+<td style="text-align: right;">104°</td>
+<td style="text-align: right;">250°</td>
+<td style="text-align: right;">47.43%</td>
+<td style="text-align: right;">33.91%</td>
+<td style="text-align: right;">18.38%</td>
+<td style="text-align: right;">45.80%</td>
+<td style="text-align: right;">61.25%</td>
+<td style="text-align: right;">0.03132388</td>
+<td style="text-align: right;">0.00920344</td>
+</tr>
+<tr>
+<td style="text-align: right;">114°</td>
+<td style="text-align: right;">27°</td>
+<td style="text-align: right;">46.44%</td>
+<td style="text-align: right;">43.43%</td>
+<td style="text-align: right;">22.38%</td>
+<td style="text-align: right;">48.48%</td>
+<td style="text-align: right;">51.82%</td>
+<td style="text-align: right;">0.05217674</td>
+<td style="text-align: right;">0.01384847</td>
+</tr>
+<tr>
+<td style="text-align: right;">126°</td>
+<td style="text-align: right;">165°</td>
+<td style="text-align: right;">39.51%</td>
+<td style="text-align: right;">40.24%</td>
+<td style="text-align: right;">17.38%</td>
+<td style="text-align: right;">56.81%</td>
+<td style="text-align: right;">56.02%</td>
+<td style="text-align: right;">0.04206864</td>
+<td style="text-align: right;">0.00784620</td>
+</tr>
+<tr>
+<td style="text-align: right;">139°</td>
+<td style="text-align: right;">302°</td>
+<td style="text-align: right;">38.00%</td>
+<td style="text-align: right;">32.73%</td>
+<td style="text-align: right;">17.38%</td>
+<td style="text-align: right;">46.91%</td>
+<td style="text-align: right;">54.28%</td>
+<td style="text-align: right;">0.02959376</td>
+<td style="text-align: right;">0.00834243</td>
+</tr>
+<tr>
+<td style="text-align: right;">156°</td>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">39.54%</td>
+<td style="text-align: right;">44.39%</td>
+<td style="text-align: right;">17.15%</td>
+<td style="text-align: right;">61.37%</td>
+<td style="text-align: right;">56.63%</td>
+<td style="text-align: right;">0.04526033</td>
+<td style="text-align: right;">0.00675450</td>
+</tr>
+<tr>
+<td style="text-align: right;">36°</td>
+<td style="text-align: right;">222°</td>
+<td style="text-align: right;">63.59%</td>
+<td style="text-align: right;">35.48%</td>
+<td style="text-align: right;">24.04%</td>
+<td style="text-align: right;">32.26%</td>
+<td style="text-align: right;">62.20%</td>
+<td style="text-align: right;">0.03796604</td>
+<td style="text-align: right;">0.01742131</td>
+</tr>
+<tr>
+<td style="text-align: right;">51°</td>
+<td style="text-align: right;">327°</td>
+<td style="text-align: right;">65.07%</td>
+<td style="text-align: right;">34.17%</td>
+<td style="text-align: right;">25.86%</td>
+<td style="text-align: right;">24.32%</td>
+<td style="text-align: right;">60.26%</td>
+<td style="text-align: right;">0.03545045</td>
+<td style="text-align: right;">0.02030668</td>
+</tr>
+<tr>
+<td style="text-align: right;">58°</td>
+<td style="text-align: right;">101°</td>
+<td style="text-align: right;">67.09%</td>
+<td style="text-align: right;">30.41%</td>
+<td style="text-align: right;">25.49%</td>
+<td style="text-align: right;">16.17%</td>
+<td style="text-align: right;">62.00%</td>
+<td style="text-align: right;">0.03622400</td>
+<td style="text-align: right;">0.02545336</td>
+</tr>
+<tr>
+<td style="text-align: right;">67°</td>
+<td style="text-align: right;">14°</td>
+<td style="text-align: right;">70.02%</td>
+<td style="text-align: right;">39.96%</td>
+<td style="text-align: right;">30.52%</td>
+<td style="text-align: right;">23.62%</td>
+<td style="text-align: right;">56.41%</td>
+<td style="text-align: right;">0.05008521</td>
+<td style="text-align: right;">0.02922048</td>
+</tr>
+<tr>
+<td style="text-align: right;">71°</td>
+<td style="text-align: right;">235°</td>
+<td style="text-align: right;">67.57%</td>
+<td style="text-align: right;">54.41%</td>
+<td style="text-align: right;">29.87%</td>
+<td style="text-align: right;">45.10%</td>
+<td style="text-align: right;">55.79%</td>
+<td style="text-align: right;">0.08017127</td>
+<td style="text-align: right;">0.02416719</td>
+</tr>
+<tr>
+<td style="text-align: right;">84°</td>
+<td style="text-align: right;">154°</td>
+<td style="text-align: right;">74.01%</td>
+<td style="text-align: right;">51.69%</td>
+<td style="text-align: right;">31.14%</td>
+<td style="text-align: right;">39.75%</td>
+<td style="text-align: right;">57.92%</td>
+<td style="text-align: right;">0.05736786</td>
+<td style="text-align: right;">0.02082312</td>
+</tr>
+<tr>
+<td style="text-align: right;">96°</td>
+<td style="text-align: right;">293°</td>
+<td style="text-align: right;">60.50%</td>
+<td style="text-align: right;">49.06%</td>
+<td style="text-align: right;">25.53%</td>
+<td style="text-align: right;">47.97%</td>
+<td style="text-align: right;">57.80%</td>
+<td style="text-align: right;">0.05299230</td>
+<td style="text-align: right;">0.01434531</td>
+</tr>
+<tr>
+<td style="text-align: right;">109°</td>
+<td style="text-align: right;">212°</td>
+<td style="text-align: right;">43.28%</td>
+<td style="text-align: right;">32.48%</td>
+<td style="text-align: right;">17.27%</td>
+<td style="text-align: right;">46.85%</td>
+<td style="text-align: right;">60.11%</td>
+<td style="text-align: right;">0.03011371</td>
+<td style="text-align: right;">0.00850848</td>
+</tr>
+<tr>
+<td style="text-align: right;">113°</td>
+<td style="text-align: right;">73°</td>
+<td style="text-align: right;">46.93%</td>
+<td style="text-align: right;">43.03%</td>
+<td style="text-align: right;">20.83%</td>
+<td style="text-align: right;">51.58%</td>
+<td style="text-align: right;">55.60%</td>
+<td style="text-align: right;">0.05788741</td>
+<td style="text-align: right;">0.01357154</td>
+</tr>
+<tr>
+<td style="text-align: right;">122°</td>
+<td style="text-align: right;">346°</td>
+<td style="text-align: right;">39.82%</td>
+<td style="text-align: right;">37.14%</td>
+<td style="text-align: right;">16.46%</td>
+<td style="text-align: right;">55.68%</td>
+<td style="text-align: right;">58.67%</td>
+<td style="text-align: right;">0.03636697</td>
+<td style="text-align: right;">0.00714245</td>
+</tr>
+<tr>
+<td style="text-align: right;">129°</td>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">43.08%</td>
+<td style="text-align: right;">44.07%</td>
+<td style="text-align: right;">19.07%</td>
+<td style="text-align: right;">56.73%</td>
+<td style="text-align: right;">55.74%</td>
+<td style="text-align: right;">0.05245843</td>
+<td style="text-align: right;">0.00982129</td>
+</tr>
+<tr>
+<td style="text-align: right;">144°</td>
+<td style="text-align: right;">225°</td>
+<td style="text-align: right;">38.59%</td>
+<td style="text-align: right;">34.54%</td>
+<td style="text-align: right;">17.02%</td>
+<td style="text-align: right;">50.72%</td>
+<td style="text-align: right;">55.90%</td>
+<td style="text-align: right;">0.03069596</td>
+<td style="text-align: right;">0.00745531</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2>5. Steve 新几何独立测试</h2>
+<p>用手持盾牌和剑的 Steve 几何测试复杂组合体。初始网格有重叠警告，布尔并集后，三角元从 118146 减到 100234，重复面从 6316 减到 0，非流形边从 9954 减到 0。最终 50119 个节点，G1 为 6683，G2 为 446。1 GHz，沿用相同极化，θ 取 45° 和 135°，φ 从 0° 到 330°、步长 30°。首个方向的 FEKO 报告确认使用 7 层 MLFMM。24 组 MoM 和 PO 从 12 月 17 日 23:13 到 18 日 00:07 用时约 54 分钟，未计入上面的 2772 个样本。</p>
+<p>本节采用第二阶段（学习率 1e-5）第 3 轮权重。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">V8SpIn</th>
+<th style="text-align: right;">相对 PO 改善</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>θ=45°</td>
+<td style="text-align: right;">68.89%</td>
+<td style="text-align: right;">47.32%</td>
+<td style="text-align: right;">31.31%</td>
+</tr>
+<tr>
+<td>θ=135°</td>
+<td style="text-align: right;">70.42%</td>
+<td style="text-align: right;">53.79%</td>
+<td style="text-align: right;">23.62%</td>
+</tr>
+<tr>
+<td>全部 24 个</td>
+<td style="text-align: right;">69.66%</td>
+<td style="text-align: right;">50.55%</td>
+<td style="text-align: right;">27.42%</td>
+</tr>
+<tr>
+<td>本轮训练角度表中出现的 12 个</td>
+<td style="text-align: right;">70.06%</td>
+<td style="text-align: right;">50.67%</td>
+<td style="text-align: right;">27.67%</td>
+</tr>
+<tr>
+<td>其余 12 个</td>
+<td style="text-align: right;">69.25%</td>
+<td style="text-align: right;">50.43%</td>
+<td style="text-align: right;">27.18%</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Steve 逐方向误差" src="assets/weekly_journal/sphere_inc/steve.png"/></p>
+<p>24 个方向均优于 PO，但没有方向达到 50% 改善。最佳为 (45°, 270°)，改善 38.81%。最低为 (135°, 330°)，改善 16.85%。两类方向改善幅度仅差 0.49 个百分点。下一步可比较盾牌内侧、手臂与躯干间隙及剑附近的局部误差，检验几何遮挡和耦合是否与残差集中有关。</p>
+<details>
+<summary>Steve 24 个方向 · 电流误差与修正量 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">θ</th>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">训练角度内</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">预测</th>
+<th style="text-align: right;">相对 PO 降幅</th>
+<th style="text-align: right;">MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">70.42%</td>
+<td style="text-align: right;">50.26%</td>
+<td style="text-align: right;">28.62%</td>
+<td style="text-align: right;">0.05963272</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">70.27%</td>
+<td style="text-align: right;">51.51%</td>
+<td style="text-align: right;">26.70%</td>
+<td style="text-align: right;">0.06067809</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">70.46%</td>
+<td style="text-align: right;">50.05%</td>
+<td style="text-align: right;">28.98%</td>
+<td style="text-align: right;">0.06120922</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">70.05%</td>
+<td style="text-align: right;">46.21%</td>
+<td style="text-align: right;">34.04%</td>
+<td style="text-align: right;">0.05869855</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">67.84%</td>
+<td style="text-align: right;">46.71%</td>
+<td style="text-align: right;">31.15%</td>
+<td style="text-align: right;">0.05749541</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">67.34%</td>
+<td style="text-align: right;">47.97%</td>
+<td style="text-align: right;">28.76%</td>
+<td style="text-align: right;">0.06396229</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">69.64%</td>
+<td style="text-align: right;">45.05%</td>
+<td style="text-align: right;">35.31%</td>
+<td style="text-align: right;">0.05323275</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">210°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">69.63%</td>
+<td style="text-align: right;">50.10%</td>
+<td style="text-align: right;">28.04%</td>
+<td style="text-align: right;">0.05978068</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">240°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">68.90%</td>
+<td style="text-align: right;">45.75%</td>
+<td style="text-align: right;">33.60%</td>
+<td style="text-align: right;">0.04489042</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">270°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">67.57%</td>
+<td style="text-align: right;">41.35%</td>
+<td style="text-align: right;">38.81%</td>
+<td style="text-align: right;">0.03772063</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">300°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">67.02%</td>
+<td style="text-align: right;">43.42%</td>
+<td style="text-align: right;">35.21%</td>
+<td style="text-align: right;">0.04363674</td>
+</tr>
+<tr>
+<td style="text-align: right;">45°</td>
+<td style="text-align: right;">330°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">67.49%</td>
+<td style="text-align: right;">49.40%</td>
+<td style="text-align: right;">26.80%</td>
+<td style="text-align: right;">0.05940572</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">68.53%</td>
+<td style="text-align: right;">53.46%</td>
+<td style="text-align: right;">21.99%</td>
+<td style="text-align: right;">0.07990002</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">67.16%</td>
+<td style="text-align: right;">50.88%</td>
+<td style="text-align: right;">24.23%</td>
+<td style="text-align: right;">0.06024706</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">72.57%</td>
+<td style="text-align: right;">52.52%</td>
+<td style="text-align: right;">27.63%</td>
+<td style="text-align: right;">0.05956383</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">73.14%</td>
+<td style="text-align: right;">51.13%</td>
+<td style="text-align: right;">30.09%</td>
+<td style="text-align: right;">0.05954508</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">71.51%</td>
+<td style="text-align: right;">55.14%</td>
+<td style="text-align: right;">22.88%</td>
+<td style="text-align: right;">0.07854090</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">71.96%</td>
+<td style="text-align: right;">59.34%</td>
+<td style="text-align: right;">17.53%</td>
+<td style="text-align: right;">0.10793821</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">69.20%</td>
+<td style="text-align: right;">54.02%</td>
+<td style="text-align: right;">21.93%</td>
+<td style="text-align: right;">0.07388670</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">210°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">66.50%</td>
+<td style="text-align: right;">48.93%</td>
+<td style="text-align: right;">26.42%</td>
+<td style="text-align: right;">0.04983697</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">240°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">71.88%</td>
+<td style="text-align: right;">52.89%</td>
+<td style="text-align: right;">26.42%</td>
+<td style="text-align: right;">0.06852544</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">270°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">69.82%</td>
+<td style="text-align: right;">50.08%</td>
+<td style="text-align: right;">28.27%</td>
+<td style="text-align: right;">0.06544860</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">300°</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">72.73%</td>
+<td style="text-align: right;">58.81%</td>
+<td style="text-align: right;">19.14%</td>
+<td style="text-align: right;">0.09970463</td>
+</tr>
+<tr>
+<td style="text-align: right;">135°</td>
+<td style="text-align: right;">330°</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">70.08%</td>
+<td style="text-align: right;">58.27%</td>
+<td style="text-align: right;">16.85%</td>
+<td style="text-align: right;">0.10174666</td>
+</tr>
+</tbody>
+</table></div>
+</details></main></div></body>
+</html>
