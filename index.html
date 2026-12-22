@@ -7487,5 +7487,2120 @@
 </tr>
 </tbody>
 </table></div>
+</details>
+<h2 id="slicy-frequency">8. SLICY 跨频率电流与 RCS 预测</h2>
+<p>把同一组 V8SpIn 权重用于 0.3–1.2 GHz 的 SLICY，预测电流的相对 L2 误差在全部 190 个样本上都低于 PO。用这些电流计算单站雷达散射截面（RCS）时，<strong>177 个样本比 PO 更接近 MoM，整体 RMSE 从 15.49 dB 降至 2.63 dB。</strong></p>
+<p>本次使用 V8SpIn 在学习率 10⁻⁵ 下续训第 3 轮的权重。每隔 0.1 GHz 取一个频点，各频率分别剖分网格，并按各频点对应的原始半径构建耦合边。每个频点固定 θ = 45°，φ 从 0° 到 180°，每隔 10° 取一个方向。由于网格也随频率变化，这组结果反映了两者的共同影响。</p>
+<h3>同一组入射方向下的电流与 RCS 误差</h3>
+<p>电流误差以各方向的 MoM 电流范数归一化，再对 19 个方向取平均。RCS 用三角面元中心复电流和面元面积积分得到，取后向散射的总 RCS，以 MoM 电流积分结果为参考。本次未使用 FEKO 原生远场。曲线使用 dBsm，误差使用 dB。</p>
+<div class="table-scroll"><table><thead><tr><th>频率 (GHz)</th><th>PO 电流误差</th><th>预测电流误差</th><th>PO RCS RMSE (dB)</th><th>预测 RCS RMSE (dB)</th><th>RCS 改善方向数</th></tr></thead><tbody>
+<tr><td>0.3</td><td>77.61%</td><td>41.37%</td><td>9.45</td><td>5.32</td><td>15/19</td></tr>
+<tr><td>0.4</td><td>74.35%</td><td>31.99%</td><td>9.45</td><td>1.86</td><td>19/19</td></tr>
+<tr><td>0.5</td><td>71.93%</td><td>28.55%</td><td>12.47</td><td>2.06</td><td>18/19</td></tr>
+<tr><td>0.6</td><td>70.10%</td><td>27.57%</td><td>14.05</td><td>2.32</td><td>16/19</td></tr>
+<tr><td>0.7</td><td>68.35%</td><td>25.72%</td><td>13.46</td><td>2.40</td><td>17/19</td></tr>
+<tr><td>0.8</td><td>67.48%</td><td>25.40%</td><td>18.65</td><td>2.06</td><td>18/19</td></tr>
+<tr><td>0.9</td><td>66.01%</td><td>24.80%</td><td>15.67</td><td>2.02</td><td>18/19</td></tr>
+<tr><td>1.0</td><td>65.03%</td><td>24.19%</td><td>17.21</td><td>2.17</td><td>19/19</td></tr>
+<tr><td>1.1</td><td>64.25%</td><td>24.41%</td><td>21.76</td><td>2.48</td><td>18/19</td></tr>
+<tr><td>1.2</td><td>63.30%</td><td>24.88%</td><td>18.02</td><td>1.63</td><td>19/19</td></tr>
+</tbody></table></div>
+<p>0.3 GHz 的预测电流误差最高，为 41.37%。从 0.5 GHz 到 1.2 GHz，预测电流误差在 24.19% 至 28.55% 之间，相对 PO 的降幅均超过 60%。</p>
+<p><a href="assets/weekly_journal/dec22/SLICY_freq_lr5_curves.png"><img alt="SLICY 十个频点的 PO 与预测电流误差" loading="lazy" src="assets/weekly_journal/dec22/SLICY_freq_lr5_curves.png"/></a></p>
+<h3>单站 RCS 随方位角的变化</h3>
+<p>全部 190 个样本的 RCS 平均绝对误差从 13.61 dB 降至 1.79 dB。0.4–1.2 GHz 各频点的预测 RMSE 均低于 2.5 dB。0.3 GHz 的 RMSE 为 5.32 dB，其中 φ = 0° 时，MoM 为 5.06 dBsm，PO 为 −7.00 dBsm，预测为 −10.12 dBsm。这个方向的电流误差虽然下降，后向散射误差却增大了。</p>
+<p><a href="assets/weekly_journal/dec22/SLICY_rcs_lr5.png"><img alt="十个频点的 PO、MoM 与预测单站 RCS 方位角曲线" loading="lazy" src="assets/weekly_journal/dec22/SLICY_rcs_lr5.png"/></a></p>
+<p>逐角度数据（CSV）　<a href="assets/weekly_journal/dec22/SLICY_freq_lr5_angles.csv">电流误差</a>　<a href="assets/weekly_journal/dec22/SLICY_rcs_lr5_angles.csv">RCS 与误差</a></p>
+<h3>逐方向对照</h3>
+<p>RCS 偏差为 PO 或预测值减去 MoM 值。</p>
+<details>
+<summary>0.3 GHz · 7026 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">79.68%</td>
+<td style="text-align: right;">40.85%</td>
+<td style="text-align: right;">-7.00</td>
+<td style="text-align: right;">5.06</td>
+<td style="text-align: right;">-10.12</td>
+<td style="text-align: right;">-12.05</td>
+<td style="text-align: right;">-15.18</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">79.44%</td>
+<td style="text-align: right;">42.43%</td>
+<td style="text-align: right;">-1.57</td>
+<td style="text-align: right;">3.58</td>
+<td style="text-align: right;">0.74</td>
+<td style="text-align: right;">-5.15</td>
+<td style="text-align: right;">-2.84</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">78.70%</td>
+<td style="text-align: right;">43.53%</td>
+<td style="text-align: right;">-9.72</td>
+<td style="text-align: right;">6.99</td>
+<td style="text-align: right;">4.33</td>
+<td style="text-align: right;">-16.71</td>
+<td style="text-align: right;">-2.66</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">77.77%</td>
+<td style="text-align: right;">43.36%</td>
+<td style="text-align: right;">-1.31</td>
+<td style="text-align: right;">10.37</td>
+<td style="text-align: right;">6.83</td>
+<td style="text-align: right;">-11.69</td>
+<td style="text-align: right;">-3.54</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">76.60%</td>
+<td style="text-align: right;">42.15%</td>
+<td style="text-align: right;">-2.43</td>
+<td style="text-align: right;">10.17</td>
+<td style="text-align: right;">6.58</td>
+<td style="text-align: right;">-12.60</td>
+<td style="text-align: right;">-3.59</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">75.50%</td>
+<td style="text-align: right;">40.39%</td>
+<td style="text-align: right;">3.49</td>
+<td style="text-align: right;">7.86</td>
+<td style="text-align: right;">6.02</td>
+<td style="text-align: right;">-4.38</td>
+<td style="text-align: right;">-1.84</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">75.76%</td>
+<td style="text-align: right;">39.69%</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">11.07</td>
+<td style="text-align: right;">5.80</td>
+<td style="text-align: right;">-11.02</td>
+<td style="text-align: right;">-5.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">75.89%</td>
+<td style="text-align: right;">38.81%</td>
+<td style="text-align: right;">9.08</td>
+<td style="text-align: right;">16.95</td>
+<td style="text-align: right;">14.09</td>
+<td style="text-align: right;">-7.87</td>
+<td style="text-align: right;">-2.86</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">75.96%</td>
+<td style="text-align: right;">39.81%</td>
+<td style="text-align: right;">7.02</td>
+<td style="text-align: right;">10.98</td>
+<td style="text-align: right;">7.55</td>
+<td style="text-align: right;">-3.96</td>
+<td style="text-align: right;">-3.43</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">76.45%</td>
+<td style="text-align: right;">41.31%</td>
+<td style="text-align: right;">11.95</td>
+<td style="text-align: right;">12.39</td>
+<td style="text-align: right;">13.69</td>
+<td style="text-align: right;">-0.44</td>
+<td style="text-align: right;">1.31</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">77.11%</td>
+<td style="text-align: right;">41.92%</td>
+<td style="text-align: right;">-0.53</td>
+<td style="text-align: right;">5.33</td>
+<td style="text-align: right;">-2.61</td>
+<td style="text-align: right;">-5.86</td>
+<td style="text-align: right;">-7.94</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">77.39%</td>
+<td style="text-align: right;">42.70%</td>
+<td style="text-align: right;">9.58</td>
+<td style="text-align: right;">11.05</td>
+<td style="text-align: right;">12.89</td>
+<td style="text-align: right;">-1.46</td>
+<td style="text-align: right;">1.84</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">76.97%</td>
+<td style="text-align: right;">42.12%</td>
+<td style="text-align: right;">3.12</td>
+<td style="text-align: right;">7.00</td>
+<td style="text-align: right;">7.79</td>
+<td style="text-align: right;">-3.87</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">76.51%</td>
+<td style="text-align: right;">41.19%</td>
+<td style="text-align: right;">-1.31</td>
+<td style="text-align: right;">1.14</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">-2.45</td>
+<td style="text-align: right;">0.97</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">77.52%</td>
+<td style="text-align: right;">41.81%</td>
+<td style="text-align: right;">-5.24</td>
+<td style="text-align: right;">5.65</td>
+<td style="text-align: right;">1.22</td>
+<td style="text-align: right;">-10.89</td>
+<td style="text-align: right;">-4.43</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">78.79%</td>
+<td style="text-align: right;">42.71%</td>
+<td style="text-align: right;">-4.20</td>
+<td style="text-align: right;">9.72</td>
+<td style="text-align: right;">4.88</td>
+<td style="text-align: right;">-13.92</td>
+<td style="text-align: right;">-4.84</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">79.13%</td>
+<td style="text-align: right;">41.73%</td>
+<td style="text-align: right;">-8.03</td>
+<td style="text-align: right;">8.59</td>
+<td style="text-align: right;">2.66</td>
+<td style="text-align: right;">-16.62</td>
+<td style="text-align: right;">-5.93</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">79.52%</td>
+<td style="text-align: right;">40.00%</td>
+<td style="text-align: right;">-5.38</td>
+<td style="text-align: right;">3.61</td>
+<td style="text-align: right;">-4.67</td>
+<td style="text-align: right;">-8.99</td>
+<td style="text-align: right;">-8.28</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">79.96%</td>
+<td style="text-align: right;">39.53%</td>
+<td style="text-align: right;">-4.25</td>
+<td style="text-align: right;">-2.15</td>
+<td style="text-align: right;">-2.34</td>
+<td style="text-align: right;">-2.10</td>
+<td style="text-align: right;">-0.20</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>0.4 GHz · 11958 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">75.39%</td>
+<td style="text-align: right;">30.56%</td>
+<td style="text-align: right;">7.49</td>
+<td style="text-align: right;">3.91</td>
+<td style="text-align: right;">5.86</td>
+<td style="text-align: right;">3.58</td>
+<td style="text-align: right;">1.95</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">75.16%</td>
+<td style="text-align: right;">31.28%</td>
+<td style="text-align: right;">-2.34</td>
+<td style="text-align: right;">9.37</td>
+<td style="text-align: right;">8.57</td>
+<td style="text-align: right;">-11.71</td>
+<td style="text-align: right;">-0.80</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">74.46%</td>
+<td style="text-align: right;">31.27%</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">12.62</td>
+<td style="text-align: right;">10.60</td>
+<td style="text-align: right;">-12.52</td>
+<td style="text-align: right;">-2.02</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">74.54%</td>
+<td style="text-align: right;">32.23%</td>
+<td style="text-align: right;">-4.05</td>
+<td style="text-align: right;">1.78</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">-5.84</td>
+<td style="text-align: right;">-0.55</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">75.00%</td>
+<td style="text-align: right;">32.48%</td>
+<td style="text-align: right;">-0.41</td>
+<td style="text-align: right;">9.75</td>
+<td style="text-align: right;">11.34</td>
+<td style="text-align: right;">-10.17</td>
+<td style="text-align: right;">1.58</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">75.23%</td>
+<td style="text-align: right;">33.85%</td>
+<td style="text-align: right;">-2.37</td>
+<td style="text-align: right;">13.23</td>
+<td style="text-align: right;">13.44</td>
+<td style="text-align: right;">-15.60</td>
+<td style="text-align: right;">0.21</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">74.55%</td>
+<td style="text-align: right;">33.73%</td>
+<td style="text-align: right;">1.50</td>
+<td style="text-align: right;">6.53</td>
+<td style="text-align: right;">5.77</td>
+<td style="text-align: right;">-5.03</td>
+<td style="text-align: right;">-0.76</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">73.48%</td>
+<td style="text-align: right;">32.06%</td>
+<td style="text-align: right;">6.51</td>
+<td style="text-align: right;">14.28</td>
+<td style="text-align: right;">12.09</td>
+<td style="text-align: right;">-7.77</td>
+<td style="text-align: right;">-2.20</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">73.22%</td>
+<td style="text-align: right;">31.45%</td>
+<td style="text-align: right;">6.58</td>
+<td style="text-align: right;">3.91</td>
+<td style="text-align: right;">4.43</td>
+<td style="text-align: right;">2.67</td>
+<td style="text-align: right;">0.51</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">73.26%</td>
+<td style="text-align: right;">31.37%</td>
+<td style="text-align: right;">6.77</td>
+<td style="text-align: right;">15.56</td>
+<td style="text-align: right;">15.10</td>
+<td style="text-align: right;">-8.79</td>
+<td style="text-align: right;">-0.46</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">72.74%</td>
+<td style="text-align: right;">30.24%</td>
+<td style="text-align: right;">3.46</td>
+<td style="text-align: right;">5.31</td>
+<td style="text-align: right;">3.67</td>
+<td style="text-align: right;">-1.85</td>
+<td style="text-align: right;">-1.64</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">73.83%</td>
+<td style="text-align: right;">32.03%</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">7.83</td>
+<td style="text-align: right;">3.64</td>
+<td style="text-align: right;">-7.77</td>
+<td style="text-align: right;">-4.19</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">74.90%</td>
+<td style="text-align: right;">34.01%</td>
+<td style="text-align: right;">3.34</td>
+<td style="text-align: right;">11.63</td>
+<td style="text-align: right;">10.56</td>
+<td style="text-align: right;">-8.29</td>
+<td style="text-align: right;">-1.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">74.76%</td>
+<td style="text-align: right;">34.25%</td>
+<td style="text-align: right;">-1.96</td>
+<td style="text-align: right;">13.15</td>
+<td style="text-align: right;">13.07</td>
+<td style="text-align: right;">-15.11</td>
+<td style="text-align: right;">-0.08</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">74.08%</td>
+<td style="text-align: right;">32.00%</td>
+<td style="text-align: right;">-9.02</td>
+<td style="text-align: right;">6.87</td>
+<td style="text-align: right;">7.20</td>
+<td style="text-align: right;">-15.89</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">73.73%</td>
+<td style="text-align: right;">31.53%</td>
+<td style="text-align: right;">-9.74</td>
+<td style="text-align: right;">-3.06</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">-6.68</td>
+<td style="text-align: right;">4.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">74.31%</td>
+<td style="text-align: right;">31.76%</td>
+<td style="text-align: right;">-1.54</td>
+<td style="text-align: right;">8.63</td>
+<td style="text-align: right;">9.19</td>
+<td style="text-align: right;">-10.17</td>
+<td style="text-align: right;">0.56</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">74.83%</td>
+<td style="text-align: right;">31.47%</td>
+<td style="text-align: right;">3.02</td>
+<td style="text-align: right;">11.12</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">-8.10</td>
+<td style="text-align: right;">-1.12</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">75.21%</td>
+<td style="text-align: right;">30.32%</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">6.38</td>
+<td style="text-align: right;">3.70</td>
+<td style="text-align: right;">-3.30</td>
+<td style="text-align: right;">-2.68</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>0.5 GHz · 18944 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">73.30%</td>
+<td style="text-align: right;">29.97%</td>
+<td style="text-align: right;">-4.18</td>
+<td style="text-align: right;">9.81</td>
+<td style="text-align: right;">9.41</td>
+<td style="text-align: right;">-13.99</td>
+<td style="text-align: right;">-0.40</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">72.47%</td>
+<td style="text-align: right;">29.45%</td>
+<td style="text-align: right;">-9.80</td>
+<td style="text-align: right;">6.44</td>
+<td style="text-align: right;">5.71</td>
+<td style="text-align: right;">-16.23</td>
+<td style="text-align: right;">-0.73</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">71.30%</td>
+<td style="text-align: right;">29.11%</td>
+<td style="text-align: right;">-11.84</td>
+<td style="text-align: right;">5.09</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">-16.92</td>
+<td style="text-align: right;">-3.16</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">71.67%</td>
+<td style="text-align: right;">28.21%</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">8.82</td>
+<td style="text-align: right;">10.70</td>
+<td style="text-align: right;">-8.33</td>
+<td style="text-align: right;">1.88</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">71.96%</td>
+<td style="text-align: right;">27.13%</td>
+<td style="text-align: right;">-11.00</td>
+<td style="text-align: right;">11.08</td>
+<td style="text-align: right;">10.74</td>
+<td style="text-align: right;">-22.08</td>
+<td style="text-align: right;">-0.34</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">72.03%</td>
+<td style="text-align: right;">27.90%</td>
+<td style="text-align: right;">-4.13</td>
+<td style="text-align: right;">1.05</td>
+<td style="text-align: right;">-0.53</td>
+<td style="text-align: right;">-5.18</td>
+<td style="text-align: right;">-1.58</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">72.13%</td>
+<td style="text-align: right;">29.27%</td>
+<td style="text-align: right;">-17.62</td>
+<td style="text-align: right;">9.34</td>
+<td style="text-align: right;">9.39</td>
+<td style="text-align: right;">-26.96</td>
+<td style="text-align: right;">0.05</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">71.55%</td>
+<td style="text-align: right;">28.02%</td>
+<td style="text-align: right;">4.68</td>
+<td style="text-align: right;">2.69</td>
+<td style="text-align: right;">5.83</td>
+<td style="text-align: right;">1.99</td>
+<td style="text-align: right;">3.15</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">70.29%</td>
+<td style="text-align: right;">26.36%</td>
+<td style="text-align: right;">5.47</td>
+<td style="text-align: right;">10.66</td>
+<td style="text-align: right;">8.10</td>
+<td style="text-align: right;">-5.19</td>
+<td style="text-align: right;">-2.56</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">70.07%</td>
+<td style="text-align: right;">27.74%</td>
+<td style="text-align: right;">6.18</td>
+<td style="text-align: right;">17.68</td>
+<td style="text-align: right;">15.92</td>
+<td style="text-align: right;">-11.50</td>
+<td style="text-align: right;">-1.75</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">70.42%</td>
+<td style="text-align: right;">26.96%</td>
+<td style="text-align: right;">1.03</td>
+<td style="text-align: right;">13.35</td>
+<td style="text-align: right;">13.22</td>
+<td style="text-align: right;">-12.32</td>
+<td style="text-align: right;">-0.13</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">70.66%</td>
+<td style="text-align: right;">27.27%</td>
+<td style="text-align: right;">4.69</td>
+<td style="text-align: right;">3.57</td>
+<td style="text-align: right;">3.99</td>
+<td style="text-align: right;">1.12</td>
+<td style="text-align: right;">0.42</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">71.92%</td>
+<td style="text-align: right;">28.52%</td>
+<td style="text-align: right;">-5.30</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">10.40</td>
+<td style="text-align: right;">-15.16</td>
+<td style="text-align: right;">0.54</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">72.88%</td>
+<td style="text-align: right;">29.17%</td>
+<td style="text-align: right;">-1.38</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">-1.89</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">72.74%</td>
+<td style="text-align: right;">29.07%</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">13.45</td>
+<td style="text-align: right;">13.25</td>
+<td style="text-align: right;">-13.27</td>
+<td style="text-align: right;">-0.20</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">72.58%</td>
+<td style="text-align: right;">29.58%</td>
+<td style="text-align: right;">-2.75</td>
+<td style="text-align: right;">7.12</td>
+<td style="text-align: right;">8.83</td>
+<td style="text-align: right;">-9.87</td>
+<td style="text-align: right;">1.71</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">72.57%</td>
+<td style="text-align: right;">29.53%</td>
+<td style="text-align: right;">-2.75</td>
+<td style="text-align: right;">3.85</td>
+<td style="text-align: right;">-2.35</td>
+<td style="text-align: right;">-6.60</td>
+<td style="text-align: right;">-6.20</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">72.86%</td>
+<td style="text-align: right;">29.51%</td>
+<td style="text-align: right;">-1.78</td>
+<td style="text-align: right;">1.79</td>
+<td style="text-align: right;">2.34</td>
+<td style="text-align: right;">-3.57</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">73.25%</td>
+<td style="text-align: right;">29.61%</td>
+<td style="text-align: right;">3.79</td>
+<td style="text-align: right;">8.08</td>
+<td style="text-align: right;">9.47</td>
+<td style="text-align: right;">-4.29</td>
+<td style="text-align: right;">1.39</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>0.6 GHz · 27334 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">69.70%</td>
+<td style="text-align: right;">27.62%</td>
+<td style="text-align: right;">3.11</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">-1.64</td>
+<td style="text-align: right;">2.10</td>
+<td style="text-align: right;">-2.66</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">69.94%</td>
+<td style="text-align: right;">28.64%</td>
+<td style="text-align: right;">-16.20</td>
+<td style="text-align: right;">4.81</td>
+<td style="text-align: right;">5.08</td>
+<td style="text-align: right;">-21.01</td>
+<td style="text-align: right;">0.28</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">69.69%</td>
+<td style="text-align: right;">27.27%</td>
+<td style="text-align: right;">-9.75</td>
+<td style="text-align: right;">8.24</td>
+<td style="text-align: right;">11.04</td>
+<td style="text-align: right;">-18.00</td>
+<td style="text-align: right;">2.79</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">70.55%</td>
+<td style="text-align: right;">29.17%</td>
+<td style="text-align: right;">-11.08</td>
+<td style="text-align: right;">10.14</td>
+<td style="text-align: right;">11.41</td>
+<td style="text-align: right;">-21.21</td>
+<td style="text-align: right;">1.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">70.90%</td>
+<td style="text-align: right;">28.82%</td>
+<td style="text-align: right;">-8.98</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">-0.90</td>
+<td style="text-align: right;">-9.02</td>
+<td style="text-align: right;">-0.94</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">70.24%</td>
+<td style="text-align: right;">27.63%</td>
+<td style="text-align: right;">-0.61</td>
+<td style="text-align: right;">11.38</td>
+<td style="text-align: right;">9.53</td>
+<td style="text-align: right;">-12.00</td>
+<td style="text-align: right;">-1.86</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">69.64%</td>
+<td style="text-align: right;">26.13%</td>
+<td style="text-align: right;">-8.29</td>
+<td style="text-align: right;">7.20</td>
+<td style="text-align: right;">8.20</td>
+<td style="text-align: right;">-15.49</td>
+<td style="text-align: right;">1.01</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">69.98%</td>
+<td style="text-align: right;">26.38%</td>
+<td style="text-align: right;">-1.03</td>
+<td style="text-align: right;">0.72</td>
+<td style="text-align: right;">4.99</td>
+<td style="text-align: right;">-1.75</td>
+<td style="text-align: right;">4.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">70.09%</td>
+<td style="text-align: right;">27.22%</td>
+<td style="text-align: right;">4.56</td>
+<td style="text-align: right;">19.16</td>
+<td style="text-align: right;">18.86</td>
+<td style="text-align: right;">-14.60</td>
+<td style="text-align: right;">-0.30</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">69.14%</td>
+<td style="text-align: right;">25.62%</td>
+<td style="text-align: right;">-3.13</td>
+<td style="text-align: right;">17.52</td>
+<td style="text-align: right;">18.59</td>
+<td style="text-align: right;">-20.66</td>
+<td style="text-align: right;">1.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">69.82%</td>
+<td style="text-align: right;">27.26%</td>
+<td style="text-align: right;">7.99</td>
+<td style="text-align: right;">16.25</td>
+<td style="text-align: right;">16.68</td>
+<td style="text-align: right;">-8.26</td>
+<td style="text-align: right;">0.43</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">69.93%</td>
+<td style="text-align: right;">27.31%</td>
+<td style="text-align: right;">-1.95</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">-3.70</td>
+<td style="text-align: right;">-1.52</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">70.25%</td>
+<td style="text-align: right;">27.12%</td>
+<td style="text-align: right;">-2.77</td>
+<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;">6.48</td>
+<td style="text-align: right;">-2.75</td>
+<td style="text-align: right;">6.49</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">70.85%</td>
+<td style="text-align: right;">27.45%</td>
+<td style="text-align: right;">-5.42</td>
+<td style="text-align: right;">13.54</td>
+<td style="text-align: right;">13.04</td>
+<td style="text-align: right;">-18.96</td>
+<td style="text-align: right;">-0.50</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">71.29%</td>
+<td style="text-align: right;">28.32%</td>
+<td style="text-align: right;">-6.84</td>
+<td style="text-align: right;">5.94</td>
+<td style="text-align: right;">4.38</td>
+<td style="text-align: right;">-12.78</td>
+<td style="text-align: right;">-1.56</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">70.28%</td>
+<td style="text-align: right;">27.94%</td>
+<td style="text-align: right;">-8.19</td>
+<td style="text-align: right;">9.77</td>
+<td style="text-align: right;">10.15</td>
+<td style="text-align: right;">-17.97</td>
+<td style="text-align: right;">0.38</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">69.62%</td>
+<td style="text-align: right;">28.29%</td>
+<td style="text-align: right;">-6.07</td>
+<td style="text-align: right;">8.64</td>
+<td style="text-align: right;">12.15</td>
+<td style="text-align: right;">-14.70</td>
+<td style="text-align: right;">3.51</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">69.59%</td>
+<td style="text-align: right;">27.42%</td>
+<td style="text-align: right;">-12.31</td>
+<td style="text-align: right;">4.09</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">-16.40</td>
+<td style="text-align: right;">0.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">70.36%</td>
+<td style="text-align: right;">28.13%</td>
+<td style="text-align: right;">2.38</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">5.08</td>
+<td style="text-align: right;">-1.79</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>0.7 GHz · 36636 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">68.42%</td>
+<td style="text-align: right;">27.49%</td>
+<td style="text-align: right;">2.19</td>
+<td style="text-align: right;">11.10</td>
+<td style="text-align: right;">12.11</td>
+<td style="text-align: right;">-8.91</td>
+<td style="text-align: right;">1.02</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">67.77%</td>
+<td style="text-align: right;">26.63%</td>
+<td style="text-align: right;">-5.51</td>
+<td style="text-align: right;">8.00</td>
+<td style="text-align: right;">7.74</td>
+<td style="text-align: right;">-13.50</td>
+<td style="text-align: right;">-0.25</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">67.94%</td>
+<td style="text-align: right;">26.23%</td>
+<td style="text-align: right;">-6.08</td>
+<td style="text-align: right;">10.90</td>
+<td style="text-align: right;">10.85</td>
+<td style="text-align: right;">-16.98</td>
+<td style="text-align: right;">-0.05</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">68.50%</td>
+<td style="text-align: right;">26.43%</td>
+<td style="text-align: right;">-2.71</td>
+<td style="text-align: right;">-1.04</td>
+<td style="text-align: right;">1.62</td>
+<td style="text-align: right;">-1.68</td>
+<td style="text-align: right;">2.66</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">68.70%</td>
+<td style="text-align: right;">25.84%</td>
+<td style="text-align: right;">-8.53</td>
+<td style="text-align: right;">12.18</td>
+<td style="text-align: right;">9.43</td>
+<td style="text-align: right;">-20.71</td>
+<td style="text-align: right;">-2.76</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">68.86%</td>
+<td style="text-align: right;">24.85%</td>
+<td style="text-align: right;">-1.50</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">-2.41</td>
+<td style="text-align: right;">-0.03</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">68.05%</td>
+<td style="text-align: right;">24.52%</td>
+<td style="text-align: right;">-0.01</td>
+<td style="text-align: right;">4.91</td>
+<td style="text-align: right;">-1.41</td>
+<td style="text-align: right;">-4.93</td>
+<td style="text-align: right;">-6.32</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">68.33%</td>
+<td style="text-align: right;">24.65%</td>
+<td style="text-align: right;">-4.84</td>
+<td style="text-align: right;">9.32</td>
+<td style="text-align: right;">8.36</td>
+<td style="text-align: right;">-14.16</td>
+<td style="text-align: right;">-0.96</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">68.74%</td>
+<td style="text-align: right;">25.27%</td>
+<td style="text-align: right;">7.14</td>
+<td style="text-align: right;">19.10</td>
+<td style="text-align: right;">18.89</td>
+<td style="text-align: right;">-11.96</td>
+<td style="text-align: right;">-0.21</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">68.47%</td>
+<td style="text-align: right;">24.50%</td>
+<td style="text-align: right;">8.35</td>
+<td style="text-align: right;">21.51</td>
+<td style="text-align: right;">21.67</td>
+<td style="text-align: right;">-13.16</td>
+<td style="text-align: right;">0.16</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">67.73%</td>
+<td style="text-align: right;">23.30%</td>
+<td style="text-align: right;">6.37</td>
+<td style="text-align: right;">10.79</td>
+<td style="text-align: right;">13.04</td>
+<td style="text-align: right;">-4.42</td>
+<td style="text-align: right;">2.25</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">67.95%</td>
+<td style="text-align: right;">24.34%</td>
+<td style="text-align: right;">-10.35</td>
+<td style="text-align: right;">8.25</td>
+<td style="text-align: right;">9.54</td>
+<td style="text-align: right;">-18.60</td>
+<td style="text-align: right;">1.30</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">68.53%</td>
+<td style="text-align: right;">24.69%</td>
+<td style="text-align: right;">-0.62</td>
+<td style="text-align: right;">10.87</td>
+<td style="text-align: right;">11.54</td>
+<td style="text-align: right;">-11.49</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">69.08%</td>
+<td style="text-align: right;">26.51%</td>
+<td style="text-align: right;">-9.79</td>
+<td style="text-align: right;">1.56</td>
+<td style="text-align: right;">6.62</td>
+<td style="text-align: right;">-11.34</td>
+<td style="text-align: right;">5.06</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">68.94%</td>
+<td style="text-align: right;">27.80%</td>
+<td style="text-align: right;">-9.26</td>
+<td style="text-align: right;">11.47</td>
+<td style="text-align: right;">8.28</td>
+<td style="text-align: right;">-20.74</td>
+<td style="text-align: right;">-3.19</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">68.17%</td>
+<td style="text-align: right;">26.83%</td>
+<td style="text-align: right;">-9.74</td>
+<td style="text-align: right;">8.69</td>
+<td style="text-align: right;">10.30</td>
+<td style="text-align: right;">-18.43</td>
+<td style="text-align: right;">1.61</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">67.51%</td>
+<td style="text-align: right;">25.77%</td>
+<td style="text-align: right;">-5.44</td>
+<td style="text-align: right;">8.89</td>
+<td style="text-align: right;">9.26</td>
+<td style="text-align: right;">-14.33</td>
+<td style="text-align: right;">0.37</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">67.73%</td>
+<td style="text-align: right;">25.79%</td>
+<td style="text-align: right;">-9.80</td>
+<td style="text-align: right;">6.80</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">-16.60</td>
+<td style="text-align: right;">-2.43</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">69.25%</td>
+<td style="text-align: right;">27.30%</td>
+<td style="text-align: right;">1.35</td>
+<td style="text-align: right;">7.52</td>
+<td style="text-align: right;">8.69</td>
+<td style="text-align: right;">-6.17</td>
+<td style="text-align: right;">1.16</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>0.8 GHz · 48110 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">67.79%</td>
+<td style="text-align: right;">27.33%</td>
+<td style="text-align: right;">-8.22</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">9.88</td>
+<td style="text-align: right;">-18.07</td>
+<td style="text-align: right;">0.03</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">67.56%</td>
+<td style="text-align: right;">27.39%</td>
+<td style="text-align: right;">-6.87</td>
+<td style="text-align: right;">14.95</td>
+<td style="text-align: right;">15.15</td>
+<td style="text-align: right;">-21.82</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">66.35%</td>
+<td style="text-align: right;">25.47%</td>
+<td style="text-align: right;">-9.33</td>
+<td style="text-align: right;">-2.51</td>
+<td style="text-align: right;">1.91</td>
+<td style="text-align: right;">-6.81</td>
+<td style="text-align: right;">4.42</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">67.17%</td>
+<td style="text-align: right;">25.34%</td>
+<td style="text-align: right;">-11.46</td>
+<td style="text-align: right;">8.44</td>
+<td style="text-align: right;">5.84</td>
+<td style="text-align: right;">-19.91</td>
+<td style="text-align: right;">-2.61</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">67.50%</td>
+<td style="text-align: right;">24.27%</td>
+<td style="text-align: right;">-8.88</td>
+<td style="text-align: right;">13.54</td>
+<td style="text-align: right;">13.58</td>
+<td style="text-align: right;">-22.42</td>
+<td style="text-align: right;">0.04</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">68.12%</td>
+<td style="text-align: right;">25.21%</td>
+<td style="text-align: right;">-8.78</td>
+<td style="text-align: right;">16.71</td>
+<td style="text-align: right;">17.68</td>
+<td style="text-align: right;">-25.49</td>
+<td style="text-align: right;">0.97</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">68.31%</td>
+<td style="text-align: right;">26.17%</td>
+<td style="text-align: right;">-3.20</td>
+<td style="text-align: right;">13.30</td>
+<td style="text-align: right;">14.08</td>
+<td style="text-align: right;">-16.50</td>
+<td style="text-align: right;">0.78</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">67.68%</td>
+<td style="text-align: right;">24.77%</td>
+<td style="text-align: right;">-19.94</td>
+<td style="text-align: right;">11.29</td>
+<td style="text-align: right;">11.63</td>
+<td style="text-align: right;">-31.22</td>
+<td style="text-align: right;">0.34</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">67.49%</td>
+<td style="text-align: right;">24.58%</td>
+<td style="text-align: right;">5.88</td>
+<td style="text-align: right;">13.98</td>
+<td style="text-align: right;">16.17</td>
+<td style="text-align: right;">-8.10</td>
+<td style="text-align: right;">2.19</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">67.75%</td>
+<td style="text-align: right;">23.48%</td>
+<td style="text-align: right;">13.55</td>
+<td style="text-align: right;">23.12</td>
+<td style="text-align: right;">23.00</td>
+<td style="text-align: right;">-9.57</td>
+<td style="text-align: right;">-0.12</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">67.23%</td>
+<td style="text-align: right;">23.77%</td>
+<td style="text-align: right;">1.26</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">6.77</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">5.89</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">67.05%</td>
+<td style="text-align: right;">24.45%</td>
+<td style="text-align: right;">-11.79</td>
+<td style="text-align: right;">8.16</td>
+<td style="text-align: right;">8.96</td>
+<td style="text-align: right;">-19.94</td>
+<td style="text-align: right;">0.80</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">68.00%</td>
+<td style="text-align: right;">24.44%</td>
+<td style="text-align: right;">-5.82</td>
+<td style="text-align: right;">12.71</td>
+<td style="text-align: right;">14.04</td>
+<td style="text-align: right;">-18.53</td>
+<td style="text-align: right;">1.33</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">67.95%</td>
+<td style="text-align: right;">25.80%</td>
+<td style="text-align: right;">-12.12</td>
+<td style="text-align: right;">16.54</td>
+<td style="text-align: right;">15.81</td>
+<td style="text-align: right;">-28.66</td>
+<td style="text-align: right;">-0.73</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">67.83%</td>
+<td style="text-align: right;">25.67%</td>
+<td style="text-align: right;">-6.22</td>
+<td style="text-align: right;">10.77</td>
+<td style="text-align: right;">10.16</td>
+<td style="text-align: right;">-16.99</td>
+<td style="text-align: right;">-0.60</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">67.01%</td>
+<td style="text-align: right;">26.45%</td>
+<td style="text-align: right;">-3.58</td>
+<td style="text-align: right;">14.47</td>
+<td style="text-align: right;">14.81</td>
+<td style="text-align: right;">-18.06</td>
+<td style="text-align: right;">0.34</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">66.87%</td>
+<td style="text-align: right;">25.51%</td>
+<td style="text-align: right;">-5.27</td>
+<td style="text-align: right;">4.14</td>
+<td style="text-align: right;">3.59</td>
+<td style="text-align: right;">-9.41</td>
+<td style="text-align: right;">-0.55</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">66.92%</td>
+<td style="text-align: right;">25.53%</td>
+<td style="text-align: right;">-5.05</td>
+<td style="text-align: right;">13.08</td>
+<td style="text-align: right;">14.36</td>
+<td style="text-align: right;">-18.13</td>
+<td style="text-align: right;">1.28</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">67.57%</td>
+<td style="text-align: right;">27.04%</td>
+<td style="text-align: right;">-8.30</td>
+<td style="text-align: right;">6.30</td>
+<td style="text-align: right;">9.05</td>
+<td style="text-align: right;">-14.60</td>
+<td style="text-align: right;">2.76</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>0.9 GHz · 60414 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">64.76%</td>
+<td style="text-align: right;">24.81%</td>
+<td style="text-align: right;">3.91</td>
+<td style="text-align: right;">12.72</td>
+<td style="text-align: right;">13.33</td>
+<td style="text-align: right;">-8.80</td>
+<td style="text-align: right;">0.61</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">64.56%</td>
+<td style="text-align: right;">25.00%</td>
+<td style="text-align: right;">-3.05</td>
+<td style="text-align: right;">12.82</td>
+<td style="text-align: right;">11.95</td>
+<td style="text-align: right;">-15.88</td>
+<td style="text-align: right;">-0.87</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">65.83%</td>
+<td style="text-align: right;">26.16%</td>
+<td style="text-align: right;">-9.39</td>
+<td style="text-align: right;">5.08</td>
+<td style="text-align: right;">6.18</td>
+<td style="text-align: right;">-14.47</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">66.46%</td>
+<td style="text-align: right;">24.10%</td>
+<td style="text-align: right;">-3.78</td>
+<td style="text-align: right;">16.17</td>
+<td style="text-align: right;">16.54</td>
+<td style="text-align: right;">-19.96</td>
+<td style="text-align: right;">0.36</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">66.64%</td>
+<td style="text-align: right;">25.28%</td>
+<td style="text-align: right;">-4.55</td>
+<td style="text-align: right;">17.53</td>
+<td style="text-align: right;">17.98</td>
+<td style="text-align: right;">-22.07</td>
+<td style="text-align: right;">0.45</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">66.50%</td>
+<td style="text-align: right;">25.07%</td>
+<td style="text-align: right;">-10.56</td>
+<td style="text-align: right;">10.46</td>
+<td style="text-align: right;">12.58</td>
+<td style="text-align: right;">-21.02</td>
+<td style="text-align: right;">2.12</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">66.44%</td>
+<td style="text-align: right;">24.55%</td>
+<td style="text-align: right;">-18.82</td>
+<td style="text-align: right;">7.83</td>
+<td style="text-align: right;">7.74</td>
+<td style="text-align: right;">-26.65</td>
+<td style="text-align: right;">-0.10</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">66.84%</td>
+<td style="text-align: right;">24.28%</td>
+<td style="text-align: right;">-6.25</td>
+<td style="text-align: right;">4.53</td>
+<td style="text-align: right;">6.56</td>
+<td style="text-align: right;">-10.78</td>
+<td style="text-align: right;">2.03</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">66.67%</td>
+<td style="text-align: right;">24.08%</td>
+<td style="text-align: right;">-7.35</td>
+<td style="text-align: right;">12.02</td>
+<td style="text-align: right;">13.64</td>
+<td style="text-align: right;">-19.38</td>
+<td style="text-align: right;">1.62</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">66.34%</td>
+<td style="text-align: right;">23.98%</td>
+<td style="text-align: right;">16.18</td>
+<td style="text-align: right;">22.03</td>
+<td style="text-align: right;">22.94</td>
+<td style="text-align: right;">-5.84</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">66.18%</td>
+<td style="text-align: right;">23.22%</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">8.81</td>
+<td style="text-align: right;">10.63</td>
+<td style="text-align: right;">-6.74</td>
+<td style="text-align: right;">1.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">66.42%</td>
+<td style="text-align: right;">23.91%</td>
+<td style="text-align: right;">-0.97</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">3.41</td>
+<td style="text-align: right;">-1.74</td>
+<td style="text-align: right;">2.65</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">66.35%</td>
+<td style="text-align: right;">23.66%</td>
+<td style="text-align: right;">-5.49</td>
+<td style="text-align: right;">9.16</td>
+<td style="text-align: right;">10.41</td>
+<td style="text-align: right;">-14.65</td>
+<td style="text-align: right;">1.24</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">67.15%</td>
+<td style="text-align: right;">25.13%</td>
+<td style="text-align: right;">-7.40</td>
+<td style="text-align: right;">10.73</td>
+<td style="text-align: right;">11.88</td>
+<td style="text-align: right;">-18.13</td>
+<td style="text-align: right;">1.15</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">67.39%</td>
+<td style="text-align: right;">27.29%</td>
+<td style="text-align: right;">-5.98</td>
+<td style="text-align: right;">8.21</td>
+<td style="text-align: right;">5.93</td>
+<td style="text-align: right;">-14.19</td>
+<td style="text-align: right;">-2.28</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">65.86%</td>
+<td style="text-align: right;">25.63%</td>
+<td style="text-align: right;">-4.84</td>
+<td style="text-align: right;">14.74</td>
+<td style="text-align: right;">15.50</td>
+<td style="text-align: right;">-19.58</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">64.90%</td>
+<td style="text-align: right;">25.29%</td>
+<td style="text-align: right;">-10.26</td>
+<td style="text-align: right;">2.75</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">-13.01</td>
+<td style="text-align: right;">0.33</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">63.94%</td>
+<td style="text-align: right;">23.78%</td>
+<td style="text-align: right;">-13.35</td>
+<td style="text-align: right;">-0.46</td>
+<td style="text-align: right;">-7.00</td>
+<td style="text-align: right;">-12.89</td>
+<td style="text-align: right;">-6.54</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">64.94%</td>
+<td style="text-align: right;">26.07%</td>
+<td style="text-align: right;">5.31</td>
+<td style="text-align: right;">12.43</td>
+<td style="text-align: right;">11.69</td>
+<td style="text-align: right;">-7.12</td>
+<td style="text-align: right;">-0.75</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>1.0 GHz · 74762 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">63.73%</td>
+<td style="text-align: right;">24.26%</td>
+<td style="text-align: right;">-4.67</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">-3.72</td>
+<td style="text-align: right;">-7.75</td>
+<td style="text-align: right;">-6.80</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">63.76%</td>
+<td style="text-align: right;">24.18%</td>
+<td style="text-align: right;">-11.01</td>
+<td style="text-align: right;">6.16</td>
+<td style="text-align: right;">7.15</td>
+<td style="text-align: right;">-17.17</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">64.33%</td>
+<td style="text-align: right;">24.92%</td>
+<td style="text-align: right;">-11.78</td>
+<td style="text-align: right;">9.97</td>
+<td style="text-align: right;">10.38</td>
+<td style="text-align: right;">-21.75</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">65.19%</td>
+<td style="text-align: right;">24.73%</td>
+<td style="text-align: right;">-12.64</td>
+<td style="text-align: right;">11.91</td>
+<td style="text-align: right;">11.52</td>
+<td style="text-align: right;">-24.54</td>
+<td style="text-align: right;">-0.39</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">66.19%</td>
+<td style="text-align: right;">24.98%</td>
+<td style="text-align: right;">-5.28</td>
+<td style="text-align: right;">14.33</td>
+<td style="text-align: right;">15.20</td>
+<td style="text-align: right;">-19.62</td>
+<td style="text-align: right;">0.86</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">65.77%</td>
+<td style="text-align: right;">24.20%</td>
+<td style="text-align: right;">-6.54</td>
+<td style="text-align: right;">15.02</td>
+<td style="text-align: right;">16.75</td>
+<td style="text-align: right;">-21.57</td>
+<td style="text-align: right;">1.73</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">65.41%</td>
+<td style="text-align: right;">22.56%</td>
+<td style="text-align: right;">-4.06</td>
+<td style="text-align: right;">15.23</td>
+<td style="text-align: right;">16.85</td>
+<td style="text-align: right;">-19.28</td>
+<td style="text-align: right;">1.62</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">65.10%</td>
+<td style="text-align: right;">22.74%</td>
+<td style="text-align: right;">-4.94</td>
+<td style="text-align: right;">7.99</td>
+<td style="text-align: right;">8.05</td>
+<td style="text-align: right;">-12.93</td>
+<td style="text-align: right;">0.06</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">65.55%</td>
+<td style="text-align: right;">25.03%</td>
+<td style="text-align: right;">-8.88</td>
+<td style="text-align: right;">11.56</td>
+<td style="text-align: right;">11.97</td>
+<td style="text-align: right;">-20.43</td>
+<td style="text-align: right;">0.41</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">67.01%</td>
+<td style="text-align: right;">27.71%</td>
+<td style="text-align: right;">13.32</td>
+<td style="text-align: right;">19.64</td>
+<td style="text-align: right;">19.20</td>
+<td style="text-align: right;">-6.32</td>
+<td style="text-align: right;">-0.44</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">65.73%</td>
+<td style="text-align: right;">24.52%</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">2.72</td>
+<td style="text-align: right;">1.81</td>
+<td style="text-align: right;">-2.35</td>
+<td style="text-align: right;">-0.92</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">64.68%</td>
+<td style="text-align: right;">21.09%</td>
+<td style="text-align: right;">-8.43</td>
+<td style="text-align: right;">8.15</td>
+<td style="text-align: right;">8.88</td>
+<td style="text-align: right;">-16.58</td>
+<td style="text-align: right;">0.73</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">65.32%</td>
+<td style="text-align: right;">22.73%</td>
+<td style="text-align: right;">-6.35</td>
+<td style="text-align: right;">14.24</td>
+<td style="text-align: right;">14.68</td>
+<td style="text-align: right;">-20.59</td>
+<td style="text-align: right;">0.44</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">65.90%</td>
+<td style="text-align: right;">23.24%</td>
+<td style="text-align: right;">-4.85</td>
+<td style="text-align: right;">13.23</td>
+<td style="text-align: right;">13.41</td>
+<td style="text-align: right;">-18.08</td>
+<td style="text-align: right;">0.18</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">65.60%</td>
+<td style="text-align: right;">23.97%</td>
+<td style="text-align: right;">-6.51</td>
+<td style="text-align: right;">14.39</td>
+<td style="text-align: right;">15.46</td>
+<td style="text-align: right;">-20.90</td>
+<td style="text-align: right;">1.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">65.01%</td>
+<td style="text-align: right;">25.31%</td>
+<td style="text-align: right;">-12.23</td>
+<td style="text-align: right;">8.23</td>
+<td style="text-align: right;">9.65</td>
+<td style="text-align: right;">-20.47</td>
+<td style="text-align: right;">1.42</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">63.99%</td>
+<td style="text-align: right;">23.98%</td>
+<td style="text-align: right;">-2.84</td>
+<td style="text-align: right;">14.42</td>
+<td style="text-align: right;">15.93</td>
+<td style="text-align: right;">-17.27</td>
+<td style="text-align: right;">1.50</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">63.51%</td>
+<td style="text-align: right;">24.99%</td>
+<td style="text-align: right;">-5.70</td>
+<td style="text-align: right;">4.67</td>
+<td style="text-align: right;">2.51</td>
+<td style="text-align: right;">-10.37</td>
+<td style="text-align: right;">-2.17</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">63.80%</td>
+<td style="text-align: right;">24.39%</td>
+<td style="text-align: right;">-2.54</td>
+<td style="text-align: right;">5.21</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">-7.75</td>
+<td style="text-align: right;">-4.84</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>1.1 GHz · 91140 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">63.37%</td>
+<td style="text-align: right;">26.39%</td>
+<td style="text-align: right;">-1.52</td>
+<td style="text-align: right;">8.15</td>
+<td style="text-align: right;">10.89</td>
+<td style="text-align: right;">-9.67</td>
+<td style="text-align: right;">2.74</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">62.96%</td>
+<td style="text-align: right;">25.02%</td>
+<td style="text-align: right;">-7.15</td>
+<td style="text-align: right;">13.56</td>
+<td style="text-align: right;">15.25</td>
+<td style="text-align: right;">-20.71</td>
+<td style="text-align: right;">1.68</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">63.79%</td>
+<td style="text-align: right;">25.19%</td>
+<td style="text-align: right;">-16.11</td>
+<td style="text-align: right;">15.05</td>
+<td style="text-align: right;">16.56</td>
+<td style="text-align: right;">-31.16</td>
+<td style="text-align: right;">1.51</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">64.60%</td>
+<td style="text-align: right;">25.17%</td>
+<td style="text-align: right;">-16.21</td>
+<td style="text-align: right;">16.83</td>
+<td style="text-align: right;">18.11</td>
+<td style="text-align: right;">-33.04</td>
+<td style="text-align: right;">1.28</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">65.35%</td>
+<td style="text-align: right;">25.21%</td>
+<td style="text-align: right;">-12.83</td>
+<td style="text-align: right;">10.79</td>
+<td style="text-align: right;">13.66</td>
+<td style="text-align: right;">-23.62</td>
+<td style="text-align: right;">2.87</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">65.50%</td>
+<td style="text-align: right;">24.15%</td>
+<td style="text-align: right;">-10.82</td>
+<td style="text-align: right;">9.47</td>
+<td style="text-align: right;">12.11</td>
+<td style="text-align: right;">-20.29</td>
+<td style="text-align: right;">2.64</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">64.91%</td>
+<td style="text-align: right;">23.49%</td>
+<td style="text-align: right;">-10.92</td>
+<td style="text-align: right;">18.44</td>
+<td style="text-align: right;">19.20</td>
+<td style="text-align: right;">-29.36</td>
+<td style="text-align: right;">0.76</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">64.38%</td>
+<td style="text-align: right;">23.46%</td>
+<td style="text-align: right;">-6.08</td>
+<td style="text-align: right;">15.16</td>
+<td style="text-align: right;">17.35</td>
+<td style="text-align: right;">-21.25</td>
+<td style="text-align: right;">2.19</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">64.18%</td>
+<td style="text-align: right;">23.55%</td>
+<td style="text-align: right;">-4.21</td>
+<td style="text-align: right;">11.31</td>
+<td style="text-align: right;">11.96</td>
+<td style="text-align: right;">-15.52</td>
+<td style="text-align: right;">0.65</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">64.28%</td>
+<td style="text-align: right;">23.31%</td>
+<td style="text-align: right;">10.24</td>
+<td style="text-align: right;">25.14</td>
+<td style="text-align: right;">26.12</td>
+<td style="text-align: right;">-14.89</td>
+<td style="text-align: right;">0.99</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">63.93%</td>
+<td style="text-align: right;">22.26%</td>
+<td style="text-align: right;">-2.02</td>
+<td style="text-align: right;">11.53</td>
+<td style="text-align: right;">12.41</td>
+<td style="text-align: right;">-13.55</td>
+<td style="text-align: right;">0.88</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">64.12%</td>
+<td style="text-align: right;">23.18%</td>
+<td style="text-align: right;">-6.42</td>
+<td style="text-align: right;">12.57</td>
+<td style="text-align: right;">14.46</td>
+<td style="text-align: right;">-18.99</td>
+<td style="text-align: right;">1.89</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">64.31%</td>
+<td style="text-align: right;">22.52%</td>
+<td style="text-align: right;">-11.90</td>
+<td style="text-align: right;">17.84</td>
+<td style="text-align: right;">18.53</td>
+<td style="text-align: right;">-29.74</td>
+<td style="text-align: right;">0.69</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">65.62%</td>
+<td style="text-align: right;">24.22%</td>
+<td style="text-align: right;">-12.46</td>
+<td style="text-align: right;">7.24</td>
+<td style="text-align: right;">10.90</td>
+<td style="text-align: right;">-19.69</td>
+<td style="text-align: right;">3.66</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">65.67%</td>
+<td style="text-align: right;">24.84%</td>
+<td style="text-align: right;">-13.79</td>
+<td style="text-align: right;">5.85</td>
+<td style="text-align: right;">9.67</td>
+<td style="text-align: right;">-19.64</td>
+<td style="text-align: right;">3.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">64.86%</td>
+<td style="text-align: right;">25.82%</td>
+<td style="text-align: right;">-7.01</td>
+<td style="text-align: right;">13.14</td>
+<td style="text-align: right;">11.89</td>
+<td style="text-align: right;">-20.14</td>
+<td style="text-align: right;">-1.25</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">63.01%</td>
+<td style="text-align: right;">24.82%</td>
+<td style="text-align: right;">-13.99</td>
+<td style="text-align: right;">11.42</td>
+<td style="text-align: right;">12.48</td>
+<td style="text-align: right;">-25.41</td>
+<td style="text-align: right;">1.06</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">62.64%</td>
+<td style="text-align: right;">24.48%</td>
+<td style="text-align: right;">-7.63</td>
+<td style="text-align: right;">12.54</td>
+<td style="text-align: right;">15.23</td>
+<td style="text-align: right;">-20.18</td>
+<td style="text-align: right;">2.68</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">63.32%</td>
+<td style="text-align: right;">26.70%</td>
+<td style="text-align: right;">-0.38</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">7.34</td>
+<td style="text-align: right;">-1.56</td>
+<td style="text-align: right;">6.17</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>1.2 GHz · 107146 个面元 · 19 个方向</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">φ</th>
+<th style="text-align: right;">PO 电流误差</th>
+<th style="text-align: right;">预测电流误差</th>
+<th style="text-align: right;">PO RCS (dBsm)</th>
+<th style="text-align: right;">MoM RCS (dBsm)</th>
+<th style="text-align: right;">预测 RCS (dBsm)</th>
+<th style="text-align: right;">PO 偏差 (dB)</th>
+<th style="text-align: right;">预测偏差 (dB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0°</td>
+<td style="text-align: right;">61.96%</td>
+<td style="text-align: right;">26.69%</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">8.22</td>
+<td style="text-align: right;">12.09</td>
+<td style="text-align: right;">-7.41</td>
+<td style="text-align: right;">3.86</td>
+</tr>
+<tr>
+<td style="text-align: right;">10°</td>
+<td style="text-align: right;">61.69%</td>
+<td style="text-align: right;">25.56%</td>
+<td style="text-align: right;">-2.86</td>
+<td style="text-align: right;">15.09</td>
+<td style="text-align: right;">16.27</td>
+<td style="text-align: right;">-17.95</td>
+<td style="text-align: right;">1.18</td>
+</tr>
+<tr>
+<td style="text-align: right;">20°</td>
+<td style="text-align: right;">62.24%</td>
+<td style="text-align: right;">25.67%</td>
+<td style="text-align: right;">-10.98</td>
+<td style="text-align: right;">10.15</td>
+<td style="text-align: right;">9.99</td>
+<td style="text-align: right;">-21.13</td>
+<td style="text-align: right;">-0.16</td>
+</tr>
+<tr>
+<td style="text-align: right;">30°</td>
+<td style="text-align: right;">63.80%</td>
+<td style="text-align: right;">25.28%</td>
+<td style="text-align: right;">-6.09</td>
+<td style="text-align: right;">14.65</td>
+<td style="text-align: right;">15.73</td>
+<td style="text-align: right;">-20.74</td>
+<td style="text-align: right;">1.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">40°</td>
+<td style="text-align: right;">64.87%</td>
+<td style="text-align: right;">25.71%</td>
+<td style="text-align: right;">-1.12</td>
+<td style="text-align: right;">13.44</td>
+<td style="text-align: right;">14.59</td>
+<td style="text-align: right;">-14.57</td>
+<td style="text-align: right;">1.15</td>
+</tr>
+<tr>
+<td style="text-align: right;">50°</td>
+<td style="text-align: right;">64.36%</td>
+<td style="text-align: right;">23.68%</td>
+<td style="text-align: right;">-6.34</td>
+<td style="text-align: right;">9.04</td>
+<td style="text-align: right;">11.51</td>
+<td style="text-align: right;">-15.37</td>
+<td style="text-align: right;">2.48</td>
+</tr>
+<tr>
+<td style="text-align: right;">60°</td>
+<td style="text-align: right;">63.80%</td>
+<td style="text-align: right;">24.30%</td>
+<td style="text-align: right;">-10.24</td>
+<td style="text-align: right;">1.46</td>
+<td style="text-align: right;">3.85</td>
+<td style="text-align: right;">-11.70</td>
+<td style="text-align: right;">2.39</td>
+</tr>
+<tr>
+<td style="text-align: right;">70°</td>
+<td style="text-align: right;">63.40%</td>
+<td style="text-align: right;">23.91%</td>
+<td style="text-align: right;">-2.46</td>
+<td style="text-align: right;">17.30</td>
+<td style="text-align: right;">18.66</td>
+<td style="text-align: right;">-19.76</td>
+<td style="text-align: right;">1.36</td>
+</tr>
+<tr>
+<td style="text-align: right;">80°</td>
+<td style="text-align: right;">63.11%</td>
+<td style="text-align: right;">22.43%</td>
+<td style="text-align: right;">-9.41</td>
+<td style="text-align: right;">3.55</td>
+<td style="text-align: right;">2.90</td>
+<td style="text-align: right;">-12.95</td>
+<td style="text-align: right;">-0.64</td>
+</tr>
+<tr>
+<td style="text-align: right;">90°</td>
+<td style="text-align: right;">63.28%</td>
+<td style="text-align: right;">23.59%</td>
+<td style="text-align: right;">15.49</td>
+<td style="text-align: right;">26.14</td>
+<td style="text-align: right;">26.69</td>
+<td style="text-align: right;">-10.64</td>
+<td style="text-align: right;">0.55</td>
+</tr>
+<tr>
+<td style="text-align: right;">100°</td>
+<td style="text-align: right;">63.12%</td>
+<td style="text-align: right;">23.23%</td>
+<td style="text-align: right;">-5.49</td>
+<td style="text-align: right;">5.94</td>
+<td style="text-align: right;">6.20</td>
+<td style="text-align: right;">-11.43</td>
+<td style="text-align: right;">0.26</td>
+</tr>
+<tr>
+<td style="text-align: right;">110°</td>
+<td style="text-align: right;">63.38%</td>
+<td style="text-align: right;">24.21%</td>
+<td style="text-align: right;">-6.93</td>
+<td style="text-align: right;">14.32</td>
+<td style="text-align: right;">15.64</td>
+<td style="text-align: right;">-21.25</td>
+<td style="text-align: right;">1.32</td>
+</tr>
+<tr>
+<td style="text-align: right;">120°</td>
+<td style="text-align: right;">63.39%</td>
+<td style="text-align: right;">25.04%</td>
+<td style="text-align: right;">-13.65</td>
+<td style="text-align: right;">6.16</td>
+<td style="text-align: right;">9.59</td>
+<td style="text-align: right;">-19.82</td>
+<td style="text-align: right;">3.43</td>
+</tr>
+<tr>
+<td style="text-align: right;">130°</td>
+<td style="text-align: right;">64.69%</td>
+<td style="text-align: right;">25.44%</td>
+<td style="text-align: right;">-2.54</td>
+<td style="text-align: right;">8.66</td>
+<td style="text-align: right;">8.21</td>
+<td style="text-align: right;">-11.19</td>
+<td style="text-align: right;">-0.45</td>
+</tr>
+<tr>
+<td style="text-align: right;">140°</td>
+<td style="text-align: right;">65.03%</td>
+<td style="text-align: right;">25.46%</td>
+<td style="text-align: right;">-9.19</td>
+<td style="text-align: right;">19.93</td>
+<td style="text-align: right;">20.13</td>
+<td style="text-align: right;">-29.12</td>
+<td style="text-align: right;">0.20</td>
+</tr>
+<tr>
+<td style="text-align: right;">150°</td>
+<td style="text-align: right;">63.98%</td>
+<td style="text-align: right;">25.07%</td>
+<td style="text-align: right;">-7.18</td>
+<td style="text-align: right;">15.53</td>
+<td style="text-align: right;">16.42</td>
+<td style="text-align: right;">-22.71</td>
+<td style="text-align: right;">0.89</td>
+</tr>
+<tr>
+<td style="text-align: right;">160°</td>
+<td style="text-align: right;">62.89%</td>
+<td style="text-align: right;">26.37%</td>
+<td style="text-align: right;">-18.51</td>
+<td style="text-align: right;">11.27</td>
+<td style="text-align: right;">12.18</td>
+<td style="text-align: right;">-29.78</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td style="text-align: right;">170°</td>
+<td style="text-align: right;">61.80%</td>
+<td style="text-align: right;">25.72%</td>
+<td style="text-align: right;">-5.28</td>
+<td style="text-align: right;">8.80</td>
+<td style="text-align: right;">10.07</td>
+<td style="text-align: right;">-14.08</td>
+<td style="text-align: right;">1.27</td>
+</tr>
+<tr>
+<td style="text-align: right;">180°</td>
+<td style="text-align: right;">61.96%</td>
+<td style="text-align: right;">25.45%</td>
+<td style="text-align: right;">0.42</td>
+<td style="text-align: right;">10.94</td>
+<td style="text-align: right;">10.63</td>
+<td style="text-align: right;">-10.52</td>
+<td style="text-align: right;">-0.31</td>
+</tr>
+</tbody>
+</table></div>
 </details></main></div></body>
 </html>
