@@ -32,11 +32,13 @@ function colorScale(data){
  scaleData=data;peak=0;
  for(const val of data)if(val>peak)peak=val;
  $('limitJ').max=peak;
- setLimit(peak)
+ applyP99()
 }
 $('limitJ').oninput=e=>{setLimit(+e.target.value);request()};
 $('maxJ').onclick=()=>{setLimit(+$('limitJ').max);request()};
-$('p99J').onclick=()=>{
+$('p99J').onclick=applyP99;
+function applyP99(){
+ if(!scaleData)return;
  const sorted=scaleData.slice().sort(),p=(sorted.length-1)*.99,i=Math.floor(p);
  setLimit(Math.max(1,Math.round(sorted[i]+(p-i)*(sorted[i+1]-sorted[i]))));request()
 };
@@ -56,6 +58,7 @@ function receiveFields(key,encoded){
 }
 function loadFields(){
  const key=mode+'_'+sel;
+ if(fieldKey!==key)scaleData=null;
  fieldKey=key;
  if(layer<0)return;
  if(fieldCache.has(key))return;
