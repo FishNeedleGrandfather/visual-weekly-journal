@@ -80,7 +80,10 @@
 <body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/29</h1>
 <h2>1. 旋转等变性问题</h2>
 <p>只旋转目标时，入射方向和极化相对目标发生变化。要检验网络能否随目标一起旋转，需要让几何、入射方向和极化同步旋转，再把预测电流转回原坐标系比较。</p>
-<p>选取 SLICY 在 1 GHz 下的 7 个方向，θ = 45°，φ 从 0° 到 180°，步长 30°。绕 (1, 0, 1) 方向旋转 90° 后，根据新的球坐标基和旋转后的电场反求极化角 α。例如 φ = 0° 时，入射方向不变，α 变为 −90°。将已有复电流同步旋转，并用 FEKO 重新仿真核对。</p>
+<p>选取 SLICY 在 1 GHz 下的 7 个方向，θ = 45°，φ 从 0° 到 180°，步长 30°。绕 (1, 0, 1) 方向旋转 90° 后，根据新的球坐标基和旋转后的电场反求极化角 α。将已有复电流同步旋转，并用 FEKO 重新仿真核对。</p>
+<p>以 θ = 45°、φ = 0° 为例，蓝色传播方向 k̂ 与旋转轴共线，旋转时保持不变。橙色电场方向 Ê 随目标旋转 90°，极化角 α 从 0° 变为 −90°。</p>
+<p><a href="assets/weekly_journal/dec29/slicy_rotation_fields.png"><img alt="SLICY 旋转前后的传播方向和电场方向" src="assets/weekly_journal/dec29/slicy_rotation_fields.png"/></a></p>
+<p>两幅图以相同视角展示原始网格和实际旋转网格。图中箭头的投影夹角与三维空间夹角可能不同。点击图片可查看高清原图。</p>
 <p>V8SpIn 的平均电流相对 L2 误差由 <strong>24.53% 升至 63.73%</strong>。以下角度单位为度，电流误差以各方向的 MoM 复电流为参考。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -10291,13 +10294,11 @@
 <h2>3. 局部误差与 MSE</h2>
 <p>按面元真实电流修正量的幅度分组。横轴为真实修正幅度，绿色表示各组面元与入射方向组合的占比，橙色和紫色分别表示真实与预测修正幅度，蓝色表示修正后的剩余误差。</p>
 <p><img alt="局部修正幅度、剩余误差与分布" src="assets/weekly_journal/dec29/local_error_curves_heatmap.png"/></p>
-<p>把三分量复电流修正量的实部和虚部排成六维实向量。设真实向量和预测向量的模分别为 A、B，夹角为 γ。单面元六个分量的均方误差可分解为</p>
-<p><strong>6 × MSE = (A − B)² + 2AB(1 − cos γ)</strong></p>
-<p>第一项是幅度误差，第二项反映方向和相位差异。在原姿态 SLICY 的 4–6 mA/m 组中，第二项占剩余平方误差的 <strong>70.94%</strong>。</p>
-<p>固定预测方向，对 B ≥ 0 求最小值，得到 <strong>B = max(0, A cos γ)</strong>。一个待检验的解释是，方向或相位有偏差时，降低预测幅度可能减少 MSE，使模型倾向于低估修正幅度。</p>
-<h2>4. V10 初探</h2>
+<p>将复电流修正量的实部和虚部合成六维向量后，可以把预测误差分为幅度偏差和方向、相位偏差。对原姿态 SLICY 中真实修正幅度为 4–6 mA/m 的面元，方向和相位偏差占剩余平方误差的 <strong>70.94%</strong>。</p>
+<p>当预测方向或相位有偏差时，减小预测幅度可能降低 MSE。这是模型低估修正幅度的一种可能解释。</p>
+<h2>4. V10 初探（失败）</h2>
 <p>移除 MG 内的 BiasTransformer，保留从粗层到细层的注意力。MG 的 G1、G2 和后处理的 G1 均采用全连接 CoupleExchange，排除自身，并按源面元或源簇面积加权。</p>
-<p>通过重排线性运算和分块计算降低中间张量的显存占用。当前仍需缓存随节点数平方增长的成对信息。下表比较同一 Initial 划分下第 100 轮的修正量 MSE。此时 V10 的三项误差均高于 V9，训练仍处于初期。</p>
+<p>通过重排线性运算和分块计算降低中间张量的显存占用。当前仍需缓存随节点数平方增长的成对信息。下表比较同一 Initial 划分下第 100 轮的修正量 MSE。第 100 轮时，V10 的训练、验证和 SLICY 误差均高于 V9，本次全连接 CoupleExchange 配置未达到预期。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
