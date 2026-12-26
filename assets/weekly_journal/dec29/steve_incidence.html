@@ -5,9 +5,10 @@ nav,#angles{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10
 #angles button{padding:5px 2px;min-width:44px}#angles span,nav b{width:14px;font-size:16px;font-weight:bold;margin:0} @media(max-width:780px){#angles{display:grid;grid-template-columns:14px repeat(6,minmax(0,1fr));gap:4px}#angles span{grid-row:span 2}#angles button{min-width:0;max-width:none}}
 #layers{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:10px}#layers button{flex:1;max-width:85px;padding:5px 2px}
  #layers button.on{color:white;background:#184669;border-color:#184669}#layers b{margin-right:7px}#fields{margin-top:10px;color:#274c68}#readout{font-size:13px;font-variant-numeric:tabular-nums;margin-top:6px}#ramp{height:10px;border-radius:3px}#ticks{display:flex;justify-content:space-between;font-size:12px}.legendJ[hidden]{display:none}.legendJ{display:grid;grid-template-columns:1fr auto;align-items:start;gap:15px}.legendJ>span{font-size:13px}#scene{min-width:0}canvas{height:clamp(410px,45vw,540px)}@media(max-width:780px){canvas{height:clamp(320px,90vw,410px)}#layers b{width:100%}#layers button{max-width:none}.legendJ{gap:8px}}
- </style>
+ #ticks{font-size:clamp(9px,1.45vw,12px);font-variant-numeric:tabular-nums} @media(max-width:470px){#ticks span:nth-child(even){display:none}} </style>
 <main><header><h1>Steve · 剑盾版</h1><div id="legend"><b class="blue">⟶ <i style="font-family:Cambria Math">k&#770;</i> 传播方向</b><b class="orange">⟶ Ê 电场方向</b></div></header>
-<nav aria-label="俯仰角"><b>θ</b><button id="top">45°</button><button id="bottom">135°</button></nav><div id="angles"><span>φ</span></div><div id="layers" role="group" aria-label="电流显示"><b>表面电流密度 |J|</b><button>无电流</button><button>PO</button><button>预测</button><button>MoM</button></div><article><div id="scene"><section><canvas id="cv" aria-label="Steve 网格与入射场，拖动改变观察视角"></canvas><div class="bar"><span>拖动旋转 · 滚轮缩放</span><span><button id="reset">视角复位</button></span></div></section><div id="fields" hidden><div class="legendJ" id="legendJ"><div><div id="ramp"></div><div id="ticks"></div></div><span>mA/m</span></div>
+<nav aria-label="俯仰角"><b>θ</b><button id="top">45°</button><button id="bottom">135°</button></nav><div id="angles"><span>φ</span></div><div id="layers" role="group" aria-label="电流显示"><b>t = 0 · |Re J|</b><button>无电流</button><button>PO</button><button>预测</button><button>MoM</button></div><article><div id="scene"><section><canvas id="cv" aria-label="Steve 网格与入射场，拖动改变观察视角"></canvas><div class="bar"><span>拖动旋转 · 滚轮缩放</span><span><button id="reset">视角复位</button></span></div></section><div id="fields" hidden><div class="legendJ" id="legendJ"><div><div id="ramp"></div><div id="ticks"></div></div><span>A/m</span></div>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px"><label for="limitJ">色标上限</label><input type="range" id="limitJ" min="1" step="1" style="flex:1;min-width:90px;width:110px"><button id="p99J" title="三组面元合并后的第 99 百分位">P99</button><button id="maxJ">共同最大值</button></div>
 <div id="readout" aria-live="polite"></div></div></div>
 <aside aria-live="polite"><h2>入射角与极化角</h2><table><thead><tr><th>θ</th><th>φ</th><th>α</th></tr></thead><tbody id="actual"></tbody></table><div id="info"></div>
 <h2>该方向的误差 · V9SpIn 第 13 轮</h2>
@@ -31,7 +32,18 @@ function colorScale(data){
  if(!data||data===scaleData)return;
  scaleData=data;peak=0;
  for(const val of data)if(val>peak)peak=val;
- $('ticks').innerHTML=Array.from({length:5},(_,i)=>'<span>'+(i===0?'0':(peak*i/4000).toFixed(3))+'</span>').join('');
+ $('limitJ').max=peak;
+ setLimit(peak)
+}
+$('limitJ').oninput=e=>{setLimit(+e.target.value);request()};
+$('maxJ').onclick=()=>{setLimit(+$('limitJ').max);request()};
+$('p99J').onclick=()=>{
+ const sorted=scaleData.slice().sort(),p=(sorted.length-1)*.99,i=Math.floor(p);
+ setLimit(Math.max(1,Math.round(sorted[i]+(p-i)*(sorted[i+1]-sorted[i]))));request()
+};
+function setLimit(value){
+ peak=value;$('limitJ').value=peak;
+ $('ticks').innerHTML=Array.from({length:5},(_,i)=>'<span>'+(i===0?'0':(peak*i/4e6).toFixed(6))+'</span>').join('');
  const rgb=ramp.map(c=>[1,3,5].map(j=>parseInt(c.slice(j,j+2),16)));palette=new Uint32Array(65536);
  for(let i=0;i<palette.length;i++){let u=Math.min(i/Math.max(1,peak),1)*(rgb.length-1),j=Math.min(rgb.length-2,Math.floor(u)),t=u-j,col=0xff000000;
  for(let k=0;k<3;k++)col|=Math.round(rgb[j][k]*(1-t)+rgb[j+1][k]*t)<<(8*k);palette[i]=col}
@@ -50,7 +62,7 @@ function loadFields(){
  if(fieldCache.has(key))return;
  if(pending.has(key))return;
  pending.add(key);const el=document.createElement('script');
- el.src='steve_fields/'+key+'.js';
+ el.src='steve_fields/'+key+'.js?real=1';
  el.onload=()=>el.remove();
  el.onerror=()=>{el.remove();pending.delete(key);if(fieldKey===key)$('readout').textContent='未能读取电流数据，请重新选角加载。'};
  document.head.appendChild(el)
@@ -67,8 +79,8 @@ const layers=[...$('layers').querySelectorAll('button')];
   if(layer<0)return;
   const data=fieldCache.get(fieldKey);
   $('readout').textContent=!data?(pending.has(fieldKey)?'正在载入电流…':'载入失败，请重新选择。'):
-    picked<0?'色标上限取当前方向下 PO、预测、MoM 三者的最大值。点击面元查看 |J|。':
-    '面元 '+(picked+1)+' · '+layers[layer+1].textContent+'  '+(data[layer*faces.length/3+picked]/1000).toFixed(3)+' mA/m';
+    picked<0?'点击面元查看 |Re J|。相对误差按完整复电流计算。':
+    '面元 '+(picked+1)+' · '+layers[layer+1].textContent+'  '+(data[layer*faces.length/3+picked]/1e6).toFixed(6)+' A/m';
  }
  const choices=waves.map((w,i)=>{const b=document.createElement('button');b.textContent=(i*30)+'°';b.onclick=()=>select(i);$('angles').appendChild(b);return b});
 function mark(b,active){b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
