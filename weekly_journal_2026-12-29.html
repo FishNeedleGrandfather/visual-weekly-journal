@@ -82,8 +82,13 @@
 <p>只旋转目标时，入射方向和极化相对目标发生变化。要检验网络能否随目标一起旋转，需要让几何、入射方向和极化同步旋转，再把预测电流转回原坐标系比较。</p>
 <p>选取 SLICY 在 1 GHz 下的 7 个方向，θ = 45°，φ 从 0° 到 180°，步长 30°。绕 (1, 0, 1) 方向旋转 90° 后，根据新的球坐标基和旋转后的电场反求极化角 α。将已有复电流同步旋转，并用 FEKO 重新仿真核对。</p>
 <p>以 θ = 45°、φ = 0° 为例，蓝色传播方向 k̂ 与旋转轴共线，旋转时保持不变。橙色电场方向 Ê 随目标旋转 90°，极化角 α 从 0° 变为 −90°。</p>
-<p><a href="assets/weekly_journal/dec29/slicy_rotation_fields.png"><img alt="SLICY 旋转前后的传播方向和电场方向" src="assets/weekly_journal/dec29/slicy_rotation_fields.png"/></a></p>
-<p>两幅图以相同视角展示原始网格和实际旋转网格。图中箭头的投影夹角与三维空间夹角可能不同。点击图片可查看高清原图。</p>
+<style>
+.roll-view { container-type:inline-size; }
+.roll-view iframe { display:block;width:100%;height:600px;border:0; }
+@container (max-width:780px) { .roll-view iframe { height:930px; } }
+</style>
+<div class="roll-view"><iframe src="assets/weekly_journal/dec29/slicy_roll_interactive.html" title="旋转后的 SLICY 与七组入射场"></iframe></div>
+<p><a href="assets/weekly_journal/dec29/slicy_roll_interactive.html" rel="noopener" target="_blank">在新标签页打开交互图</a></p>
 <p>V8SpIn 的平均电流相对 L2 误差由 <strong>24.53% 升至 63.73%</strong>。以下角度单位为度，电流误差以各方向的 MoM 复电流为参考。</p>
 <div class="table-scroll"><table>
 <thead>
