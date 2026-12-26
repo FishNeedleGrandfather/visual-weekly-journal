@@ -8913,7 +8913,21 @@
 .rotation-compare iframe {display:block;width:100%;height:650px;border:0}
 @container (max-width:780px) {.rotation-compare iframe {height:1050px}}
 </style>
-<div class="rotation-compare"><iframe loading="lazy" src="assets/weekly_journal/dec29/slicy_rotation_compare.html" title="SLICY 同步旋转与仅旋转目标的七方向对照"></iframe></div>
+<script>
+function fitCurrentViewer(frame) {
+  const main = frame.contentDocument?.querySelector("main");
+  if (!main) return;
+  frame.sizeObserver?.disconnect();
+  const resize = () => {
+    const height = Math.ceil(main.getBoundingClientRect().height) + 2;
+    if (height > 2) frame.style.height = height + "px";
+  };
+  frame.sizeObserver = new ResizeObserver(resize);
+  frame.sizeObserver.observe(main);
+  resize();
+}
+</script>
+<div class="rotation-compare"><iframe loading="lazy" onload="fitCurrentViewer(this)" src="assets/weekly_journal/dec29/slicy_rotation_compare.html" title="SLICY 同步旋转与仅旋转目标的七方向对照"></iframe></div>
 <p><a href="assets/weekly_journal/dec29/slicy_rotation_compare.html" rel="noopener" target="_blank">在新标签页打开旋转对照图</a></p>
 <p>电流误差按方向等权平均，相对 PO 降幅按平均误差之比计算。单站 RCS 由面元中心复电流积分估算，MAE 为相对 MoM 的绝对偏差均值。</p>
 <div class="table-scroll"><table>
@@ -9263,7 +9277,7 @@
 </tbody>
 </table></div>
 <p>OnlyBody 有 19 个方向的电流误差相对 PO 至少降低 50%。Runtu 和 Boat 也已测试，效果不理想。</p>
-<div class="rotation-compare"><iframe loading="lazy" src="assets/weekly_journal/dec29/steve_incidence.html" title="Steve 剑盾版的 24 个入射方向"></iframe></div>
+<div class="rotation-compare"><iframe loading="lazy" onload="fitCurrentViewer(this)" src="assets/weekly_journal/dec29/steve_incidence.html" title="Steve 剑盾版的 24 个入射方向"></iframe></div>
 <p><a href="assets/weekly_journal/dec29/steve_incidence.html" rel="noopener" target="_blank">在新标签页打开 Steve 剑盾版交互图</a></p>
 <details>
 <summary>Steve · 逐方向电流误差与单站 RCS</summary>

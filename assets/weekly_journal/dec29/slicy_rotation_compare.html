@@ -2,13 +2,15 @@
 <style>
 *{box-sizing:border-box}body{overflow-x:hidden;margin:0;color:#183952;background:#fff;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1340px;margin:auto;padding:14px}header,.bar,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px}h1{font-size:19px;margin:0}button{font:inherit;cursor:pointer;border:1px solid #cbdbe6;color:#183952;border-radius:7px;padding:5px 11px;background:white}button:hover,button.on{background:#e0effc;color:#005da5;border-color:#91bde2}article{margin-top:12px;display:grid;grid-template-columns:1fr 328px;gap:14px}section{position:relative;min-width:0;background:radial-gradient(ellipse at 50% 60%,#fff,#f2f7fc);border-radius:13px;overflow:hidden}canvas{width:100%;height:480px;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.bar{position:absolute;bottom:10px;left:10px;right:10px;font-size:13px;color:#435e75}.bar button{padding:3px 9px}.blue{color:#0069b7}.orange{color:#c95000}aside{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:7px 9px;border-bottom:1px solid #e4edf4}th{color:#486680;background:#f1f6fa}td:first-child,th:first-child{text-align:center}td button{border:none;padding:1px 0;color:#fff;background:#21476b;width:24px;border-radius:20px;font-weight:bold}tr.pick td button{background:#0071bf}tbody tr{cursor:pointer}tbody tr:hover,tr.pick{background:#e3f1ff}#info{padding:12px;margin-top:12px;background:#f5f9fc;border-radius:9px;min-height:100px;font-size:13px}footer{margin-top:10px;color:#49647a;font-size:13px}b{font-weight:600}#legend{display:flex;gap:16px}#info div{font-family:Consolas,monospace;margin-top:6px} @media(max-width:780px){main{padding:9px}article{grid-template-columns:1fr;gap:8px}canvas{height:clamp(325px,89vw,445px)}th,td{padding:4px 9px}h1{font-size:17px}.bar{font-size:11px}#info{min-height:0;margin-top:6px}footer{font-size:12px}}
 nav,#angles{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}nav button.on,#angles button.on{background:#184669;color:#fff;border-color:#184669}#angles button{padding:4px 10px}nav button{font-weight:600}#angles span{margin-right:5px}aside h2{font-size:15px;margin:0 0 6px}aside table td:first-child,aside table th:first-child{text-align:left}aside tbody tr{cursor:default}aside tbody tr:hover{background:none}aside table{margin-bottom:12px}aside td,aside th{padding:7px 4px}#info{margin:0 0 14px;min-height:0}#info div{white-space:nowrap}#values td:last-child{font-weight:bold;color:#0069b7}#note{font-size:13px;color:#47657c;margin-top:8px}canvas{height:426px}#angles button{flex:1;max-width:66px} @media(max-width:780px){canvas{height:clamp(310px,90vw,400px)}nav button{padding:5px 7px;font-size:13px}#angles span{width:100%}#angles button{padding:5px 0;font-size:13px}aside th,aside td{padding:4px}#info{margin:0 0 8px;padding:8px}aside table{margin-bottom:8px}}
-</style>
+#fields{margin:14px 0 5px;padding-top:11px;border-top:1px solid #dce7f0}#fields h1{font-size:17px}#fields small,#fieldAngle,.jnote{color:#516b7f;font-size:13px;font-weight:400}#plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#plots figure{margin:0;border-radius:10px;background:#f2f6fa;overflow:hidden}#plots canvas{height:clamp(216px,25vw,325px)}#plots figcaption{text-align:center;font-weight:bold;padding-top:7px;font-size:15px}#readout{text-align:center;margin:6px 0;font-variant-numeric:tabular-nums;min-height:22px;color:#1a405d}#ramp{height:11px;border-radius:3px}#ticks{display:flex;justify-content:space-between;font-size:12px;color:#344e68}#fields select{background:white;color:#163854;border:1px solid #cbdbe6;padding:3px;border-radius:5px}.legendJ{display:grid;grid-template-columns:1fr auto;align-items:start;gap:16px;margin:10px 0 6px}.legendJ label{font-size:13px}.jnote{text-align:center}@media(max-width:600px){#plots{gap:3px}#plots canvas{height:45vw}#plots figcaption{font-size:12px}#readout,.jnote{font-size:12px}.legendJ{gap:7px}}</style>
 <main><header><h1>SLICY · 旋转对照</h1><div id="legend"><b class="blue">⟶ <i style="font-family:Cambria Math">k&#770;</i> 传播方向</b><b class="orange">⟶ Ê 电场方向</b></div></header>
 <nav aria-label="旋转方式"><button id="rot">目标与入射场同步旋转</button><button id="roll0">仅旋转目标</button></nav><div id="angles"><span>原始入射角 θ₁ = 45°，φ₁</span></div><article><section><canvas id="cv" aria-label="旋转后的 SLICY 网格与七组入射场，拖动改变观察视角"></canvas><div class="bar"><span>拖动旋转 · 滚轮缩放</span><span><button id="reset">视角复位</button></span></div></section>
 <aside aria-live="polite"><h2>实际入射角与极化角</h2><table><thead><tr><th>θ</th><th>φ</th><th>α</th></tr></thead><tbody id="actual"></tbody></table><div id="info"></div>
 <h2>该方向的误差 · V9SpIn 第 13 轮</h2>
 <table><thead><tr><th>指标</th><th>PO</th><th>V9</th></tr></thead><tbody id="values"></tbody></table>
-<div id="gain"></div><div id="note"></div></aside></article>
+<div id="gain"></div><div id="note"></div></aside></article><div id="fields"><header><h1>表面电流密度 |J| <small>mA/m</small></h1><span id="fieldAngle"></span></header>
+<div class="legendJ"><div><div id="ramp"></div><div id="ticks"></div></div><label>色标上限 <select id="cap"><option value="6">6</option><option selected value="10">10</option><option value="30">30</option></select></label></div>
+<div id="plots"></div><div id="readout" aria-live="polite"></div><div class="jnote">拖动任一图同步旋转，滚轮缩放。点击面元查看三组数值，超出色标上限的区域用最高色显示。</div></div>
 <footer>目标均绕 (1, 0, 1) 旋转 90°。切换方式时保留原始入射角和观察视角。两箭头在三维空间中正交。</footer></main>
 <script>
 const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d'),rad=Math.PI/180,blue='#0069b7',orange='#e45e0a';
@@ -19,10 +21,73 @@ for(let i=0;i<faces.length;i+=3){const n=cross(sub(faces[i+1],faces[i]),sub(face
 let az,el,zoom,sel=-1,hits=[],drag=null,frame=0;
 const fmt=x=>(Math.abs(x)<.005?0:x).toFixed(2)+'°';
 let mode='rot',waves=sets.rot;
+const fieldCache=new Map(),pending=new Set(),jcanvas=[],ramp=['#16245e','#185fc0','#0eb2ce','#5ed3a4','#f6df55','#ef772a','#af1239'];
+let fieldKey='',picked=-1,fieldMap=null,fieldZoom=1,palette;
+$('ramp').style.background='linear-gradient(to right,'+ramp.join(',')+')';
+function colorScale(){
+ const cap=+$('cap').value; $('ticks').innerHTML=Array.from({length:6},(_,i)=>'<span>'+Number((i*cap/5).toFixed(1))+'</span>').join('');
+ const rgb=ramp.map(c=>[1,3,5].map(j=>parseInt(c.slice(j,j+2),16)));palette=new Uint32Array(65536);
+ for(let i=0;i<palette.length;i++){let u=Math.min(i/(cap*1000),1)*(rgb.length-1),j=Math.min(rgb.length-2,Math.floor(u)),t=u-j,col=0xff000000;
+ for(let k=0;k<3;k++)col|=Math.round(rgb[j][k]*(1-t)+rgb[j+1][k]*t)<<(8*k);palette[i]=col}
+ request()
+}
+$('cap').onchange=colorScale;colorScale();
+function receiveFields(key,encoded){
+ const data=new Uint16Array(bytes(encoded));if(data.length!==faces.length)throw Error('mesh mismatch');
+ fieldCache.set(key,data);pending.delete(key);
+ if(key===fieldKey)request()
+}
+function loadFields(){
+ const key=mode+'_'+sel;
+ fieldKey=key;
+ $('fieldAngle').textContent=$(''+mode).textContent+ '  ·  φ₁ = '+(sel*30)+'°';
+ if(fieldCache.has(key))return;
+ if(pending.has(key))return;
+ pending.add(key);const el=document.createElement('script');
+ el.src='slicy_fields/'+key+'.js';
+ el.onload=()=>el.remove();
+ el.onerror=()=>{el.remove();pending.delete(key);if(fieldKey===key)$('readout').textContent='未能读取电流数据，请重新选角加载。'};
+ document.head.appendChild(el)
+}
+function readJ(){
+ const data=fieldCache.get(fieldKey);if(!data){$('readout').textContent=pending.has(fieldKey)?'正在载入该方向的电流…':'未能读取电流数据，请重新选角。';return}
+ const n=faces.length/3;
+ $('readout').textContent=picked<0?'三图使用同一色标，显示复电流密度的模。':'面元 '+(picked+1)+'　'+['PO','预测','MoM'].map((l,i)=>l+' '+(data[i*n+picked]/1000).toFixed(3)).join('　')+' mA/m'
+}
+function drawFields(R,U,C,d){
+ const data=fieldCache.get(fieldKey),a=jcanvas[0],W=a.clientWidth,H=a.clientHeight;
+ if(!W||!H)return;
+ const w=Math.round(W*d),h=Math.round(H*d),n=faces.length/3;
+ for(let c of jcanvas){c.width=w;c.height=h}
+ readJ();if(!data){fieldMap=null;return}
+ let x0=1e6,x1=-1e6,y0=1e6,y1=-1e6;
+ for(let j=0;j<xyz.length;j+=3){let a=xyz[j],b=xyz[j+1],c=xyz[j+2],u=a*R[0]+b*R[1],v=a*U[0]+b*U[1]+c*U[2];x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)}
+ const s=.9*Math.min(W/(x1-x0),H/(y1-y0))*fieldZoom;
+ fieldMap=new Int32Array(w*h).fill(-1);
+ mesh(R,U,C,s,W/2-(x0+x1)*s/2,H/2+(y0+y1)*s/2,d,W,H,fieldMap);
+ let px=0,py=0,count=0;
+ for(let k=0;k<3;k++){
+ const ctx=jcanvas[k].getContext('2d'),im=ctx.createImageData(w,h),pixels=new Uint32Array(im.data.buffer);
+ for(let i=0;i<fieldMap.length;i++){const f=fieldMap[i];if(f<0)continue;pixels[i]=palette[data[n*k+f]];if(!k&&f===picked){px+=i%w;py+=Math.floor(i/w);count++}}
+ ctx.putImageData(im,0,0);
+ if(count){ctx.beginPath();ctx.arc(px/count,py/count,5*d,0,7);ctx.strokeStyle='#14283a';ctx.lineWidth=3*d;ctx.stroke();ctx.strokeStyle='white';ctx.lineWidth=1.5*d;ctx.stroke()}
+ }
+}
+for(const title of ['PO','V9 预测','MoM']){
+ const fig=document.createElement('figure'),c=document.createElement('canvas');fig.innerHTML='<figcaption>'+title+'</figcaption>';fig.append(c);$('plots').append(fig);jcanvas.push(c);
+ c.setAttribute('aria-label',title+' 表面电流密度');
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,az,el]};
+ c.onpointermove=e=>{if(!drag||!c.hasPointerCapture(e.pointerId))return;az=drag[2]-(e.clientX-drag[0])*.01;el=Math.min(1.56,Math.max(-1.56,drag[3]+(e.clientY-drag[1])*.01));request()};
+ c.onpointerup=e=>{if(drag&&fieldMap&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){
+ const b=c.getBoundingClientRect();picked=fieldMap[Math.floor((e.clientX-b.left)*c.width/b.width)+c.width*Math.floor((e.clientY-b.top)*c.height/b.height)]??-1}
+ drag=null;request()};
+ c.onpointercancel=()=>{drag=null;request()};
+ c.onwheel=e=>{e.preventDefault();fieldZoom=Math.max(.6,Math.min(6,fieldZoom*Math.exp(-e.deltaY*.001)));request()}
+}
 const choices=waves.map((w,i)=>{const b=document.createElement('button');b.textContent=(i*30)+'°';b.onclick=()=>select(i);$('angles').appendChild(b);return b});
 function mark(b,active){b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
 function select(i){
- sel=i;waves=sets[mode];choices.forEach((b,j)=>mark(b,i===j));
+ sel=i;waves=sets[mode];loadFields();choices.forEach((b,j)=>mark(b,i===j));
  for(const name of ['rot','roll0'])mark($(name),mode===name);
  const {k,e,angles,values:[po,v9,gain,rpo,rv]}=waves[i];
  $('actual').innerHTML='<tr>'+angles.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>';
@@ -34,21 +99,21 @@ function select(i){
  request()
 }
 for(const name of ['rot','roll0'])$(name).onclick=()=>{mode=name;select(sel)};
-function reset(){az=-49*rad;el=16*rad;zoom=1;request()}
+function reset(){fieldZoom=1;az=-49*rad;el=16*rad;zoom=1;request()}
 $('reset').onclick=reset;select(0);
 function request(){if(!frame)frame=requestAnimationFrame(draw)}
-function mesh(R,U,C,s,x,y,d,W,H){
+function mesh(R,U,C,s,x,y,d,W,H,ids=null){
 let w=Math.round(W*d),h=Math.round(H*d),im=g.createImageData(w,h),pix=new Uint32Array(im.data.buffer),z=new Float32Array(w*h).fill(-100);
 for(let j=0;j<xyz.length;j+=3){let a=xyz[j],b=xyz[j+1],c=xyz[j+2];screen[j]=(x+s*(a*R[0]+b*R[1]))*d;screen[j+1]=(y-s*(a*U[0]+b*U[1]+c*U[2]))*d;screen[j+2]=a*C[0]+b*C[1]+c*C[2]}
 const p=screen;
 for(let j=0;j<faces.length;j+=3){
 let a=3*faces[j],b=3*faces[j+1],c=3*faces[j+2],x0=p[a],y0=p[a+1],x1=p[b],y1=p[b+1],x2=p[c],y2=p[c+1],dx=x1-x0,dy=y1-y0,ex=x2-x0,ey=y2-y0,det=dx*ey-dy*ex;if(det>=-1e-8)continue;
 let lo=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),hi=Math.min(w-1,Math.max(x0,x1,x2)),bot=Math.min(h-1,Math.max(y0,y1,y2));
-for(let v=Math.max(0,Math.ceil(Math.min(y0,y1,y2)));v<=bot;v++)for(let u=lo;u<=hi;u++){let f=((u-x0)*ey-(v-y0)*ex)/det,t=((v-y0)*dx-(u-x0)*dy)/det;if(f<-.00001||t<-.00001||f+t>1.00001)continue;let l=v*w+u,q=(1-f-t)*p[a+2]+f*p[b+2]+t*p[c+2];if(q>z[l]){z[l]=q;pix[l]=shade[j/3]}}}
-g.putImageData(im,0,0);return z}
+for(let v=Math.max(0,Math.ceil(Math.min(y0,y1,y2)));v<=bot;v++)for(let u=lo;u<=hi;u++){let f=((u-x0)*ey-(v-y0)*ex)/det,t=((v-y0)*dx-(u-x0)*dy)/det;if(f<-.00001||t<-.00001||f+t>1.00001)continue;let l=v*w+u,q=(1-f-t)*p[a+2]+f*p[b+2]+t*p[c+2];if(q>z[l]){z[l]=q;if(ids)ids[l]=j/3;else pix[l]=shade[j/3]}}}
+if(!ids)g.putImageData(im,0,0);return z}
 function draw(){frame=0;let W=cv.clientWidth,H=cv.clientHeight,d=drag?1:Math.min(2,Math.max(1.5,devicePixelRatio));cv.width=Math.round(W*d);cv.height=Math.round(H*d);
 const {sin,cos}=Math,C=[cos(az)*cos(el),sin(az)*cos(el),sin(el)],R=[-sin(az),cos(az),0],U=cross(C,R),x=W*.5,y=H*.61,s=Math.min(W/10.8,(H-45)/8.1)*zoom;
-const depth=mesh(R,U,C,s,x,y,d,W,H);g.scale(d,d);g.lineJoin='round';g.lineCap='round';g.textAlign='center';g.textBaseline='middle';
+drawFields(R,U,C,d);const depth=mesh(R,U,C,s,x,y,d,W,H);g.scale(d,d);g.lineJoin='round';g.lineCap='round';g.textAlign='center';g.textBaseline='middle';
 function project(v,r,o=[x,y]){return [o[0]+r*dot(v,R),o[1]-r*dot(v,U)]}
 function arrow([a,b],[c,e],color,w){let t=Math.atan2(e-b,c-a),L=Math.min(w*3.5,Math.hypot(c-a,b-e)*.48);g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c-L*.58*cos(t),e-L*.58*sin(t));g.stroke();g.fillStyle=color;g.beginPath();g.moveTo(c,e);for(let j of [-.43,.43])g.lineTo(c-L*cos(t+j),e-L*sin(t+j));g.fill()}
 // World axes share the geometry's origin, camera and depth buffer.
