@@ -29,13 +29,43 @@ for(let j=0;j<faces.length;j+=3){
 let a=3*faces[j],b=3*faces[j+1],c=3*faces[j+2],x0=p[a],y0=p[a+1],x1=p[b],y1=p[b+1],x2=p[c],y2=p[c+1],dx=x1-x0,dy=y1-y0,ex=x2-x0,ey=y2-y0,det=dx*ey-dy*ex;if(det>=-1e-8)continue;
 let lo=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),hi=Math.min(w-1,Math.max(x0,x1,x2)),bot=Math.min(h-1,Math.max(y0,y1,y2));
 for(let v=Math.max(0,Math.ceil(Math.min(y0,y1,y2)));v<=bot;v++)for(let u=lo;u<=hi;u++){let f=((u-x0)*ey-(v-y0)*ex)/det,t=((v-y0)*dx-(u-x0)*dy)/det;if(f<-.00001||t<-.00001||f+t>1.00001)continue;let l=v*w+u,q=(1-f-t)*p[a+2]+f*p[b+2]+t*p[c+2];if(q>z[l]){z[l]=q;pix[l]=shade[j/3]}}}
-g.putImageData(im,0,0)}
+g.putImageData(im,0,0);return z}
 function draw(){frame=0;let W=cv.clientWidth,H=cv.clientHeight,d=drag?1:Math.min(2,Math.max(1.5,devicePixelRatio));cv.width=Math.round(W*d);cv.height=Math.round(H*d);
 const {sin,cos}=Math,C=[cos(az)*cos(el),sin(az)*cos(el),sin(el)],R=[-sin(az),cos(az),0],U=cross(C,R),x=W*.52,y=H*.595,s=Math.min(W/8.8,(H-30)/8.1)*zoom;
-mesh(R,U,C,s,x,y,d,W,H);g.scale(d,d);g.lineJoin='round';g.lineCap='round';g.textAlign='center';g.textBaseline='middle';
+const depth=mesh(R,U,C,s,x,y,d,W,H);g.scale(d,d);g.lineJoin='round';g.lineCap='round';g.textAlign='center';g.textBaseline='middle';
 function project(v,r,o=[x,y]){return [o[0]+r*dot(v,R),o[1]-r*dot(v,U)]}
 function arrow([a,b],[c,e],color,w){let t=Math.atan2(e-b,c-a),L=Math.min(w*3.5,Math.hypot(c-a,b-e)*.48);g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(c-L*.58*cos(t),e-L*.58*sin(t));g.stroke();g.fillStyle=color;g.beginPath();g.moveTo(c,e);for(let j of [-.43,.43])g.lineTo(c-L*cos(t+j),e-L*sin(t+j));g.fill()}
-g.font=W<440?'bold 11px Segoe UI':'bold 13px Segoe UI';for(let i=0;i<3;i++){const a=[54,H-81],v=[0,0,0];v[i]=1;arrow(a,project(v,31,a),'#5a778d',1.6);g.fillText('xyz'[i],...project(v,43,a))}
+// World axes share the geometry's origin, camera and depth buffer.
+g.save();
+for(let i=0;i<3;i++){
+ const v=[0,0,0];v[i]=1;
+ const col=['#bc3657','#008361','#7252b6'][i],dx=R[i],dy=-U[i],len=Math.hypot(dx,dy);
+ if(len<.04)continue;
+ const ux=dx/len,uy=dy/len,at=t=>[x+ux*t,y+uy*t];
+ const limit=sign=>Math.min((ux*sign>0?W-x-20:x-20)/Math.abs(ux),(uy*sign>0?H-y-55:y-21)/Math.abs(uy));
+ const end=Math.min(3.18*s*len,limit(1)),start=-Math.min(3.18*s*len,limit(-1));
+ const visible=t=>{const [a,b]=at(t);return t*C[i]/(s*len)>depth[Math.round(a*d)+cv.width*Math.round(b*d)]};
+ for(const sign of [-1,1]){
+  g.strokeStyle=col;g.globalAlpha=sign<0?.57:.96;g.lineWidth=sign<0?1.45:2.25;
+  g.setLineDash(sign<0?[5,5]:[]);g.beginPath();let drawing=false;
+  for(let t=sign<0?start:0;t<=(sign<0?0:end);t+=.6){
+   if(!visible(t)){drawing=false;continue}
+   if(drawing)g.lineTo(...at(t));else g.moveTo(...at(t));drawing=true;
+  }
+  g.stroke();
+ }
+ g.setLineDash([]);
+ if(visible(end)){
+  g.fillStyle=col;g.beginPath();g.moveTo(...at(end));
+  const [bx,by]=at(end-12);
+  g.lineTo(bx-uy*4.5,by+ux*4.5);g.lineTo(bx+uy*4.5,by-ux*4.5);g.fill();
+ }
+ g.font='bold 16px Segoe UI';g.fillStyle=col;g.strokeStyle='white';g.lineWidth=4;
+ const label='XYZ'[i],pos=at(end+13);
+ g.strokeText(label,...pos);g.fillText(label,...pos);
+}
+g.restore();
+g.font=W<440?'bold 11px Segoe UI':'bold 13px Segoe UI';
 hits=[];waves.forEach(({k,e},i)=>{if(sel!==-1&&i!==sel)return;
 const a=project(k,-4.1*s),b=project(k,-2.25*s),c=project(e,(sel<0?(i>=5?.66:.91):1.27)*s,a),m=project(k,-3.39*s);if(i>=4){m[0]=a[0]-19;m[1]=a[1]+(i===6?10:0)}
 g.strokeStyle='#7baacf';g.lineWidth=1;g.setLineDash([3,5]);g.beginPath();g.moveTo(...b);g.lineTo(...project(k,-1.8*s));g.stroke();g.setLineDash([]);
