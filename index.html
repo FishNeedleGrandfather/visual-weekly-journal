@@ -10324,7 +10324,7 @@ function fitCurrentViewer(frame) {
 <p><img alt="Pig 尺寸对照" src="assets/weekly_journal/dec29/Pig_V8_V9_errors.png"/></p>
 <p><img alt="OnlyBody 对照" src="assets/weekly_journal/dec29/OnlyBody_V8_V9_comparison.png"/></p>
 <h2 id="section-3">3. 局部误差与 MSE</h2>
-<p>横轴按真实修正幅度分组，绿色背景表示各组占全部「面元 × 入射方向」样本的比例。纵轴单位为 mA/m。三条曲线都先对每个样本的复电流差取二范数，再对同组样本求算术平均，用 ⟨·⟩ 表示。</p>
+<p>本节统一使用 <strong>V9SpIn 第 13 轮</strong>权重。横轴按真实修正幅度分组，各区间在图上等宽显示。纵轴为线性刻度，单位为 mA/m。绿色背景和上方数字表示各组占全部「面元 × 入射方向」样本的比例。⟨·⟩ 表示组内算术平均。</p>
 <p>记真实修正量为 <b>y</b> = <i>J</i><sub>MoM</sub> − <i>J</i><sub>PO</sub>，预测修正量为 <b>ŷ</b> = <i>J</i><sub>pred</sub> − <i>J</i><sub>PO</sub>。两者都包含三个复电流分量。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -10350,15 +10350,93 @@ function fitCurrentViewer(frame) {
 <td><span style="white-space:nowrap">⟨‖<b>y</b> − <b>ŷ</b>‖₂⟩ = ⟨‖<i>J</i><sub>MoM</sub> − <i>J</i><sub>pred</sub>‖₂⟩</span></td>
 <td>修正后还剩多少误差</td>
 </tr>
+<tr>
+<td>黑色虚线</td>
+<td><span style="white-space:nowrap">⟨|‖<b>ŷ</b>‖₂ − ‖<b>y</b>‖₂|⟩</span></td>
+<td>修正幅度的平均绝对误差</td>
+</tr>
 </tbody>
 </table></div>
-<p>橙线与紫线重合只说明平均修正幅度相同。若方向或相位有偏差，蓝线仍可能很高。预测完全准确时，蓝线为零。</p>
+<p>黑色虚线先对每个样本求预测与真实修正幅度之差的绝对值，再在组内取平均，避免高估和低估相互抵消。蓝线先对两个复向量求差，再取二范数。即使每个样本的预测幅度都准确，方向或相位偏差仍会使蓝线高于零。</p>
+<p><img alt="修正幅度与剩余误差" src="assets/weekly_journal/dec29/local_error_equal_width.png"/></p>
 <p><strong>蓝线与训练 MSE 有什么关系？</strong> 蓝线取组内误差幅度的平均值。训练时先将每个面元的误差幅度平方，再对该入射样本的全部 N 个面元求平均。若电流以 A/m 表示，计入 η₀ 归一化后，单个样本的损失为</p>
 <p style="text-align:center;max-width:none"><b>MSE = η₀² / (6N) × ∑ᵢ ‖yᵢ − ŷᵢ‖₂²</b></p>
 <p>分母中的 6 来自三个复电流分量各自的实部和虚部。直接将蓝线读数平方会丢失组内误差的差异，因此无法据此还原训练 MSE。</p>
-<p><img alt="局部修正幅度、剩余误差与分布" src="assets/weekly_journal/dec29/local_error_curves_heatmap.png"/></p>
-<p>将复电流修正量的实部和虚部合成六维向量后，可以把预测误差分为幅度偏差和方向、相位偏差。对原姿态 SLICY 中真实修正幅度为 4–6 mA/m 的面元，方向和相位偏差占剩余平方误差的 <strong>70.94%</strong>。</p>
-<p>当预测方向或相位有偏差时，减小预测幅度可能降低 MSE。这是模型低估修正幅度的一种可能解释。</p>
+<h3>训练几何与新几何的误差分布</h3>
+<p>箱体覆盖中间 50% 的样本，横线为中位数，空心圆为均值。离群点在图中隐藏，计算统计量时保留。</p>
+<p><strong>case2_10 · 186 个训练方向 · 1,845,864 个样本</strong></p>
+<p>平均电流相对误差降低 <strong>79.59%</strong>，186 个方向的降幅均达到 50% 以上。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">PO</th>
+<th style="text-align: right;">V9SpIn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均电流相对误差</td>
+<td style="text-align: right;">70.33%</td>
+<td style="text-align: right;">14.36%</td>
+</tr>
+<tr>
+<td>归一化修正量 MSE</td>
+<td style="text-align: right;">0.151835</td>
+<td style="text-align: right;">0.006407</td>
+</tr>
+<tr>
+<td>单站 RCS MAE</td>
+<td style="text-align: right;">7.48 dB</td>
+<td style="text-align: right;">1.13 dB</td>
+</tr>
+<tr>
+<td>单站 RCS RMSE</td>
+<td style="text-align: right;">9.85 dB</td>
+<td style="text-align: right;">1.54 dB</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="修正幅度与剩余误差" src="assets/weekly_journal/dec29/case2_boxplot.png"/></p>
+<p>对 case2_10 全部样本的剩余平方误差进行分解，方向和相位偏差占 <strong>69.90%</strong>。这一比例来自逐样本的平方误差分解，不能用蓝线与黑色虚线的差值计算。</p>
+<p><strong>SLICY 原姿态 · 7 个方向 · 523,334 个样本</strong></p>
+<p><img alt="修正幅度与剩余误差" src="assets/weekly_journal/dec29/slicy_base_boxplot.png"/></p>
+<p><strong>原始尺寸 Pig · 24 个方向 · 473,616 个样本</strong></p>
+<p><img alt="修正幅度与剩余误差" src="assets/weekly_journal/dec29/pig1x_boxplot.png"/></p>
+<h3>真实修正幅度 ≥ 6 mA/m 的样本</h3>
+<p>下表各列均为组内平均值，单位为 mA/m。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>几何</th>
+<th style="text-align: right;">真实修正幅度</th>
+<th style="text-align: right;">预测修正幅度</th>
+<th style="text-align: right;">剩余误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>case2_10</td>
+<td style="text-align: right;">7.578</td>
+<td style="text-align: right;">7.630</td>
+<td style="text-align: right;">1.031</td>
+</tr>
+<tr>
+<td>SLICY 原姿态</td>
+<td style="text-align: right;">7.135</td>
+<td style="text-align: right;">6.795</td>
+<td style="text-align: right;">1.501</td>
+</tr>
+<tr>
+<td>原始尺寸 Pig</td>
+<td style="text-align: right;">7.573</td>
+<td style="text-align: right;">5.259</td>
+<td style="text-align: right;">3.372</td>
+</tr>
+</tbody>
+</table></div>
+<p>case2_10 与 Pig 的真实修正幅度均值都约为 7.58 mA/m。模型在训练几何 case2_10 上能输出相应的大幅度修正，平均值略高于真实值。Pig 这一组中，<strong>88.86%</strong> 的样本被低估，24 个方向的预测均值也都低于各自的真实均值。</p>
+<p>这种低估可能与跨几何泛化有关。三种几何使用的方向集不同，现有对照无法单独确定 MSE、Softmax 或 LayerNorm 的影响。</p>
 <h2 id="section-4">4. V10 初探（失败）</h2>
 <p>移除 MG 内的 BiasTransformer，保留从粗层到细层的注意力。MG 的 G1、G2 和后处理的 G1 均采用全连接 CoupleExchange，排除自身，并按源面元或源簇面积加权。</p>
 <p>通过重排线性运算和分块计算降低中间张量的显存占用。当前仍需缓存随节点数平方增长的成对信息。下表比较同一 Initial 划分下第 100 轮的修正量 MSE。第 100 轮时，V10 的训练、验证和 SLICY 误差均高于 V9，本次全连接 CoupleExchange 配置未达到预期。</p>
