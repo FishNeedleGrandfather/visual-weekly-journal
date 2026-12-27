@@ -81,7 +81,7 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/29</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. 旋转等变性问题</a><a href="#section-2">2. V9</a><a href="#section-3">3. 局部误差与 MSE</a><a href="#section-4">4. V10 初探（失败）</a><a href="#section-5">5. 后续设想（尚未开始）</a></nav>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/29</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. 旋转等变性问题</a><a href="#section-2">2. V9</a><a href="#section-3">3. 局部误差与 MSE</a><a href="#section-4">4. V10 初探（失败）</a><a href="#section-5">5. V9 CoupleExchange 消融实验</a><a href="#section-6">6. V11 网络设计</a><a href="#section-7">7. 后续设想</a></nav>
 <h2 id="section-1">1. 旋转等变性问题</h2>
 <p>只旋转目标时，入射方向和极化相对目标发生变化。要检验网络能否随目标一起旋转，需要让几何、入射方向和极化同步旋转，再把预测电流转回原坐标系比较。</p>
 <p>选取 SLICY 在 1 GHz 下的 7 个方向，θ = 45°，φ 从 0° 到 180°，步长 30°。绕 (1, 0, 1) 方向旋转 90° 后，根据新的球坐标基和旋转后的电场反求极化角 α。将已有复电流同步旋转，并用 FEKO 重新仿真核对。</p>
@@ -10464,10 +10464,633 @@ function fitCurrentViewer(frame) {
 </tr>
 </tbody>
 </table></div>
-<h2 id="section-5">5. 后续设想（尚未开始）</h2>
+<h2 id="section-5">5. V9 CoupleExchange 消融实验</h2>
+<p>三组实验都从完整 V9SpIn 第 20 轮的最佳权重出发，沿用 SpIn 的训练与验证划分。前 20 轮使用 Adam，学习率为 10⁻³，每累计 4 个样本更新一次。仅移除全部 CoupleExchange（CE）的组再以 10⁻⁴ 精调 10 轮。</p>
+<p>各消融组按验证 MSE 最低选轮，SLICY 只作观察。表中两项 MSE 取自同一轮。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align: right;">续训轮数</th>
+<th style="text-align: right;">选取轮次</th>
+<th style="text-align: right;">验证 MSE</th>
+<th style="text-align: right;">SLICY MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>完整 V9SpIn（续训前参考）</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">原第 20 轮</td>
+<td style="text-align: right;">0.023727</td>
+<td style="text-align: right;">0.013643</td>
+</tr>
+<tr>
+<td>移除 MG 内的 CE</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.022673</td>
+<td style="text-align: right;">0.013374</td>
+</tr>
+<tr>
+<td>移除后处理的 CE</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.023469</td>
+<td style="text-align: right;">0.013275</td>
+</tr>
+<tr>
+<td>移除全部 CE</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0.022694</td>
+<td style="text-align: right;">0.012441</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="V9SpIn 三组 CE 消融训练曲线，全部移除组训练至第 30 轮" src="assets/weekly_journal/dec29/V9SpIn_CE_ablation.png"/></p>
+<p>移除全部 CE 后，第 0 轮的验证和 SLICY MSE 分别为 0.052044 和 0.049310。续训至第 20 轮，两项指标降至 0.023928 和 0.013201，已恢复到完整网络续训前的水平。降低学习率后，第 22 轮验证 MSE 最低。</p>
+<p>这次实验表明，移除 CE 后可以通过续训恢复精度。完整网络没有做同轮数续训，且只有全消融组追加了精调，因此表中的差异还包含训练时长和学习率的影响。</p>
+<p>两次运行中，完整网络与移除全部 CE 后的单轮耗时分别约为 1,207 秒和 1,117 秒，后者约少 7.5%。</p>
+<details>
+<summary>移除 MG 内的 CE · 逐轮 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">学习率</th>
+<th style="text-align: right;">训练</th>
+<th style="text-align: right;">验证</th>
+<th style="text-align: right;">SLICY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.035526</td>
+<td style="text-align: right;">0.029458</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.009403</td>
+<td style="text-align: right;">0.024224</td>
+<td style="text-align: right;">0.015589</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006987</td>
+<td style="text-align: right;">0.024076</td>
+<td style="text-align: right;">0.014160</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.007077</td>
+<td style="text-align: right;">0.023579</td>
+<td style="text-align: right;">0.013739</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006732</td>
+<td style="text-align: right;">0.023367</td>
+<td style="text-align: right;">0.013549</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006727</td>
+<td style="text-align: right;">0.023752</td>
+<td style="text-align: right;">0.014302</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006393</td>
+<td style="text-align: right;">0.023208</td>
+<td style="text-align: right;">0.013435</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006251</td>
+<td style="text-align: right;">0.023704</td>
+<td style="text-align: right;">0.013921</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006212</td>
+<td style="text-align: right;">0.023543</td>
+<td style="text-align: right;">0.013154</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005871</td>
+<td style="text-align: right;">0.023331</td>
+<td style="text-align: right;">0.013927</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005825</td>
+<td style="text-align: right;">0.022868</td>
+<td style="text-align: right;">0.013491</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005908</td>
+<td style="text-align: right;">0.023327</td>
+<td style="text-align: right;">0.013448</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006168</td>
+<td style="text-align: right;">0.022866</td>
+<td style="text-align: right;">0.013634</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005771</td>
+<td style="text-align: right;">0.023002</td>
+<td style="text-align: right;">0.013197</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005457</td>
+<td style="text-align: right;">0.023412</td>
+<td style="text-align: right;">0.013050</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005278</td>
+<td style="text-align: right;">0.023178</td>
+<td style="text-align: right;">0.013086</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005346</td>
+<td style="text-align: right;">0.022888</td>
+<td style="text-align: right;">0.013154</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005321</td>
+<td style="text-align: right;">0.022673</td>
+<td style="text-align: right;">0.013374</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005379</td>
+<td style="text-align: right;">0.022793</td>
+<td style="text-align: right;">0.013809</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005410</td>
+<td style="text-align: right;">0.023084</td>
+<td style="text-align: right;">0.014055</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005278</td>
+<td style="text-align: right;">0.023020</td>
+<td style="text-align: right;">0.013928</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>移除后处理的 CE · 逐轮 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">学习率</th>
+<th style="text-align: right;">训练</th>
+<th style="text-align: right;">验证</th>
+<th style="text-align: right;">SLICY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.030471</td>
+<td style="text-align: right;">0.021868</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.008894</td>
+<td style="text-align: right;">0.024513</td>
+<td style="text-align: right;">0.015066</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.007200</td>
+<td style="text-align: right;">0.024348</td>
+<td style="text-align: right;">0.014371</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006784</td>
+<td style="text-align: right;">0.024401</td>
+<td style="text-align: right;">0.014261</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006521</td>
+<td style="text-align: right;">0.024802</td>
+<td style="text-align: right;">0.014013</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006610</td>
+<td style="text-align: right;">0.025088</td>
+<td style="text-align: right;">0.013835</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006136</td>
+<td style="text-align: right;">0.023740</td>
+<td style="text-align: right;">0.013294</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006005</td>
+<td style="text-align: right;">0.025187</td>
+<td style="text-align: right;">0.013971</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005966</td>
+<td style="text-align: right;">0.024596</td>
+<td style="text-align: right;">0.013566</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005873</td>
+<td style="text-align: right;">0.024338</td>
+<td style="text-align: right;">0.013650</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005847</td>
+<td style="text-align: right;">0.023696</td>
+<td style="text-align: right;">0.014279</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005648</td>
+<td style="text-align: right;">0.023479</td>
+<td style="text-align: right;">0.013673</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005526</td>
+<td style="text-align: right;">0.023807</td>
+<td style="text-align: right;">0.014009</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005516</td>
+<td style="text-align: right;">0.024220</td>
+<td style="text-align: right;">0.013820</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005356</td>
+<td style="text-align: right;">0.024029</td>
+<td style="text-align: right;">0.014797</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005185</td>
+<td style="text-align: right;">0.024221</td>
+<td style="text-align: right;">0.014905</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005076</td>
+<td style="text-align: right;">0.023532</td>
+<td style="text-align: right;">0.013842</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005190</td>
+<td style="text-align: right;">0.024236</td>
+<td style="text-align: right;">0.013298</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005201</td>
+<td style="text-align: right;">0.024368</td>
+<td style="text-align: right;">0.013193</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005234</td>
+<td style="text-align: right;">0.023800</td>
+<td style="text-align: right;">0.013673</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.004878</td>
+<td style="text-align: right;">0.023469</td>
+<td style="text-align: right;">0.013275</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary>移除全部 CE · 逐轮 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">学习率</th>
+<th style="text-align: right;">训练</th>
+<th style="text-align: right;">验证</th>
+<th style="text-align: right;">SLICY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.052044</td>
+<td style="text-align: right;">0.049310</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.018302</td>
+<td style="text-align: right;">0.027366</td>
+<td style="text-align: right;">0.019006</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.011607</td>
+<td style="text-align: right;">0.026678</td>
+<td style="text-align: right;">0.018604</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.010381</td>
+<td style="text-align: right;">0.026566</td>
+<td style="text-align: right;">0.017548</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.009360</td>
+<td style="text-align: right;">0.026585</td>
+<td style="text-align: right;">0.016587</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.008633</td>
+<td style="text-align: right;">0.026040</td>
+<td style="text-align: right;">0.016267</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.008362</td>
+<td style="text-align: right;">0.025839</td>
+<td style="text-align: right;">0.015872</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.007945</td>
+<td style="text-align: right;">0.025191</td>
+<td style="text-align: right;">0.015509</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.007475</td>
+<td style="text-align: right;">0.025133</td>
+<td style="text-align: right;">0.015706</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.007330</td>
+<td style="text-align: right;">0.024960</td>
+<td style="text-align: right;">0.014596</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006999</td>
+<td style="text-align: right;">0.025632</td>
+<td style="text-align: right;">0.015021</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.007032</td>
+<td style="text-align: right;">0.024773</td>
+<td style="text-align: right;">0.014421</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006774</td>
+<td style="text-align: right;">0.025628</td>
+<td style="text-align: right;">0.014627</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006378</td>
+<td style="text-align: right;">0.024486</td>
+<td style="text-align: right;">0.013737</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006347</td>
+<td style="text-align: right;">0.024370</td>
+<td style="text-align: right;">0.013719</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.006401</td>
+<td style="text-align: right;">0.024548</td>
+<td style="text-align: right;">0.014074</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005988</td>
+<td style="text-align: right;">0.024148</td>
+<td style="text-align: right;">0.013804</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005821</td>
+<td style="text-align: right;">0.024355</td>
+<td style="text-align: right;">0.013570</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005927</td>
+<td style="text-align: right;">0.024123</td>
+<td style="text-align: right;">0.013179</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005731</td>
+<td style="text-align: right;">0.025161</td>
+<td style="text-align: right;">0.014009</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.005569</td>
+<td style="text-align: right;">0.023928</td>
+<td style="text-align: right;">0.013201</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.004308</td>
+<td style="text-align: right;">0.022714</td>
+<td style="text-align: right;">0.012454</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003939</td>
+<td style="text-align: right;">0.022694</td>
+<td style="text-align: right;">0.012441</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003812</td>
+<td style="text-align: right;">0.022696</td>
+<td style="text-align: right;">0.012444</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003725</td>
+<td style="text-align: right;">0.022704</td>
+<td style="text-align: right;">0.012452</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003655</td>
+<td style="text-align: right;">0.022715</td>
+<td style="text-align: right;">0.012467</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003594</td>
+<td style="text-align: right;">0.022728</td>
+<td style="text-align: right;">0.012477</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003537</td>
+<td style="text-align: right;">0.022741</td>
+<td style="text-align: right;">0.012486</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003485</td>
+<td style="text-align: right;">0.022754</td>
+<td style="text-align: right;">0.012499</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003436</td>
+<td style="text-align: right;">0.022767</td>
+<td style="text-align: right;">0.012516</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003390</td>
+<td style="text-align: right;">0.022781</td>
+<td style="text-align: right;">0.012535</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2 id="section-6">6. V11 网络设计</h2>
+<p>两版代码均已完成，尚未正式训练。两版都移除了 MG 内 G1、G2 和后处理中的全部 CoupleExchange，保留 G0 的 LocalExchange 和 DownBlock 跨层注意力。后处理只执行 LocalExchange。</p>
+<p>两版都计划从第 5 节全消融组的第 22 轮最佳权重初始化，沿用 SpIn 数据划分，共享同一套 MG 参数并调用 4 次。首轮试验计划以 10⁻⁴ 的学习率训练 5 轮。</p>
+<p>记 $i$ 为源节点，$j$ 为接收节点。每个注意力头的维度为 32，内容得分为</p>
+<div class="math-block">$$S_{ji}=\frac{Q_j\cdot K_i}{\sqrt{32}}.$$</div>
+<p>将复标量 Green 函数的实部和虚部输入 MLP，得到各头的偏置，随后将对角线置零。</p>
+<div class="math-block">$$B_{ji}=\operatorname{MLP}(\Re G_{ji},\Im G_{ji}),\qquad B_{jj}=0.$$</div>
+<p>下面的 softmax 均沿源节点 $i$ 归一化，$V_i$ 为源节点的值向量，$\alpha$ 为偏置缩放系数。</p>
+<h3>6.1 V11_1：为每个注意力头引入温度</h3>
+<p>在内容得分与 Green 偏置相加后，用每个头的温度 $T_h$ 调节权重分布。</p>
+<div class="math-block">$$O_j^{(h)}=\sum_i \operatorname{softmax}_i\!\left(\frac{S_{ji}+\alpha B_{ji}}{T_h}\right)V_i.$$</div>
+<p>令 $T_h=\exp(\tau_h)$，初始 $\tau_h=0$，因此温度从 1 开始。G1 和 G2 各有 8 个头，分别学习独立温度，共新增 16 个参数，四次 MG 调用共享这些参数。</p>
+<h3>6.2 V11_2：在 softmax 外乘入 Green 项和源面积</h3>
+<p>这一版不引入温度。先对内容得分做 softmax，再乘以 Green 项和源节点的归一化面积。</p>
+<div class="math-block">$$O_j^{(h)}=\sum_i \operatorname{softmax}_i(S_{ji})\,\alpha B_{ji}\,V_i\,\frac{A_i}{(\lambda/10)^2}.$$</div>
+<p>$A_i$ 是源节点在当前层的聚合面积，$\lambda$ 是波长。最终系数可以为正或负，系数之和也不再限定为 1。这一版同时改变了 Green 项的位置和面积加权方式，效果待训练验证。</p>
+<h2 id="section-7">7. 后续设想</h2>
 <ul>
 <li>去掉注意力中的 QK 点积，仅用 Bias 决定权重。</li>
-<li>尝试有符号注意力与复数相干叠加，保留不同来源之间的相消关系。</li>
+<li>在有符号权重的基础上尝试复数相干叠加，保留不同来源之间的相消关系。</li>
 <li>增加方向辅助损失，单独约束修正向量的方向。</li>
 <li>使用分块在线 softmax，按需生成 Bias，避免完整注意力矩阵常驻显存。</li>
 </ul></main></div></body>
