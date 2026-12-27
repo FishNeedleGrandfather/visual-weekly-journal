@@ -58,7 +58,11 @@
     .plot-grid img { width: 100%; display: block; }
     .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
     .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
-    .journal-layout h1 { scroll-margin-top: 24px; }
+    .journal-layout :is(h1,h2) { scroll-margin-top: 24px; }
+    .entry-toc { margin: 16px 0 28px; padding: 14px 20px; border-left: 3px solid #32806c; background: #f4f9f7; }
+    .entry-toc strong { display: block; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+    .entry-toc a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; line-height: 1.5; color: #185d4d; text-decoration: none; overflow-wrap: anywhere; }
+    .entry-toc a:hover, .entry-toc a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
     .directory-link:hover, .directory-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
@@ -77,10 +81,10 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/22</h1>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/22</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. 全空间数据构建</a><a href="#section-2">2. FEKO 仿真与数据核验</a><a href="#section-3">3. V8SpIn 续训</a><a href="#section-4">4. SLICY 同方向配对测试</a><a href="#section-5">5. Steve 新几何独立测试</a><a href="#section-6">6. V8SpIn 消融实验</a><a href="#section-7">7. Animals 数据集构建与训练</a><a href="#slicy-frequency">8. SLICY 跨频率电流与 RCS 预测</a></nav>
 <p><strong>Sphere_inc 全空间入射与新几何测试</strong></p>
 <p>这次要回答的问题是，模型在 θ=45° 上表现良好，换成来自其他方向、特别是下半球的入射波，预测还能否保持精度？在未参与训练的 SLICY 上，全空间 24 个方向的平均电流误差从续训前的 41.05% 降至 23.59%。但在新加入的 Steve 上，24 个方向的平均误差仍有 50.55%。两个实验分别检验角度覆盖和复杂新几何，使用的权重也不同。</p>
-<h2>1. 全空间数据构建</h2>
+<h2 id="section-1">1. 全空间数据构建</h2>
 <p>固定频率 1 GHz，沿用原有平面波极化与 1 V/m 入射幅度。θ 从 +Z 起算，φ 从 +X 向 +Y 起算，传播方向指向球心。赤道附近加密，经向两极逐步减少方位采样，避免在极点重复取样。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -158,10 +162,10 @@
 </tbody>
 </table></div>
 <p>SatelliteSphere 因计算时间过长暂停，已完成的 33 个方向单独保存，未纳入本轮。它参与过此前的 OtherSplit 训练。五个验证几何都未参与过梯度更新，其中前三个曾用于 OtherSplit 验证。F22 在上一阶段也参与过选参，本轮仅观察。SLICY 始终不参与梯度更新和最佳权重选择。Rocket1 与 Rocket2 存在旋转关系，目标数不等于完全独立的几何族数。</p>
-<h2>2. FEKO 仿真与数据核验</h2>
+<h2 id="section-2">2. FEKO 仿真与数据核验</h2>
 <p>本地按目标顺序计算。复用仿真网格 CFM，导出对应 NAS 并核验面元数量和顺序。每个方向分别计算 PO 和 MLFMM 加速的 MoM 电流，MoM 使用 4 个 MPI 进程。检查电流文件的面元编号、行数和覆盖范围，逐角度保存样本，校验后按几何归档。训练和验证样本分别合并，F22 和 SLICY 按目标单独评估。</p>
 <p>LayerCylinder 中途因 Windows 文件占用导致日志清理失败，已完成的样本保留，修复后从断点继续。为减少计算量，验证和观察改为两批各 12 个方向，合并后对 7 个目标逐样本核对输入和标签，最终每个目标保留一份 24 方向数据集。12 月 17 日 02:38 完成合并。</p>
-<h2>3. V8SpIn 续训</h2>
+<h2 id="section-3">3. V8SpIn 续训</h2>
 <p>保持 V8 原网络，MG 共享权重调用 4 次。输入为 PO 电流等特征，输出为经切向投影的 η₀ 归一化 MoM−PO 修正量。以修正量 MSE 训练，Adam 每 4 个样本累计更新一次，更新后清零梯度，单轮 651 次更新。沿用激活检查点和注意力偏置分块。每个阶段第 0 轮只评估，按 Val MSE 最低保存最佳模型。F22 和 SLICY 单独记录。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -318,7 +322,7 @@
 </tbody>
 </table></div>
 </details>
-<h2>4. SLICY 同方向配对测试</h2>
+<h2 id="section-4">4. SLICY 同方向配对测试</h2>
 <p>按每个方向分别计算 100% × ‖J估计 − JMoM‖₂ / ‖JMoM‖₂，包含全部三角元复电流分量，再对方向取算术平均。相对 PO 改善为 1 − 平均预测误差 / 平均 PO 误差。逐方向达标数则逐个方向与其 PO 误差的一半比较。训练 MSE 与电流误差是两种指标。</p>
 <p>对比 OtherSplit 第 17 轮与 1e-3 第 7 轮。原 19 个方向固定 θ=45°，φ=0° 到 180°，步长 10°。全空间 24 个方向使用上面的观察角度表。</p>
 <div class="table-scroll"><table>
@@ -1016,7 +1020,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2>5. Steve 新几何独立测试</h2>
+<h2 id="section-5">5. Steve 新几何独立测试</h2>
 <figure style="max-width:420px;margin:1.2em auto;text-align:center"><img alt="Steve 手持剑和盾牌的 CADFEKO 三维模型" src="assets/weekly_journal/sphere_inc/steve_model.png" style="display:block;width:100%;height:auto;margin:0"/><figcaption>Steve 三维模型（CADFEKO）</figcaption></figure>
 <p>用手持盾牌和剑的 Steve 几何测试复杂组合体。初始网格有重叠警告，布尔并集后，三角元从 118146 减到 100234，重复面从 6316 减到 0，非流形边从 9954 减到 0。最终 50119 个节点，G1 为 6683，G2 为 446。1 GHz，沿用相同极化，θ 取 45° 和 135°，φ 从 0° 到 330°、步长 30°。首个方向的 FEKO 报告确认使用 7 层 MLFMM。24 组 MoM 和 PO 从 12 月 17 日 23:13 到 18 日 00:07 用时约 54 分钟，未计入上面的 2772 个样本。</p>
 <p>本节采用第二阶段（学习率 1e-5）第 3 轮权重。</p>
@@ -2384,7 +2388,7 @@
 </tbody>
 </table></div>
 </details>
-<h2>6. V8SpIn 消融实验</h2>
+<h2 id="section-6">6. V8SpIn 消融实验</h2>
 <p>五组均从 V8SpIn 第二阶段第 3 轮权重出发，各训练 10 轮。仅去 Bias 的实验保留注意力计算，关闭全量 Green 偏置。仅去 MG 内的 CoupleExchange 时，后处理仍保留耦合交换。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -2901,7 +2905,7 @@
 </tbody>
 </table></div>
 </details>
-<h2>7. Animals 数据集构建与训练</h2>
+<h2 id="section-7">7. Animals 数据集构建与训练</h2>
 <h3>几何与入射方向</h3>
 <p>用 FEKO 对每个动物模型计算 186 个训练方向和 24 个验证方向的 PO 与 MoM 电流。7 个模型共 1,470 个样本，按几何和方向组分成 14 份。</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:12px">

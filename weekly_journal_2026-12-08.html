@@ -58,7 +58,11 @@
     .plot-grid img { width: 100%; display: block; }
     .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
     .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
-    .journal-layout h1 { scroll-margin-top: 24px; }
+    .journal-layout :is(h1,h2) { scroll-margin-top: 24px; }
+    .entry-toc { margin: 16px 0 28px; padding: 14px 20px; border-left: 3px solid #32806c; background: #f4f9f7; }
+    .entry-toc strong { display: block; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+    .entry-toc a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; line-height: 1.5; color: #185d4d; text-decoration: none; overflow-wrap: anywhere; }
+    .entry-toc a:hover, .entry-toc a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
     .directory-link:hover, .directory-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
@@ -77,8 +81,8 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/08</h1>
-<h2>1. 内部零场 / 选点 loss 训练尝试（失败）</h2>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/08</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. 内部零场 / 选点 loss 训练尝试（失败）</a><a href="#section-2">2. 共享参数 MG8 全角度训练</a><a href="#section-3">3. 三组独立参数 3/3/2 尝试（失败）</a><a href="#section-4">4. 重新训练的 MG4 消融对照</a></nav>
+<h2 id="section-1">1. 内部零场 / 选点 loss 训练尝试（失败）</h2>
 <p>尝试用 PEC 内部总电场 $E_{\rm total}=E_{\rm inc}+E_{\rm scat}\approx0$ 约束预测电流。<code>trainV7Etloss.py</code> 在 8 个几何的 152 个样本上训练，用 SLICY 的 19 个方向观察验证指标。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -115,7 +119,7 @@
 </tbody>
 </table></div>
 <p><code>test_innerloss.py</code> 用 <code>case1_08</code> 在 θ = 45°、φ = 0° 的 MoM 和 PO 电流检查了一个内部点的场计算。训练中，随机换点后零场损失波动，训练和验证的电流指标退化，遂停止该实验。</p>
-<h2>2. 共享参数 MG8 全角度训练</h2>
+<h2 id="section-2">2. 共享参数 MG8 全角度训练</h2>
 <p>从 addTrain 权重开始，<code>trainV7AllAngle4to8.py</code> 将 MG 调用从 4 次增至 8 次。八次调用共享 MGTransformer 和后处理参数，共 <strong>6,847,960</strong> 个参数。训练与验证数据来自 <code>simulation_smallbatch/datasets/dataset_case1to5_addTrain3_trainval_eta.pt</code>。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -212,7 +216,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2>3. 三组独立参数 3/3/2 尝试（失败）</h2>
+<h2 id="section-3">3. 三组独立参数 3/3/2 尝试（失败）</h2>
 <p><code>parm_adjust.py</code> 将第 10 轮的共享 MG8 权重复制为三组独立的 MG 与后处理参数。同一样本在转换前后的前向输出一致。<code>trainV7AllAngle4to8_332.py</code> 依次调用三组参数 3、3、2 次。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -236,7 +240,7 @@
 </tbody>
 </table></div>
 <p>独立参数组的续训效果不理想，实验中止。</p>
-<h2>4. 重新训练的 MG4 消融对照</h2>
+<h2 id="section-4">4. 重新训练的 MG4 消融对照</h2>
 <p>从同一份 addTrain MG4 权重出发，分别训练完整网络和三个删减版本。每组训练 20 轮，每累计 5 个样本更新一次并清零梯度。损失为归一化 MoM−PO 电流修正量的 MSE。</p>
 <div class="table-scroll"><table>
 <thead>

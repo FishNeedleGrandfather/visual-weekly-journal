@@ -58,7 +58,11 @@
     .plot-grid img { width: 100%; display: block; }
     .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
     .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
-    .journal-layout h1 { scroll-margin-top: 24px; }
+    .journal-layout :is(h1,h2) { scroll-margin-top: 24px; }
+    .entry-toc { margin: 16px 0 28px; padding: 14px 20px; border-left: 3px solid #32806c; background: #f4f9f7; }
+    .entry-toc strong { display: block; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+    .entry-toc a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; line-height: 1.5; color: #185d4d; text-decoration: none; overflow-wrap: anywhere; }
+    .entry-toc a:hover, .entry-toc a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
     .directory-link:hover, .directory-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
@@ -77,8 +81,8 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/15</h1>
-<h2>1. V8 相对 V7A 的网络改动</h2>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/12/15</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. V8 相对 V7A 的网络改动</a><a href="#section-2">2. 从固定几何到多变体的三阶段训练</a><a href="#section-3">3. SLICY 新几何评估</a><a href="#section-4">4. V8A 第 66 轮扩展评估</a><a href="#section-5">5. 用 addTrain 八个几何续训 20 轮</a><a href="#section-6">6. 加入 caseOther 后继续训练</a><a href="#section-7">7. Step 新几何测试</a></nav>
+<h2 id="section-1">1. V8 相对 V7A 的网络改动</h2>
 <p>V8 沿用 V7A 的预测目标，即经 $\eta_0$ 归一化的 MoM−PO 电流修正量，输出时投影到表面切向。训练损失为修正量 MSE，PO 基线对应预测修正量为零时的 MSE。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -106,7 +110,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2>2. 从固定几何到多变体的三阶段训练</h2>
+<h2 id="section-2">2. 从固定几何到多变体的三阶段训练</h2>
 <p>先在五个固定 case 的 18 个角度上训练，再扩展至全角度子集，最后从全角度权重迁移到多变体数据。每个阶段独立按最低验证 MSE 保存权重，同一份 SLICY 数据贯穿三阶段评估。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -174,7 +178,7 @@
 </table></div>
 <p><img alt="V8 三阶段训练 loss：数据集划分、最佳验证轮次与 SLICY 观察" src="assets/loss_curves/v8_three_stage_loss.png"/></p>
 <p>多变体阶段的验证 MSE 在第 66 轮最低。到第 100 轮，train / val / SLICY MSE 为 0.002059864 / 0.02789341 / 0.03122541。单看 SLICY，曲线最低点为第 44 轮的 0.0285418656。</p>
-<h2>3. SLICY 新几何评估</h2>
+<h2 id="section-3">3. SLICY 新几何评估</h2>
 <p>使用上节第 66 轮的多变体权重评估 SLICY。训练时仅 XVXA 样本参与反传，SLICY 在 <code>eval/no_grad</code> 下评估。SLICY 是训练外几何，θ = 45°、φ 从 0° 到 180°（间隔 10°）的 19 个入射方向与 A 训练角重合。</p>
 <p>V8A 在 SLICY 上的平均电流相对 L2 误差为 <strong>29.1377%</strong>，相对 PO 降低 <strong>55.1936%</strong>。表中各方向固定 θ = 45°。</p>
 <div class="table-scroll"><table>
@@ -330,7 +334,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2>4. V8A 第 66 轮扩展评估</h2>
+<h2 id="section-4">4. V8A 第 66 轮扩展评估</h2>
 <p>在 θ = 45°、φ = 0° 到 180°（间隔 10°）下，对三个 addTrain 几何分别测试 19 个方向。这三个几何均在 V8A 的训练与验证之外。表中误差为各方向完整复电流相对 L2 误差的均值。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -5025,7 +5029,7 @@
 </details>
 </details>
 <p>此外，<code>caseOther</code> 的九个独立几何平均电流误差从 PO 的 62.22% 降至 42.53%，降幅 31.64%。计入 Satellite4 的三个派生几何后，12 个几何的均值为 PO 62.47%、V8A 43.84%。各几何的 V8A 结果见第 6 节对照表。</p>
-<h2>5. 用 addTrain 八个几何续训 20 轮</h2>
+<h2 id="section-5">5. 用 addTrain 八个几何续训 20 轮</h2>
 <p><code>trainV8addTrain.py</code> 从 V8A 第 66 轮开始，用八个 addTrain 几何的 152 个样本续训。数据只设训练集，另用 SLICY 监测，按预定规则保存第 20 轮权重 <code>checkpoints/case1_1ghz_V8_eta_addTrain_epoch20.pt</code>。训练通过激活重算降低显存占用。</p>
 <p><img alt="addTrain 续训的 train 和 SLICY 修正量 MSE" src="assets/loss_curves/v8_addtrain_e20_loss.png"/></p>
 <details>
@@ -5143,7 +5147,7 @@
 </table></div>
 </details>
 <p>第 20 轮的训练 MSE 为 <strong>0.00786828</strong>，SLICY MSE 为 <strong>0.02674524</strong>。SLICY 电流误差由 29.14% 降至 27.55%，九个独立 caseOther 几何的均值由 42.53% 降至 40.26%。其中 Satellite2 的误差增加 1.21 个百分点，旋转后的 Satellite4 增加 0.57 个百分点。</p>
-<h2>6. 加入 caseOther 后继续训练</h2>
+<h2 id="section-6">6. 加入 caseOther 后继续训练</h2>
 <p><code>trainV8OtherSplit.py</code> 载入上一节的第 20 轮权重，再训练 20 轮。各几何均取相同的 19 个方向。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -9834,7 +9838,7 @@
 </details>
 <h3>DDGT-Net 论文对照</h3>
 <p>DDGT-Net 用 Green 特征构造区域间注意力偏置。论文的偏置消融采用常规随机样本划分，整几何泛化另设零样本测试，留出三个目标的全部样本。<a href="https://doi.org/10.1109/TAP.2026.3755052">论文表 II 和表 VI</a></p>
-<h2>7. Step 新几何测试</h2>
+<h2 id="section-7">7. Step 新几何测试</h2>
 <p>用上一节按验证 MSE 选出的第 17 轮权重，测试独立新建的组合 PEC 几何 Step。Step 仅用于此次测试。</p>
 <p>Step 网格有 12,936 个三角面元和 24 个标签。MoM 与 PO 数据通过面元覆盖和顺序校验。测试频率为 1 GHz，极化固定，θ = 45°，φ 从 0° 到 180°，间隔 10°。</p>
 <p>第 17 轮权重在 <strong>19/19</strong> 个方向的电流误差低于 PO，平均为 <strong>30.3423%</strong>，相对 PO 降低 <strong>56.0879%</strong>。</p>

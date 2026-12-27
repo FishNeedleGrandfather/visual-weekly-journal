@@ -58,7 +58,11 @@
     .plot-grid img { width: 100%; display: block; }
     .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
     .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
-    .journal-layout h1 { scroll-margin-top: 24px; }
+    .journal-layout :is(h1,h2) { scroll-margin-top: 24px; }
+    .entry-toc { margin: 16px 0 28px; padding: 14px 20px; border-left: 3px solid #32806c; background: #f4f9f7; }
+    .entry-toc strong { display: block; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+    .entry-toc a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; line-height: 1.5; color: #185d4d; text-decoration: none; overflow-wrap: anywhere; }
+    .entry-toc a:hover, .entry-toc a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
     .directory-link:hover, .directory-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
@@ -77,8 +81,8 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/17</h1>
-<h2>1. 五个固定几何的全角度训练（序号 17–19）</h2>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/17</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. 五个固定几何的全角度训练（序号 17–19）</a><a href="#section-2">2. 多变体 V7comb 训练（序号 20）</a><a href="#section-3">3. SLICY 泛化测试</a><a href="#section-4">4. 飞机泛化测试</a><a href="#section-5">5. case_single 泛化测试</a></nav>
+<h2 id="section-1">1. 五个固定几何的全角度训练（序号 17–19）</h2>
 <p>每个几何在 1 GHz、同一极化下仿真 629 个方向。θ 从 10° 到 90°，φ 从 0° 到 180°，间隔均为 5°。<code>trainV7AllAngle.py</code> 使用 <code>dataset_case1to5_allangle_eta.pt</code>，以四次 MG 调用预测归一化复电流修正量。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -158,7 +162,7 @@
 <p><img alt="序号 17 的训练与验证 MSE" src="assets/loss_curves/experiment_17_average.png"/></p>
 <p>表中训练 MSE 为当轮训练过程的均值。</p>
 </details>
-<h2>2. 多变体 V7comb 训练（序号 20）</h2>
+<h2 id="section-2">2. 多变体 V7comb 训练（序号 20）</h2>
 <p>五个 CAD 族各有 20 个变体，每个变体仿真 93 个方向。文件名中的首个 X/V/C 表示几何组，末个 X/V/C 表示角度组。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -348,17 +352,17 @@
 </tbody>
 </table></div>
 </details>
-<h2>3. SLICY 泛化测试</h2>
+<h2 id="section-3">3. SLICY 泛化测试</h2>
 <p>将同一份 V7comb 权重用于 SLICY、飞机和 <code>case_single</code> 三个训练外几何。三者均在 1 GHz、相同极化下取 θ = 45°、φ = 0° 至 180°（间隔 10°）的 19 个方向。可视化按三个电流实部分量的范数着色，电流误差按完整复电流计算。</p>
 <p>SLICY 有 74,762 个三角元。19 个方向的平均电流误差由 PO 的 <strong>65.03%</strong> 降至 <strong>53.12%</strong>，修正量 MSE 为 <strong>0.09888287</strong>。单站 RCS 以 MoM 电流积分曲线为参考，单次 PO、V7comb 和 FEKO 二次反射的 RMSE 分别为 17.21、3.82 和 3.66 dB。</p>
 <p>V7comb 相对 PO 的 RMSE 降低 13.40 dB（77.83%）。PO、MoM 与预测曲线来自三角元复电流积分，二次反射曲线由 FEKO 直接导出。</p>
 <p><img alt="SLICY 单站 RCS 完整对比" src="assets/weekly_journal/monostatic_slicy_comb.png"/></p>
 <p>下图单独比较 V7comb、二次反射与 MoM 在各方位的峰谷。</p>
 <p><img alt="SLICY 单站 RCS 去除 PO 后的对比" src="assets/weekly_journal/monostatic_slicy_comb_no_po.png"/></p>
-<h2>4. 飞机泛化测试</h2>
+<h2 id="section-4">4. 飞机泛化测试</h2>
 <p>飞机网格有 12,606 个三角元。V7comb 的平均电流误差为 <strong>70.77%</strong>，比 PO 的 64.39% 高 6.38 个百分点，这次电流预测失败。单站 RCS RMSE 从 8.05 dB 降至 5.78 dB，降低 2.27 dB（28.19%）。</p>
 <p><img alt="飞机单站 RCS：PO、MoM 与 V7comb 预测" src="assets/weekly_journal/monostatic_feiji_comb.png"/></p>
-<h2>5. case_single 泛化测试</h2>
+<h2 id="section-5">5. case_single 泛化测试</h2>
 <p><code>case_single</code> 有 12,120 个三角元。平均电流误差由 PO 的 <strong>69.30%</strong> 降至 <strong>25.03%</strong>，减少 44.26 个百分点（相对降幅 63.88%）。单站 RCS RMSE 从 24.26 dB 降至 1.48 dB，降低 22.78 dB（93.89%）。</p>
 <p><img alt="Case single 单站 RCS：PO、MoM 与 V7comb 预测" src="assets/weekly_journal/monostatic_single_comb.png"/></p></main></div></body>
 </html>

@@ -58,7 +58,11 @@
     .plot-grid img { width: 100%; display: block; }
     .plot-grid figure:only-child { width: min(100%, 760px); margin: auto; }
     .plot-grid figcaption { text-align: center; color: var(--muted); font-size: 13px; }
-    .journal-layout h1 { scroll-margin-top: 24px; }
+    .journal-layout :is(h1,h2) { scroll-margin-top: 24px; }
+    .entry-toc { margin: 16px 0 28px; padding: 14px 20px; border-left: 3px solid #32806c; background: #f4f9f7; }
+    .entry-toc strong { display: block; margin-bottom: 4px; color: var(--muted); font-size: 14px; }
+    .entry-toc a { display: block; width: fit-content; padding: 4px 0; font-size: 15px; line-height: 1.5; color: #185d4d; text-decoration: none; overflow-wrap: anywhere; }
+    .entry-toc a:hover, .entry-toc a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
     .journal-layout main > h1 ~ h1 { margin-top: 58px; padding-top: 26px; border-top: 2px solid var(--line); }
     .directory-link { display: inline-flex; margin: 0 0 18px 8px; padding: 7px 11px; border: 1px solid var(--line); border-radius: 5px; background: #f7faf9; color: #2768ad; font-size: 13px; font-weight: 650; text-decoration: none; }
     .directory-link:hover, .directory-link:focus-visible { border-color: #9fc5b9; background: #eaf4f0; outline: none; }
@@ -77,8 +81,8 @@
   <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}, svg: {fontCache: 'global'}};</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
-<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/24</h1>
-<h2>1. 三个简单几何的迁移训练与 SLICY 验证（序号 21）</h2>
+<body><div class="journal-layout"><aside class="journal-sidebar"><p class="journal-sidebar-title">周志目录</p><nav aria-label="周志目录"><a href="weekly_journal_2026-11-10.html">周志 2026/11/10</a><a href="weekly_journal_2026-11-17.html">周志 2026/11/17</a><a href="weekly_journal_2026-11-24.html">周志 2026/11/24</a><a href="weekly_journal_2026-12-08.html">周志 2026/12/08</a><a href="weekly_journal_2026-12-15.html">周志 2026/12/15</a><a href="weekly_journal_2026-12-22.html">周志 2026/12/22</a><a href="weekly_journal_2026-12-29.html">周志 2026/12/29</a></nav></aside><main><a class="home-link" href="https://fishneedlegrandfather.github.io/visual/">← 返回首页</a><h1>周志 2026/11/24</h1><nav aria-label="本篇目录" class="entry-toc"><strong>本篇目录</strong><a href="#section-1">1. 三个简单几何的迁移训练与 SLICY 验证（序号 21）</a><a href="#section-2">2. 九个新几何的泛化测试（序号 22）</a><a href="#section-3">3. Satellite4 的旋转与平移测试</a></nav>
+<h2 id="section-1">1. 三个简单几何的迁移训练与 SLICY 验证（序号 21）</h2>
 <p>从 V7comb 权重出发，在五个原有 CAD 族中各取一个训练变体，再加入 LayerCircle、LayerCylinder 和 ThreeAngle。图中前八个几何用于训练，右下角的 SLICY 用于验证和选参。各几何均为 1 GHz，取 θ = 45°、φ = 0° 到 180° 的 19 个方向。</p>
 <div class="table-scroll"><table class="model-gallery">
 <thead>
@@ -315,7 +319,7 @@
 </table></div>
 <p><code>trainV7addTrain.py</code> 使用八个几何训练，以 SLICY 验证。固定第 18 轮权重，以 <code>MG_num=4</code> 复算，修正量 MSE 为 0.048993023。</p>
 </details>
-<h2>2. 九个新几何的泛化测试（序号 22）</h2>
+<h2 id="section-2">2. 九个新几何的泛化测试（序号 22）</h2>
 <p>测试使用独立于训练和选参的九个几何。数据采用 1 GHz、固定极化和统一的 $\eta_0$ 归一化，沿用上节的 19 个方向。<code>caseSLICY/export_slicy_visualization.py</code> 分别载入 V7comb 第 100 轮与 addTrain 第 18 轮权重，以 <code>MG_num=4</code> 在同一批 MoM/PO 配对数据上推理。</p>
 <p>电流列为完整复电流相对 MoM 的平均 L2 误差，RCS 列为电流积分曲线相对 MoM 的 RMSE（dB）。<strong>✘</strong> 表示至少一个模型有一项指标高于 PO。</p>
 <div class="table-scroll"><table>
@@ -1885,7 +1889,7 @@
 </table></div>
 <p>V7comb / addTrain 的平均修正量 MSE 为 <strong>0.094490</strong> / <strong>0.070036</strong>。addTrain 在 19/19 个方向的电流误差较低，在 11/19 个方向的 RCS 绝对误差较低。</p>
 </details>
-<h2>3. Satellite4 的旋转与平移测试</h2>
+<h2 id="section-3">3. Satellite4 的旋转与平移测试</h2>
 <p>对原版、旋转 −60° 和两种平移（u1、u2）分别复算相同的 19 个方向。表中每一行均以该几何自身的 MoM 为参考。</p>
 <div class="table-scroll"><table>
 <thead>
