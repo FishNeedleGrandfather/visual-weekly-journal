@@ -4,12 +4,18 @@
 nav,#angles{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}nav button.on,#angles button.on{background:#184669;color:#fff;border-color:#184669}#angles button{padding:4px 10px}nav button{font-weight:600}#angles span{margin-right:5px}aside h2{font-size:15px;margin:0 0 6px}aside table td:first-child,aside table th:first-child{text-align:left}aside tbody tr{cursor:default}aside tbody tr:hover{background:none}aside table{margin-bottom:12px}aside td,aside th{padding:7px 4px}#info{margin:0 0 14px;min-height:0}#info div{white-space:nowrap}#values td:last-child{font-weight:bold;color:#0069b7}#note{font-size:13px;color:#47657c;margin-top:8px}canvas{height:426px}#angles button{flex:1;max-width:66px} @media(max-width:780px){canvas{height:clamp(310px,90vw,400px)}nav button{padding:5px 7px;font-size:13px}#angles span{width:100%}#angles button{padding:5px 0;font-size:13px}aside th,aside td{padding:4px}#info{margin:0 0 8px;padding:8px}aside table{margin-bottom:8px}}
 #layers{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:10px}#layers button{flex:1;max-width:85px;padding:5px 2px}
  #layers button.on{color:white;background:#184669;border-color:#184669}#layers b{margin-right:7px}#fields{margin-top:10px;color:#274c68}#readout{font-size:13px;font-variant-numeric:tabular-nums;margin-top:6px}#ramp{height:10px;border-radius:3px}#ticks{display:flex;justify-content:space-between;font-size:12px}.legendJ[hidden]{display:none}.legendJ{display:grid;grid-template-columns:1fr auto;align-items:start;gap:15px}.legendJ>span{font-size:13px}#scene{min-width:0}canvas{height:clamp(410px,45vw,540px)}@media(max-width:780px){canvas{height:clamp(320px,90vw,410px)}#layers b{width:100%}#layers button{max-width:none}.legendJ{gap:8px}}
- #ticks{font-size:clamp(9px,1.45vw,12px);font-variant-numeric:tabular-nums} @media(max-width:470px){#ticks span:nth-child(even){display:none}} </style>
-<main><header><h1>SLICY · 旋转对照</h1><div id="legend"><b class="blue">⟶ <i style="font-family:Cambria Math">k&#770;</i> 传播方向</b><b class="orange">⟶ Ê 电场方向</b></div></header>
+ #ticks{font-size:clamp(9px,1.45vw,12px);font-variant-numeric:tabular-nums} @media(max-width:470px){#ticks span:nth-child(even){display:none}} #angles.sync{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr))}
+#angles.sync>span{grid-column:1/-1}
+#angles.sync button{max-width:none;padding:7px 3px;font:600 13px/1.5 "Segoe UI",sans-serif}
+#angles.sync small{display:block;font-size:12px;font-weight:400;opacity:.84;color:inherit}
+#sourceAngle{font-size:13px;margin:4px 0 8px;color:#42627a}
+@media(max-width:480px){#angles.sync{grid-template-columns:repeat(2,minmax(0,1fr))}#angles.sync button{font-size:12px}}
+</style>
+<main><header><h1>SLICY · 旋转对照</h1><div id="legend"><b style="color:#447da3">⟶ 其他来波</b><b class="blue">⟶ <i style="font-family:Cambria Math">k&#770;</i> 传播方向</b><b class="orange">⟶ Ê 电场方向</b></div></header>
 <nav aria-label="旋转方式"><button id="rot">目标与入射场同步旋转</button><button id="roll0">仅旋转目标</button></nav><div id="angles"><span>原始入射角 θ₁ = 45°，φ₁</span></div><div id="layers" role="group" aria-label="电流显示"><b>t = 0 · |Re J|</b><button>无电流</button><button>PO</button><button>预测</button><button>MoM</button></div><article><div id="scene"><section><canvas id="cv" aria-label="旋转后的 SLICY 网格与七组入射场，拖动改变观察视角"></canvas><div class="bar"><span>拖动旋转 · 滚轮缩放</span><span><button id="reset">视角复位</button></span></div></section><div id="fields" hidden><div class="legendJ" id="legendJ"><div><div id="ramp"></div><div id="ticks"></div></div><span>A/m</span></div>
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px"><label for="limitJ">色标上限</label><input type="range" id="limitJ" min="1" step="1" style="flex:1;min-width:90px;width:110px"><button id="p99J" title="三组面元合并后的第 99 百分位">P99</button><button id="maxJ">共同最大值</button></div>
 <div id="readout" aria-live="polite"></div></div></div>
-<aside aria-live="polite"><h2>实际入射角与极化角</h2><table><thead><tr><th>θ</th><th>φ</th><th>α</th></tr></thead><tbody id="actual"></tbody></table><div id="info"></div>
+<aside aria-live="polite"><h2>实际入射角与极化角</h2><table><thead><tr><th>θ</th><th>φ</th><th>α</th></tr></thead><tbody id="actual"></tbody></table><div id="sourceAngle"></div><div id="info"></div>
 <h2>该方向的误差 · V9SpIn 第 13 轮</h2>
 <table><thead><tr><th>指标</th><th>PO</th><th>V9</th></tr></thead><tbody id="values"></tbody></table>
 <div id="gain"></div><div id="note"></div></aside></article><footer>目标均绕 (1, 0, 1) 旋转 90°。切换方式时保留原始入射角和观察视角。两箭头在三维空间中正交。</footer></main>
@@ -87,7 +93,17 @@ const layers=[...$('layers').querySelectorAll('button')];
  const choices=waves.map((w,i)=>{const b=document.createElement('button');b.textContent=(i*30)+'°';b.onclick=()=>select(i);$('angles').appendChild(b);return b});
 function mark(b,active){b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active))}
 function select(i){
- sel=i;waves=sets[mode];loadFields();choices.forEach((b,j)=>mark(b,i===j));
+ sel=i;waves=sets[mode];loadFields();const sync=mode==='rot';
+ $('angles').classList.toggle('sync',sync);
+ $('angles').firstElementChild.textContent=sync?'旋转后的入射角':'原始入射角 θ₁ = 45°，φ₁';
+ const original=j=>'（原 θ=45°，φ='+(j*30)+'°）';
+ choices.forEach((b,j)=>{
+  const [t,p]=waves[j].angles;
+  b.innerHTML=sync?'θ='+fmt(t)+'，φ='+fmt(p)+'<small>'+original(j)+'</small>':(j*30)+'°';
+  mark(b,i===j)
+ });
+ $('sourceAngle').hidden=!sync;
+ $('sourceAngle').textContent=sync?original(i):'';
  for(const name of ['rot','roll0'])mark($(name),mode===name);
  const {k,e,angles,values:[po,v9,gain,rpo,rv]}=waves[i];
  $('actual').innerHTML='<tr>'+angles.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>';
@@ -118,7 +134,7 @@ g.putImageData(im,0,0);
  }
  return z}
 function draw(){frame=0;let W=cv.clientWidth,H=cv.clientHeight,d=drag?1:Math.min(2,Math.max(1.5,devicePixelRatio));cv.width=Math.round(W*d);cv.height=Math.round(H*d);
-const {sin,cos}=Math,C=[cos(az)*cos(el),sin(az)*cos(el),sin(el)],R=[-sin(az),cos(az),0],U=cross(C,R),x=W*.5,y=H*.61,s=Math.min(W/10.8,(H-45)/8.1)*zoom;
+const {sin,cos}=Math,C=[cos(az)*cos(el),sin(az)*cos(el),sin(el)],R=[-sin(az),cos(az),0],U=cross(C,R),x=W*.5,y=H*.5,s=Math.min(W/10.8,(H-16)/8.6)*zoom;
 const data=layer<0?null:fieldCache.get(fieldKey);
  fieldMap=data?new Int32Array(cv.width*cv.height).fill(-1):null;
  colorScale(data);readJ();
@@ -156,7 +172,11 @@ for(let i=0;i<3;i++){
 }
 g.restore();
 g.font=W<440?'bold 11px Segoe UI':'bold 13px Segoe UI';
-hits=[];waves.forEach(({k,e},i)=>{if(i!==sel)return;
+hits=[];
+g.save();g.globalAlpha=.64;
+waves.forEach(({k},i)=>{if(i!==sel)arrow(project(k,-4.1*s),project(k,-2.25*s),'#58b3ed',2.3)});
+g.restore();
+waves.forEach(({k,e},i)=>{if(i!==sel)return;
 const a=project(k,-4.1*s),b=project(k,-2.25*s),c=project(e,(1.15)*s,a);
 g.strokeStyle='#7baacf';g.lineWidth=1;g.setLineDash([3,5]);g.beginPath();g.moveTo(...b);g.lineTo(...project(k,-1.8*s));g.stroke();g.setLineDash([]);
 arrow(a,b,blue,3);arrow(a,c,orange,3);
