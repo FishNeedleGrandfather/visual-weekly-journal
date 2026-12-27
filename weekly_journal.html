@@ -10325,6 +10325,7 @@ function fitCurrentViewer(frame) {
 <p><img alt="OnlyBody 对照" src="assets/weekly_journal/dec29/OnlyBody_V8_V9_comparison.png"/></p>
 <h2 id="section-3">3. 局部误差与 MSE</h2>
 <p>横轴按真实修正幅度分组，绿色背景表示各组占全部「面元 × 入射方向」样本的比例。纵轴单位为 mA/m。三条曲线都先对每个样本的复电流差取二范数，再对同组样本求算术平均，用 ⟨·⟩ 表示。</p>
+<p>记真实修正量为 <b>y</b> = <i>J</i><sub>MoM</sub> − <i>J</i><sub>PO</sub>，预测修正量为 <b>ŷ</b> = <i>J</i><sub>pred</sub> − <i>J</i><sub>PO</sub>。两者都包含三个复电流分量。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -10336,22 +10337,25 @@ function fitCurrentViewer(frame) {
 <tbody>
 <tr>
 <td>🟠 橙色</td>
-<td><span style="white-space:nowrap">⟨‖<i>J</i><sub>MoM</sub> − <i>J</i><sub>PO</sub>‖₂⟩</span></td>
-<td>PO 与 MoM 相差多少，即实际需要修正多少</td>
+<td><span style="white-space:nowrap">⟨‖<b>y</b>‖₂⟩ = ⟨‖<i>J</i><sub>MoM</sub> − <i>J</i><sub>PO</sub>‖₂⟩</span></td>
+<td>实际需要修正多少</td>
 </tr>
 <tr>
 <td>🟣 紫色</td>
-<td><span style="white-space:nowrap">⟨‖<i>J</i><sub>pred</sub> − <i>J</i><sub>PO</sub>‖₂⟩</span></td>
+<td><span style="white-space:nowrap">⟨‖<b>ŷ</b>‖₂⟩ = ⟨‖<i>J</i><sub>pred</sub> − <i>J</i><sub>PO</sub>‖₂⟩</span></td>
 <td>网络实际修正了多少</td>
 </tr>
 <tr>
 <td>🔵 蓝色</td>
-<td><span style="white-space:nowrap">⟨‖<i>J</i><sub>MoM</sub> − <i>J</i><sub>pred</sub>‖₂⟩</span></td>
+<td><span style="white-space:nowrap">⟨‖<b>y</b> − <b>ŷ</b>‖₂⟩ = ⟨‖<i>J</i><sub>MoM</sub> − <i>J</i><sub>pred</sub>‖₂⟩</span></td>
 <td>修正后还剩多少误差</td>
 </tr>
 </tbody>
 </table></div>
 <p>橙线与紫线重合只说明平均修正幅度相同。若方向或相位有偏差，蓝线仍可能很高。预测完全准确时，蓝线为零。</p>
+<p><strong>蓝线与训练 MSE 有什么关系？</strong> 蓝线取组内误差幅度的平均值。训练时先将每个面元的误差幅度平方，再对该入射样本的全部 N 个面元求平均。若电流以 A/m 表示，计入 η₀ 归一化后，单个样本的损失为</p>
+<p style="text-align:center;max-width:none"><b>MSE = η₀² / (6N) × ∑ᵢ ‖yᵢ − ŷᵢ‖₂²</b></p>
+<p>分母中的 6 来自三个复电流分量各自的实部和虚部。直接将蓝线读数平方会丢失组内误差的差异，因此无法据此还原训练 MSE。</p>
 <p><img alt="局部修正幅度、剩余误差与分布" src="assets/weekly_journal/dec29/local_error_curves_heatmap.png"/></p>
 <p>将复电流修正量的实部和虚部合成六维向量后，可以把预测误差分为幅度偏差和方向、相位偏差。对原姿态 SLICY 中真实修正幅度为 4–6 mA/m 的面元，方向和相位偏差占剩余平方误差的 <strong>70.94%</strong>。</p>
 <p>当预测方向或相位有偏差时，减小预测幅度可能降低 MSE。这是模型低估修正幅度的一种可能解释。</p>
