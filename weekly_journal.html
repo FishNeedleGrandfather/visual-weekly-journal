@@ -11072,8 +11072,8 @@ function fitCurrentViewer(frame) {
 </table></div>
 </details>
 <h2 id="section-6">6. V11 网络设计</h2>
-<p>两版代码均已完成，尚未正式训练。两版都移除了 MG 内 G1、G2 和后处理中的全部 CoupleExchange，保留 G0 的 LocalExchange 和 DownBlock 跨层注意力。后处理只执行 LocalExchange。</p>
-<p>两版都计划从第 5 节全消融组的第 22 轮最佳权重初始化，沿用 SpIn 数据划分，共享同一套 MG 参数并调用 4 次。首轮试验计划以 10⁻⁴ 的学习率训练 5 轮。</p>
+<p>两版都移除了 MG 内 G1、G2 和后处理中的全部 CoupleExchange，保留 G0 的 LocalExchange 和 DownBlock 跨层注意力。后处理只执行 LocalExchange。</p>
+<p>两版沿用 SpIn 数据划分，共享同一套 MG 参数并调用 4 次。V11_1 从已有权重续训，V11_2 随机初始化，因此分别观察各自的训练过程。</p>
 <p>记 $i$ 为源节点，$j$ 为接收节点。每个注意力头的维度为 32，内容得分为</p>
 <div class="math-block">$$S_{ji}=\frac{Q_j\cdot K_i}{\sqrt{32}}.$$</div>
 <p>将复标量 Green 函数的实部和虚部输入 MLP，得到各头的偏置，随后将对角线置零。</p>
@@ -11083,10 +11083,385 @@ function fitCurrentViewer(frame) {
 <p>在内容得分与 Green 偏置相加后，用每个头的温度 $T_h$ 调节权重分布。</p>
 <div class="math-block">$$O_j^{(h)}=\sum_i \operatorname{softmax}_i\!\left(\frac{S_{ji}+\alpha B_{ji}}{T_h}\right)V_i.$$</div>
 <p>令 $T_h=\exp(\tau_h)$，初始 $\tau_h=0$，因此温度从 1 开始。G1 和 G2 各有 8 个头，分别学习独立温度，共新增 16 个参数，四次 MG 调用共享这些参数。</p>
+<p><strong>训练结果</strong>　从第 5 节移除全部 CE 的第 22 轮最佳权重出发，以 10⁻⁴ 的学习率续训 20 轮。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">起点</th>
+<th style="text-align: right;">第 20 轮</th>
+<th style="text-align: right;">相对变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练 MSE</td>
+<td style="text-align: right;">0.003839（第 1 轮）</td>
+<td style="text-align: right;">0.002950</td>
+<td style="text-align: right;">−23.15%</td>
+</tr>
+<tr>
+<td>验证 MSE</td>
+<td style="text-align: right;">0.022694（第 0 轮）</td>
+<td style="text-align: right;">0.022982</td>
+<td style="text-align: right;">+1.27%</td>
+</tr>
+<tr>
+<td>SLICY MSE</td>
+<td style="text-align: right;">0.012441（第 0 轮）</td>
+<td style="text-align: right;">0.012819</td>
+<td style="text-align: right;">+3.04%</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 20 轮，16 个注意力头的温度分布在 <strong>0.979～1.029</strong>。训练误差下降，验证集和 SLICY 观察集均未见收益。续训时其他网络参数也在更新，温度的独立影响仍待对照实验确认。</p>
+<details>
+<summary>V11_1 · 逐轮 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">学习率</th>
+<th style="text-align: right;">训练</th>
+<th style="text-align: right;">验证</th>
+<th style="text-align: right;">SLICY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.022694</td>
+<td style="text-align: right;">0.012441</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003839</td>
+<td style="text-align: right;">0.022702</td>
+<td style="text-align: right;">0.012487</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003716</td>
+<td style="text-align: right;">0.022709</td>
+<td style="text-align: right;">0.012485</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003633</td>
+<td style="text-align: right;">0.022720</td>
+<td style="text-align: right;">0.012490</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003566</td>
+<td style="text-align: right;">0.022735</td>
+<td style="text-align: right;">0.012497</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003507</td>
+<td style="text-align: right;">0.022747</td>
+<td style="text-align: right;">0.012508</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003455</td>
+<td style="text-align: right;">0.022760</td>
+<td style="text-align: right;">0.012521</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003406</td>
+<td style="text-align: right;">0.022775</td>
+<td style="text-align: right;">0.012539</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003361</td>
+<td style="text-align: right;">0.022789</td>
+<td style="text-align: right;">0.012556</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003318</td>
+<td style="text-align: right;">0.022806</td>
+<td style="text-align: right;">0.012571</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003278</td>
+<td style="text-align: right;">0.022827</td>
+<td style="text-align: right;">0.012596</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003239</td>
+<td style="text-align: right;">0.022842</td>
+<td style="text-align: right;">0.012616</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003202</td>
+<td style="text-align: right;">0.022859</td>
+<td style="text-align: right;">0.012639</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003167</td>
+<td style="text-align: right;">0.022878</td>
+<td style="text-align: right;">0.012663</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003133</td>
+<td style="text-align: right;">0.022893</td>
+<td style="text-align: right;">0.012685</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003100</td>
+<td style="text-align: right;">0.022905</td>
+<td style="text-align: right;">0.012704</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003068</td>
+<td style="text-align: right;">0.022921</td>
+<td style="text-align: right;">0.012728</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003037</td>
+<td style="text-align: right;">0.022932</td>
+<td style="text-align: right;">0.012749</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.003007</td>
+<td style="text-align: right;">0.022947</td>
+<td style="text-align: right;">0.012771</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.002978</td>
+<td style="text-align: right;">0.022962</td>
+<td style="text-align: right;">0.012800</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.002950</td>
+<td style="text-align: right;">0.022982</td>
+<td style="text-align: right;">0.012819</td>
+</tr>
+</tbody>
+</table></div>
+</details>
 <h3>6.2 V11_2：在 softmax 外乘入 Green 项和源面积</h3>
 <p>这一版不引入温度。先对内容得分做 softmax，再乘以 Green 项和源节点的归一化面积。</p>
 <div class="math-block">$$O_j^{(h)}=\sum_i \operatorname{softmax}_i(S_{ji})\,\alpha B_{ji}\,V_i\,\frac{A_i}{(\lambda/10)^2}.$$</div>
-<p>$A_i$ 是源节点在当前层的聚合面积，$\lambda$ 是波长。最终系数可以为正或负，系数之和也不再限定为 1。这一版同时改变了 Green 项的位置和面积加权方式，效果待训练验证。</p>
+<p>$A_i$ 是源节点在当前层的聚合面积，$\lambda$ 是波长。最终系数可以为正或负，系数之和也不再限定为 1。这一版同时改变了 Green 项的位置和面积加权方式。</p>
+<p><strong>训练结果</strong>　随机初始化，以 10⁻³ 的学习率开始训练。第 13 轮验证 MSE 最低，为 <strong>0.074976</strong>，同轮 SLICY MSE 为 <strong>0.063883</strong>。</p>
+<p>第 15 轮损失突变，第 16 轮起训练、验证和 SLICY 的 MSE 均接近各自的 PO 基线。第 21 轮将学习率降至 10⁻⁴，第 22 轮仍未恢复，提前停止训练。仅凭损失曲线无法确认是否发生梯度爆炸。</p>
+<details>
+<summary>V11_2 · 逐轮 MSE</summary>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">轮次</th>
+<th style="text-align: right;">学习率</th>
+<th style="text-align: right;">训练</th>
+<th style="text-align: right;">验证</th>
+<th style="text-align: right;">SLICY</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.122798</td>
+<td style="text-align: right;">0.097552</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.106518</td>
+<td style="text-align: right;">0.098136</td>
+<td style="text-align: right;">0.080171</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.099189</td>
+<td style="text-align: right;">0.089097</td>
+<td style="text-align: right;">0.074252</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.088861</td>
+<td style="text-align: right;">0.083426</td>
+<td style="text-align: right;">0.070684</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.085703</td>
+<td style="text-align: right;">0.082069</td>
+<td style="text-align: right;">0.069610</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.083659</td>
+<td style="text-align: right;">0.080454</td>
+<td style="text-align: right;">0.067949</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.081575</td>
+<td style="text-align: right;">0.079237</td>
+<td style="text-align: right;">0.067020</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.080170</td>
+<td style="text-align: right;">0.078389</td>
+<td style="text-align: right;">0.066184</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.078739</td>
+<td style="text-align: right;">0.077417</td>
+<td style="text-align: right;">0.065334</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.077698</td>
+<td style="text-align: right;">0.076905</td>
+<td style="text-align: right;">0.065389</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.076857</td>
+<td style="text-align: right;">0.076516</td>
+<td style="text-align: right;">0.064844</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.076057</td>
+<td style="text-align: right;">0.075856</td>
+<td style="text-align: right;">0.064423</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.076041</td>
+<td style="text-align: right;">0.076996</td>
+<td style="text-align: right;">0.065294</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.076432</td>
+<td style="text-align: right;">0.074976</td>
+<td style="text-align: right;">0.063883</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.074735</td>
+<td style="text-align: right;">0.076380</td>
+<td style="text-align: right;">0.065126</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.118963</td>
+<td style="text-align: right;">0.119266</td>
+<td style="text-align: right;">0.093997</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.123103</td>
+<td style="text-align: right;">0.119267</td>
+<td style="text-align: right;">0.093998</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.123103</td>
+<td style="text-align: right;">0.119267</td>
+<td style="text-align: right;">0.093998</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.123103</td>
+<td style="text-align: right;">0.119267</td>
+<td style="text-align: right;">0.093999</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.123104</td>
+<td style="text-align: right;">0.119267</td>
+<td style="text-align: right;">0.093999</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10⁻³</td>
+<td style="text-align: right;">0.123104</td>
+<td style="text-align: right;">0.119267</td>
+<td style="text-align: right;">0.093999</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.123101</td>
+<td style="text-align: right;">0.119264</td>
+<td style="text-align: right;">0.093995</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">10⁻⁴</td>
+<td style="text-align: right;">0.123101</td>
+<td style="text-align: right;">0.119264</td>
+<td style="text-align: right;">0.093995</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p><img alt="V11_1 续训 20 轮与 V11_2 随机初始化训练 22 轮的 MSE 曲线" src="assets/weekly_journal/dec29/V11_1_2_SpIn_loss.png"/></p>
 <h2 id="section-7">7. 后续设想</h2>
 <ul>
 <li>去掉注意力中的 QK 点积，仅用 Bias 决定权重。</li>
