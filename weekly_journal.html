@@ -11501,6 +11501,36 @@ function fitCurrentViewer(frame) {
 </tbody>
 </table></div>
 </details>
+<h3>5.3 新几何泛化能力测试</h3>
+<p>在 12 个未参与训练和验证的外部目标上测试，每个目标 24 个方向，共 288 组。加入 NoCE 第 16 轮，检查第 22 轮的表现是否因继续训练而过拟合。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">V9SpIn E20</th>
+<th style="text-align: right;">NoCE E16</th>
+<th style="text-align: right;">NoCE E22</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均电流相对 L2 误差</td>
+<td style="text-align: right;">43.01%</td>
+<td style="text-align: right;">47.18%</td>
+<td style="text-align: right;">46.70%</td>
+</tr>
+<tr>
+<td>单站总 RCS MAE</td>
+<td style="text-align: right;">3.29 dB</td>
+<td style="text-align: right;">4.41 dB</td>
+<td style="text-align: right;">4.23 dB</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="12 个外部目标的电流相对 L2 误差" src="assets/weekly_journal/dec29/current.png"/></p>
+<p><img alt="12 个外部目标的单站总 RCS MAE" src="assets/weekly_journal/dec29/rcs.png"/></p>
+<p>NoCE 从第 16 轮续训到第 22 轮，10/12 个目标的电流误差改善，8/12 个目标的 RCS 误差改善。这段续训未出现整体退化。</p>
+<p>完整网络在 12 个目标上的电流误差均更低，提示 CE 对跨几何泛化可能很重要，支持保留 CE。两组额外训练轮数不同，仍无法完全排除更早的过拟合或单独归因于 CE。</p>
 <h2 id="section-6">6. V11 网络设计</h2>
 <p>两版都移除了 MG 内 G1、G2 和后处理中的全部 CoupleExchange，保留 G0 的 LocalExchange 和 DownBlock 跨层注意力。后处理只执行 LocalExchange。</p>
 <p>两版沿用 SpIn 数据划分，共享同一套 MG 参数并调用 4 次。V11_1 从已有权重续训，V11_2 随机初始化，因此分别观察各自的训练过程。</p>
