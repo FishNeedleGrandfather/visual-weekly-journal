@@ -11922,6 +11922,64 @@ function fitCurrentViewer(frame) {
 </table></div>
 </details>
 <p><img alt="V11_1 续训 20 轮与 V11_2 随机初始化训练 22 轮的 MSE 曲线" src="assets/weekly_journal/dec29/V11_1_2_SpIn_loss.png"/></p>
+<h3>6.3 V11_3 网络设计与分阶段训练</h3>
+<h4>网络设计与 NoCE 权重续训</h4>
+<p>V11_3 移除全部 CE，在 MG 内的 G1、G2 按头计算</p>
+<div class="math-block">$$O_j^{(h)}=\sum_i \operatorname{sigmoid}(S_{ji}+\alpha B_{ji})\sin(kR_{ji}+b_h)V_i\frac{A_i}{\lambda^2}.$$</div>
+<p>沿用本节的源节点 $i$、接收节点 $j$ 和内容得分 $S_{ji}$、Green 偏置 $B_{ji}$。$R_{ji}$ 为节点间距离，$k$ 为波数，$A_i$ 为源节点聚合面积。门控与带正负号的传播相位分别计算，取消 softmax 的跨源归一化。G1、G2 各有 8 个独立可学习相位偏移 $b_h$，初始均为 0。</p>
+<p>从 NoCE 第 22 轮权重出发，在 SpIn 上以 10⁻⁴ 续训 20 轮，梯度范数裁剪阈值为 1。第一轮约 0.8% 的更新触发裁剪，后续均未触发。验证 MSE 从 0.231151 降至 0.032747，SLICY MSE 从 0.193102 降至 0.025136，第 20 轮训练 MSE 为 0.014528。</p>
+<p><img alt="V11_3 从 NoCE 第 22 轮权重续训的损失曲线" src="assets/weekly_journal/dec29/V11_3_loss.png"/></p>
+<h4>五阶段训练</h4>
+<p>以上述 V11_3 第 20 轮为起点，依次加载前一阶段最佳权重。每阶段重新建立 Adam，初始学习率为 10⁻³。前三阶段验证损失分别连续 20、20、8 轮未改善时将学习率减半，后两阶段保持固定学习率。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th style="text-align: right;">计划轮数</th>
+<th style="text-align: right;">选用 epoch</th>
+<th style="text-align: right;">Val MSE</th>
+<th style="text-align: right;">SLICY MSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Initial</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">0.007864</td>
+<td style="text-align: right;">0.078450</td>
+</tr>
+<tr>
+<td>AllAngle</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">139</td>
+<td style="text-align: right;">0.005274</td>
+<td style="text-align: right;">0.072453</td>
+</tr>
+<tr>
+<td>A</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0.020138</td>
+<td style="text-align: right;">0.032027</td>
+</tr>
+<tr>
+<td>addTrain</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.024215</td>
+</tr>
+<tr>
+<td>SpIn</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">进行中</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>addTrain 按轮末训练集评估损失选取第 9 轮，train_eval 为 0.005726。前四阶段观察 SLICY 的 19 个方向，SpIn 观察 24 个方向，SLICY 仅用于观察。V9 从随机初始化开始，两者的训练起点不同。</p>
 <h2 id="section-7">7. 后续设想</h2>
 <ul>
 <li>去掉注意力中的 QK 点积，仅用 Bias 决定权重。</li>
