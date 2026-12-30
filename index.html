@@ -11931,55 +11931,166 @@ function fitCurrentViewer(frame) {
 <p><img alt="V11_3 从 NoCE 第 22 轮权重续训的损失曲线" src="assets/weekly_journal/dec29/V11_3_loss.png"/></p>
 <h4>五阶段训练</h4>
 <p>以上述 V11_3 第 20 轮为起点，依次加载前一阶段最佳权重。每阶段重新建立 Adam，初始学习率为 10⁻³。前三阶段验证损失分别连续 20、20、8 轮未改善时将学习率减半，后两阶段保持固定学习率。</p>
+<p>V9 从随机权重起步，V11_3 从单阶段训练后的权重起步。表中列出各阶段选中轮次的 MSE。SLICY 仅用于观察，前四阶段取 19 个方向，SpIn 取 24 个方向。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
 <th>阶段</th>
-<th style="text-align: right;">计划轮数</th>
-<th style="text-align: right;">选用 epoch</th>
-<th style="text-align: right;">Val MSE</th>
-<th style="text-align: right;">SLICY MSE</th>
+<th>模型</th>
+<th style="text-align: right;">总轮数</th>
+<th style="text-align: right;">选中轮次</th>
+<th style="text-align: right;">Train</th>
+<th style="text-align: right;">Val</th>
+<th style="text-align: right;">SLICY</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Initial</td>
+<td>V9</td>
+<td style="text-align: right;">767</td>
+<td style="text-align: right;">697</td>
+<td style="text-align: right;">0.009554</td>
+<td style="text-align: right;">0.027732</td>
+<td style="text-align: right;">0.089909</td>
+</tr>
+<tr>
+<td>Initial</td>
+<td>V11_3</td>
 <td style="text-align: right;">300</td>
 <td style="text-align: right;">300</td>
+<td style="text-align: right;">0.003528</td>
 <td style="text-align: right;">0.007864</td>
 <td style="text-align: right;">0.078450</td>
 </tr>
 <tr>
 <td>AllAngle</td>
+<td>V9</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">0.000986</td>
+<td style="text-align: right;">0.010722</td>
+<td style="text-align: right;">0.041805</td>
+</tr>
+<tr>
+<td>AllAngle</td>
+<td>V11_3</td>
 <td style="text-align: right;">150</td>
 <td style="text-align: right;">139</td>
+<td style="text-align: right;">0.000861</td>
 <td style="text-align: right;">0.005274</td>
 <td style="text-align: right;">0.072453</td>
 </tr>
 <tr>
 <td>A</td>
+<td>V9</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">0.002881</td>
+<td style="text-align: right;">0.026592</td>
+<td style="text-align: right;">0.027036</td>
+</tr>
+<tr>
+<td>A</td>
+<td>V11_3</td>
 <td style="text-align: right;">50</td>
 <td style="text-align: right;">27</td>
+<td style="text-align: right;">0.003745</td>
 <td style="text-align: right;">0.020138</td>
 <td style="text-align: right;">0.032027</td>
 </tr>
 <tr>
 <td>addTrain</td>
+<td>V9</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.005583</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0.023705</td>
+</tr>
+<tr>
+<td>addTrain</td>
+<td>V11_3</td>
 <td style="text-align: right;">10</td>
 <td style="text-align: right;">9</td>
+<td style="text-align: right;">0.006265</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">0.024215</td>
 </tr>
 <tr>
 <td>SpIn</td>
+<td>V9</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0.006211</td>
+<td style="text-align: right;">0.023727</td>
+<td style="text-align: right;">0.013643</td>
+</tr>
+<tr>
+<td>SpIn</td>
+<td>V11_3</td>
 <td style="text-align: right;">10</td>
-<td style="text-align: right;">进行中</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">—</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0.005877</td>
+<td style="text-align: right;">0.019712</td>
+<td style="text-align: right;">0.012647</td>
 </tr>
 </tbody>
 </table></div>
-<p>addTrain 按轮末训练集评估损失选取第 9 轮，train_eval 为 0.005726。前四阶段观察 SLICY 的 19 个方向，SpIn 观察 24 个方向，SLICY 仅用于观察。V9 从随机初始化开始，两者的训练起点不同。</p>
+<p>addTrain 未设验证集。V11_3 按每轮结束后重新评估的训练集 MSE 选取第 9 轮，该轮评估值为 0.005726。表中 Train 为训练过程的轮均值。</p>
+<p><img alt="V9 与 V11_3 五阶段训练曲线" src="assets/weekly_journal/dec29/v11_3/stages.png"/></p>
+<h4>BASIC 微调前的单体测试</h4>
+<p>用五阶段 SpIn 第 9 轮权重测试 7 个单体，共 59 个样本。按几何等权平均，电流相对 L2 误差从 PO 的 48.55% 降至 14.54%，单站 RCS MAE 从 3.41 dB 降至 2.65 dB。</p>
+<p><img alt="微调前七个单体的电流相对误差" src="assets/weekly_journal/dec29/v11_3/before_current.png"/></p>
+<p><img alt="微调前七个单体的单站 RCS 误差" src="assets/weekly_journal/dec29/v11_3/before_rcs.png"/></p>
+<h4>BASIC 微调</h4>
+<p>每轮使用全部 59 个单体样本，并从 Sphere_inc 随机抽取 28 个样本，共训练 100 轮。按固定的 20 个验证样本选中第 80 轮，验证 MSE 为 0.017130，SLICY MSE 为 0.011527。此前 SpIn 使用 120 个验证样本，两次验证损失不直接比较。</p>
+<p><img alt="BASIC 微调 100 轮损失曲线" src="assets/weekly_journal/dec29/v11_3/basic_loss.png"/></p>
+<h4>12 个外部目标的综合测试</h4>
+<p>每个目标测试 24 个方向，共 288 组。BASIC 微调后，12 个目标中有 10 个的电流误差下降，平均误差从 41.99% 降至 41.64%。单站 RCS MAE 从 3.48 dB 降至 3.38 dB，仍略高于 V9SpIn 的 3.29 dB。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align: right;">电流相对 L2 误差</th>
+<th style="text-align: right;">单站 RCS MAE（dB）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PO</td>
+<td style="text-align: right;">70.63%</td>
+<td style="text-align: right;">8.67</td>
+</tr>
+<tr>
+<td>V9SpIn 第 20 轮</td>
+<td style="text-align: right;">43.01%</td>
+<td style="text-align: right;">3.29</td>
+</tr>
+<tr>
+<td>NoCE 第 22 轮</td>
+<td style="text-align: right;">46.70%</td>
+<td style="text-align: right;">4.23</td>
+</tr>
+<tr>
+<td>V11_3 单阶段第 20 轮</td>
+<td style="text-align: right;">49.61%</td>
+<td style="text-align: right;">4.08</td>
+</tr>
+<tr>
+<td>V11_3 五阶段 SpIn 第 9 轮</td>
+<td style="text-align: right;">41.99%</td>
+<td style="text-align: right;">3.48</td>
+</tr>
+<tr>
+<td>V11_3 BASIC 第 80 轮</td>
+<td style="text-align: right;">41.64%</td>
+<td style="text-align: right;">3.38</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="12 个外部目标的电流相对误差对比" src="assets/weekly_journal/dec29/v11_3/external_current.png"/></p>
+<p><img alt="12 个外部目标的单站 RCS 误差对比" src="assets/weekly_journal/dec29/v11_3/external_rcs.png"/></p>
 <h2 id="section-7">7. 后续设想</h2>
 <ul>
 <li>去掉注意力中的 QK 点积，仅用 Bias 决定权重。</li>
